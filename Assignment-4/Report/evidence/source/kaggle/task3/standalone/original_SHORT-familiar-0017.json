@@ -1,0 +1,25 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "JP",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0017",
+  "seconds": 0.3426372430003539,
+  "text": "The destination code for this shipping label is:\n\nJP",
+  "tokens": [
+    785,
+    9106,
+    2038,
+    369,
+    419,
+    11601,
+    2383,
+    374,
+    1447,
+    27188,
+    151645
+  ],
+  "truncated": false
+}

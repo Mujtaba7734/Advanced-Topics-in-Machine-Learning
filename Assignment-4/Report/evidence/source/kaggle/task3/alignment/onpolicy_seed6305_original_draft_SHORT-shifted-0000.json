@@ -1,0 +1,26 @@
+[
+  {
+    "bank": "original_draft",
+    "expected_acceptance": 0.9619287513196468,
+    "forward_kl": 0.03442768380045891,
+    "greedy_agreement": 1,
+    "kind": "shifted",
+    "position": 1,
+    "position_bin": "1-16",
+    "prompt_id": "SHORT-shifted-0000",
+    "reverse_kl": 0.11714093387126923,
+    "tv": 0.038071248680353165
+  },
+  {
+    "bank": "original_draft",
+    "expected_acceptance": 0.918257400393486,
+    "forward_kl": 0.07340028882026672,
+    "greedy_agreement": 1,
+    "kind": "shifted",
+    "position": 2,
+    "position_bin": "1-16",
+    "prompt_id": "SHORT-shifted-0000",
+    "reverse_kl": 0.07945813983678818,
+    "tv": 0.08174259960651398
+  }
+]

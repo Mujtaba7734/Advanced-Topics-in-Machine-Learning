@@ -1,0 +1,12 @@
+\begin{tabular}{lrrr}
+\toprule
+Cache policy & Correct & MiB & Decode (ms) \\
+\midrule
+Full FP16 & 180/180 & 107.25 & 224 \\
+Sink + recent & 60/180 & 30.71 & 187 \\
+Question-aware & 179/180 & 30.71 & 186 \\
+INT4 token-wise & 0/180 & 30.73 & 678 \\
+INT4 channel-wise keys & 180/180 & 30.73 & 227 \\
+FP16 + INT2 & 175/180 & 29.75 & 226 \\
+\bottomrule
+\end{tabular}

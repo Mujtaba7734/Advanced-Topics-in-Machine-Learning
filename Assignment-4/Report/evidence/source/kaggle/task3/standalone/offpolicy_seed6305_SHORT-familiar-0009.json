@@ -1,0 +1,25 @@
+{
+  "correct": false,
+  "draft": "offpolicy_seed6305",
+  "extracted": "2022",
+  "format_compliant": false,
+  "gold": "May",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0009",
+  "seconds": 0.3525382369989529,
+  "text": "May 15, 2022",
+  "tokens": [
+    11109,
+    220,
+    16,
+    20,
+    11,
+    220,
+    17,
+    15,
+    17,
+    17,
+    151645
+  ],
+  "truncated": false
+}

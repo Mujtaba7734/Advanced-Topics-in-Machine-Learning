@@ -1,0 +1,18 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "PK",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0002",
+  "seconds": 0.1513726580014918,
+  "text": "\"PK\"",
+  "tokens": [
+    1,
+    22242,
+    1,
+    151645
+  ],
+  "truncated": false
+}

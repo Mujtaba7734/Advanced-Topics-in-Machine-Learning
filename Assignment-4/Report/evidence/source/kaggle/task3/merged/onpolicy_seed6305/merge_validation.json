@@ -1,0 +1,13 @@
+{
+  "draft_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "fp16_max_abs_logit_error": 0.14453125,
+  "fp16_mean_abs_logit_error": 0.012709099799394608,
+  "fp16_mean_forward_kl": 0.000130726834806315,
+  "fp16_top1_agreement": 1.0,
+  "fp32_max_abs_logit_error": 2.4259090423583984e-05,
+  "fp32_merge_tolerance": 0.01,
+  "max_abs_logit_error": 0.14453125,
+  "merge_precision": "float32",
+  "saved_weights_dtype": "float16",
+  "source_adapter": "/kaggle/working/pa4/task3_distill/distill_onpolicy_seed6305/step_000157.pt"
+}

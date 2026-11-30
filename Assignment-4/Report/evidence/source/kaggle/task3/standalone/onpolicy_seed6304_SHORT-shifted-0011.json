@@ -1,0 +1,27 @@
+{
+  "correct": false,
+  "draft": "onpolicy_seed6304",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "PK",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0011",
+  "seconds": 0.402310862999002,
+  "text": "The two-letter code for the entry item is \"PK\".",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    2038,
+    369,
+    279,
+    4343,
+    1509,
+    374,
+    330,
+    22242,
+    3263,
+    151645
+  ],
+  "truncated": false
+}

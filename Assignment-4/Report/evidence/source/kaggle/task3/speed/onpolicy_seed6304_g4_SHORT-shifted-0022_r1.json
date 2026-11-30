@@ -1,0 +1,77 @@
+{
+  "acceptance": 0.5,
+  "accepted": 4,
+  "break_even_acceptance": 0.9322790860596113,
+  "cost_ratio_c": 0.8432494490976659,
+  "draft": "onpolicy_seed6304",
+  "draft_forward_calls": 9,
+  "gamma": 4,
+  "host_overhead_seconds": 0.0005419970111688599,
+  "kind": "shifted",
+  "measured_speedup": 0.3977358818076334,
+  "projected_speedup": 0.44365620743498346,
+  "prompt_id": "SHORT-shifted-0022",
+  "proposed": 8,
+  "repetition": 1,
+  "seed": 1127089,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.07975148199693649,
+    "rounds": [
+      {
+        "accepted": 0,
+        "bonus": false,
+        "cache_seconds": 0.07093334200180834,
+        "draft_cache_length": 57,
+        "draft_seconds": 0.12686003500130028,
+        "emitted": 1,
+        "proposed": 4,
+        "rejected": true,
+        "sampling_seconds": 0.0020814879972022027,
+        "target_cache_length": 57,
+        "verify_seconds": 0.037264810998749454
+      },
+      {
+        "accepted": 4,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 61,
+        "draft_seconds": 0.12255690599704394,
+        "emitted": 4,
+        "proposed": 4,
+        "rejected": false,
+        "sampling_seconds": 0.0019472589992801659,
+        "target_cache_length": 61,
+        "verify_seconds": 0.03624575499998173
+      }
+    ],
+    "tokens": [
+      21,
+      19,
+      18,
+      18,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4135034368,
+  "speculative_seconds": 0.47818307500347146,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.14789036699949065,
+    "eos": true,
+    "prefill_seconds": 0.04230020000250079,
+    "tokens": [
+      21,
+      19,
+      18,
+      18,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.19019056700199144,
+  "target_passes_per_output_token": 0.6,
+  "target_peak_allocated_bytes": 4117230592,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9941224366423319
+}

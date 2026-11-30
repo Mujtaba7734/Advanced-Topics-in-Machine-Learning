@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "offpolicy_seed6304",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "February",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0003",
+  "seconds": 0.0737913880002452,
+  "text": "February",
+  "tokens": [
+    32777,
+    151645
+  ],
+  "truncated": false
+}

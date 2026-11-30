@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "AU",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0014",
+  "seconds": 0.06866537099995185,
+  "text": "AU",
+  "tokens": [
+    35028,
+    151645
+  ],
+  "truncated": false
+}

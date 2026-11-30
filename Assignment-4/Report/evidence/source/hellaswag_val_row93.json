@@ -1,0 +1,17 @@
+{
+  "ind": 1199,
+  "activity_label": "Sharpening knives",
+  "ctx_a": "A woman wearing a tan apron is holding a knife and talking. She then shows an appliance on the table and tilts it upwards.",
+  "ctx_b": "she",
+  "ctx": "A woman wearing a tan apron is holding a knife and talking. She then shows an appliance on the table and tilts it upwards. she",
+  "endings": [
+    "turns a dial on the appliance and sets it back down.",
+    "continues sliding the blade over the appliance.",
+    "takes a quarter of an inch of the device and holds it against a piece of cake.",
+    "removes a lemon from a jar and places it into a pot."
+  ],
+  "source_id": "activitynet~v_D_zM6YmlUnw",
+  "split": "val",
+  "split_type": "zeroshot",
+  "label": "0"
+}

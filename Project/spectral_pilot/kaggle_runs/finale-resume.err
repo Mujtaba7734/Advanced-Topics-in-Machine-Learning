@@ -1,0 +1,14 @@
+HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001A506AFC6B0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+HTTPSConnectionPool(host='www.kaggleusercontent.com', port=443): Max retries exceeded with url: /kf/374741378/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..WAmLOIUfVY9pXMjaxMy5Cw.PG8BN_Q_EHSA754O_yIZqmBmlyFbYVGntMbt9XquqT-nSrppr8VfsRSIP2pKzSKIHwAOgAp2N7eke24LNPf4oCxff07jxfHtbPbGKD69HU-fowOkdQ3jlhN_wWInKjOODmjRAzSGqiPO3rOh6PMHkq7UL8fzEBZgs9E95mLoi1CQXnEpLKMdWcfuCu2MqTBecir_4zWmmJ3LLHKL34jlPobBLsq0d8PVCEh9pZOBl6HJBokhCOB3qMEOkbirvHKFNaC77g2g4zPAYtqgJ7zRVkrRgWis3vQU6hUdceH2hw3duDCzatL4Mfa4jAEG3ARmnzrHjxxhKdRD8LWoXc0UEb18Whnr-IX9nVUL-vbvkUPXy0h9_unAUhLAWWCJfpeAcmdllQ3t0nSuVD3zUjwgsK7nAy0hFruk1N4vHOSsylPTfE9KA7igYi5Lj1REtECKAK9CNx3CUgoJcM4lVDYdW49pyUNKp68aG1r6C7dlCmguDoQBbC4DULV3-dWbC3rplG287B-wA3BIqgYRpKjWV7zj-8a23NW-PFJeNz6Z19dmk5uxrwdN5zp_mHM-kofAwBMLbnmMWNIP3cEhqaFIfe8FF4JNxPoY-4Br0l4rxi1DjDvVbaxaRTuqBmlTO59exCj0xBAVfwMZHELRT0dG6g.5gg7G24zlfnmp2tNj2pQeQ/spectral-research/gsm8k/375458ebec20feb2/calibration/01f5bf028d5554ff/paired_contrasts.csv (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000265DFFD8410>, 'Connection to www.kaggleusercontent.com timed out. (connect timeout=300)'))
+  0%|          | 0.00/218k [00:00<?, ?B/s]100%|##########| 218k/218k [00:00<00:00, 224kB/s]100%|##########| 218k/218k [00:01<00:00, 221kB/s]
+  0%|          | 0.00/2.83k [00:00<?, ?B/s]100%|##########| 2.83k/2.83k [00:00<?, ?B/s]
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]100%|##########| 27.0/27.0 [00:00<00:00, 25.0kB/s]
+  0%|          | 0.00/160k [00:00<?, ?B/s]100%|##########| 160k/160k [00:00<00:00, 286kB/s]100%|##########| 160k/160k [00:00<00:00, 286kB/s]
+  0%|          | 0.00/2.48k [00:00<?, ?B/s]100%|##########| 2.48k/2.48k [00:00<00:00, 2.52MB/s]
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]100%|##########| 27.0/27.0 [00:00<00:00, 18.3kB/s]
+Traceback (most recent call last):
+  File "F:\Advanced Topics in Machine Learning\Project\spectral_pilot\continue_stages.py", line 98, in <module>
+    if "ERROR" in status or "CANCEL" in status: raise RuntimeError(status)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: meowmeowmeowwww/spectral-research-finale has status "KernelWorkerStatus.ERROR"
+

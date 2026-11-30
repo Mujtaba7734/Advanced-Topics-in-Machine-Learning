@@ -1,0 +1,32 @@
+{
+  "correct": false,
+  "draft": "offpolicy_seed6305",
+  "extracted": "13",
+  "format_compliant": null,
+  "gold": "17",
+  "kind": "math",
+  "prompt_id": "GSM8K-0056",
+  "seconds": 0.5626806060026865,
+  "text": "Johnny bought 5 * 3 - 2 = 13 face masks.",
+  "tokens": [
+    87860,
+    10788,
+    220,
+    20,
+    353,
+    220,
+    18,
+    481,
+    220,
+    17,
+    284,
+    220,
+    16,
+    18,
+    3579,
+    26135,
+    13,
+    151645
+  ],
+  "truncated": false
+}

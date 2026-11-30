@@ -1,0 +1,77 @@
+{
+  "acceptance": 1.0,
+  "accepted": 4,
+  "break_even_acceptance": 0.8736890652717566,
+  "cost_ratio_c": 0.8385169291051778,
+  "draft": "offpolicy_seed6304",
+  "draft_forward_calls": 5,
+  "gamma": 2,
+  "host_overhead_seconds": 0.0004660259874071926,
+  "kind": "shifted",
+  "measured_speedup": 0.5428644237330913,
+  "projected_speedup": 1.1376470884194705,
+  "prompt_id": "SHORT-shifted-0019",
+  "proposed": 4,
+  "repetition": 0,
+  "seed": 1097067,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.08159016699937638,
+    "rounds": [
+      {
+        "accepted": 2,
+        "bonus": true,
+        "cache_seconds": 0.07098553100149729,
+        "draft_cache_length": 59,
+        "draft_seconds": 0.06230984100329806,
+        "emitted": 3,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0014148500013106968,
+        "target_cache_length": 59,
+        "verify_seconds": 0.03605369400247582
+      },
+      {
+        "accepted": 2,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 61,
+        "draft_seconds": 0.06184617600229103,
+        "emitted": 2,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.001240022000274621,
+        "target_cache_length": 61,
+        "verify_seconds": 0.035017179001442855
+      }
+    ],
+    "tokens": [
+      20,
+      22,
+      24,
+      19,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4135034368,
+  "speculative_seconds": 0.35092348599937395,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.1480662020003365,
+    "eos": true,
+    "prefill_seconds": 0.042437674001121195,
+    "tokens": [
+      20,
+      22,
+      24,
+      19,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.19050387600145768,
+  "target_passes_per_output_token": 0.6,
+  "target_peak_allocated_bytes": 4117230592,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9599877898368349
+}

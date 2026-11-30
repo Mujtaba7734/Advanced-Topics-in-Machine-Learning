@@ -1,0 +1,25 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "FR",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0029",
+  "seconds": 0.3546317069994984,
+  "text": "The two-letter French entry country code is:\n\nfr",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    8585,
+    4343,
+    3146,
+    2038,
+    374,
+    1447,
+    1626,
+    151645
+  ],
+  "truncated": false
+}

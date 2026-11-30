@@ -1,0 +1,379 @@
+run,mask,split,distance,correct,total
+mqar_dense_k16_mixed_seed6304,trained,near,"[0,32)",242,4327
+mqar_dense_k16_mixed_seed6304,trained,near,"[32,64)",753,12057
+mqar_dense_k16_mixed_seed6304,trained,mixed,"[0,32)",46,1055
+mqar_dense_k16_mixed_seed6304,trained,mixed,"[128,256)",545,8234
+mqar_dense_k16_mixed_seed6304,trained,mixed,"[32,64)",159,2352
+mqar_dense_k16_mixed_seed6304,trained,mixed,"[64,128)",296,4743
+mqar_dense_k16_mixed_seed6304,trained,far,"[128,256)",1047,16384
+mqar_dense_k16_mixed_seed6304,test window,near,"[0,32)",242,4327
+mqar_dense_k16_mixed_seed6304,test window,near,"[32,64)",853,12057
+mqar_dense_k16_mixed_seed6304,test window,mixed,"[0,32)",46,1055
+mqar_dense_k16_mixed_seed6304,test window,mixed,"[128,256)",125,8234
+mqar_dense_k16_mixed_seed6304,test window,mixed,"[32,64)",196,2352
+mqar_dense_k16_mixed_seed6304,test window,mixed,"[64,128)",202,4743
+mqar_dense_k16_mixed_seed6304,test window,far,"[128,256)",226,16384
+mqar_dense_k16_mixed_seed6305,trained,near,"[0,32)",4327,4327
+mqar_dense_k16_mixed_seed6305,trained,near,"[32,64)",12057,12057
+mqar_dense_k16_mixed_seed6305,trained,mixed,"[0,32)",1055,1055
+mqar_dense_k16_mixed_seed6305,trained,mixed,"[128,256)",8233,8234
+mqar_dense_k16_mixed_seed6305,trained,mixed,"[32,64)",2351,2352
+mqar_dense_k16_mixed_seed6305,trained,mixed,"[64,128)",4743,4743
+mqar_dense_k16_mixed_seed6305,trained,far,"[128,256)",16383,16384
+mqar_dense_k16_mixed_seed6305,test window,near,"[0,32)",4327,4327
+mqar_dense_k16_mixed_seed6305,test window,near,"[32,64)",12057,12057
+mqar_dense_k16_mixed_seed6305,test window,mixed,"[0,32)",1055,1055
+mqar_dense_k16_mixed_seed6305,test window,mixed,"[128,256)",138,8234
+mqar_dense_k16_mixed_seed6305,test window,mixed,"[32,64)",2351,2352
+mqar_dense_k16_mixed_seed6305,test window,mixed,"[64,128)",151,4743
+mqar_dense_k16_mixed_seed6305,test window,far,"[128,256)",224,16384
+mqar_dense_k16_mixed_seed6306,trained,near,"[0,32)",261,4327
+mqar_dense_k16_mixed_seed6306,trained,near,"[32,64)",800,12057
+mqar_dense_k16_mixed_seed6306,trained,mixed,"[0,32)",66,1055
+mqar_dense_k16_mixed_seed6306,trained,mixed,"[128,256)",551,8234
+mqar_dense_k16_mixed_seed6306,trained,mixed,"[32,64)",139,2352
+mqar_dense_k16_mixed_seed6306,trained,mixed,"[64,128)",333,4743
+mqar_dense_k16_mixed_seed6306,trained,far,"[128,256)",1051,16384
+mqar_dense_k16_mixed_seed6306,test window,near,"[0,32)",261,4327
+mqar_dense_k16_mixed_seed6306,test window,near,"[32,64)",903,12057
+mqar_dense_k16_mixed_seed6306,test window,mixed,"[0,32)",66,1055
+mqar_dense_k16_mixed_seed6306,test window,mixed,"[128,256)",107,8234
+mqar_dense_k16_mixed_seed6306,test window,mixed,"[32,64)",154,2352
+mqar_dense_k16_mixed_seed6306,test window,mixed,"[64,128)",206,4743
+mqar_dense_k16_mixed_seed6306,test window,far,"[128,256)",257,16384
+mqar_dense_k16_near_seed6304,trained,near,"[0,32)",4327,4327
+mqar_dense_k16_near_seed6304,trained,near,"[32,64)",12057,12057
+mqar_dense_k16_near_seed6304,trained,mixed,"[0,32)",1055,1055
+mqar_dense_k16_near_seed6304,trained,mixed,"[128,256)",8231,8234
+mqar_dense_k16_near_seed6304,trained,mixed,"[32,64)",2352,2352
+mqar_dense_k16_near_seed6304,trained,mixed,"[64,128)",4742,4743
+mqar_dense_k16_near_seed6304,trained,far,"[128,256)",16374,16384
+mqar_dense_k16_near_seed6304,test window,near,"[0,32)",4327,4327
+mqar_dense_k16_near_seed6304,test window,near,"[32,64)",12057,12057
+mqar_dense_k16_near_seed6304,test window,mixed,"[0,32)",1055,1055
+mqar_dense_k16_near_seed6304,test window,mixed,"[128,256)",127,8234
+mqar_dense_k16_near_seed6304,test window,mixed,"[32,64)",2352,2352
+mqar_dense_k16_near_seed6304,test window,mixed,"[64,128)",152,4743
+mqar_dense_k16_near_seed6304,test window,far,"[128,256)",257,16384
+mqar_dense_k16_near_seed6305,trained,near,"[0,32)",4327,4327
+mqar_dense_k16_near_seed6305,trained,near,"[32,64)",12057,12057
+mqar_dense_k16_near_seed6305,trained,mixed,"[0,32)",1055,1055
+mqar_dense_k16_near_seed6305,trained,mixed,"[128,256)",8229,8234
+mqar_dense_k16_near_seed6305,trained,mixed,"[32,64)",2352,2352
+mqar_dense_k16_near_seed6305,trained,mixed,"[64,128)",4743,4743
+mqar_dense_k16_near_seed6305,trained,far,"[128,256)",16380,16384
+mqar_dense_k16_near_seed6305,test window,near,"[0,32)",4327,4327
+mqar_dense_k16_near_seed6305,test window,near,"[32,64)",12057,12057
+mqar_dense_k16_near_seed6305,test window,mixed,"[0,32)",1055,1055
+mqar_dense_k16_near_seed6305,test window,mixed,"[128,256)",128,8234
+mqar_dense_k16_near_seed6305,test window,mixed,"[32,64)",2352,2352
+mqar_dense_k16_near_seed6305,test window,mixed,"[64,128)",154,4743
+mqar_dense_k16_near_seed6305,test window,far,"[128,256)",239,16384
+mqar_dense_k16_near_seed6306,trained,near,"[0,32)",4327,4327
+mqar_dense_k16_near_seed6306,trained,near,"[32,64)",12057,12057
+mqar_dense_k16_near_seed6306,trained,mixed,"[0,32)",1055,1055
+mqar_dense_k16_near_seed6306,trained,mixed,"[128,256)",8228,8234
+mqar_dense_k16_near_seed6306,trained,mixed,"[32,64)",2352,2352
+mqar_dense_k16_near_seed6306,trained,mixed,"[64,128)",4741,4743
+mqar_dense_k16_near_seed6306,trained,far,"[128,256)",16362,16384
+mqar_dense_k16_near_seed6306,test window,near,"[0,32)",4327,4327
+mqar_dense_k16_near_seed6306,test window,near,"[32,64)",12057,12057
+mqar_dense_k16_near_seed6306,test window,mixed,"[0,32)",1055,1055
+mqar_dense_k16_near_seed6306,test window,mixed,"[128,256)",111,8234
+mqar_dense_k16_near_seed6306,test window,mixed,"[32,64)",2352,2352
+mqar_dense_k16_near_seed6306,test window,mixed,"[64,128)",135,4743
+mqar_dense_k16_near_seed6306,test window,far,"[128,256)",271,16384
+mqar_dense_k4_mixed_seed6304,trained,near,"[0,32)",1818,1818
+mqar_dense_k4_mixed_seed6304,trained,near,"[32,64)",2278,2278
+mqar_dense_k4_mixed_seed6304,trained,mixed,"[0,32)",453,453
+mqar_dense_k4_mixed_seed6304,trained,mixed,"[128,256)",2057,2058
+mqar_dense_k4_mixed_seed6304,trained,mixed,"[32,64)",538,538
+mqar_dense_k4_mixed_seed6304,trained,mixed,"[64,128)",1047,1047
+mqar_dense_k4_mixed_seed6304,trained,far,"[128,256)",4096,4096
+mqar_dense_k4_mixed_seed6304,test window,near,"[0,32)",1818,1818
+mqar_dense_k4_mixed_seed6304,test window,near,"[32,64)",2278,2278
+mqar_dense_k4_mixed_seed6304,test window,mixed,"[0,32)",453,453
+mqar_dense_k4_mixed_seed6304,test window,mixed,"[128,256)",30,2058
+mqar_dense_k4_mixed_seed6304,test window,mixed,"[32,64)",538,538
+mqar_dense_k4_mixed_seed6304,test window,mixed,"[64,128)",56,1047
+mqar_dense_k4_mixed_seed6304,test window,far,"[128,256)",61,4096
+mqar_dense_k4_mixed_seed6305,trained,near,"[0,32)",1818,1818
+mqar_dense_k4_mixed_seed6305,trained,near,"[32,64)",2278,2278
+mqar_dense_k4_mixed_seed6305,trained,mixed,"[0,32)",453,453
+mqar_dense_k4_mixed_seed6305,trained,mixed,"[128,256)",2058,2058
+mqar_dense_k4_mixed_seed6305,trained,mixed,"[32,64)",538,538
+mqar_dense_k4_mixed_seed6305,trained,mixed,"[64,128)",1047,1047
+mqar_dense_k4_mixed_seed6305,trained,far,"[128,256)",4096,4096
+mqar_dense_k4_mixed_seed6305,test window,near,"[0,32)",1818,1818
+mqar_dense_k4_mixed_seed6305,test window,near,"[32,64)",2278,2278
+mqar_dense_k4_mixed_seed6305,test window,mixed,"[0,32)",453,453
+mqar_dense_k4_mixed_seed6305,test window,mixed,"[128,256)",46,2058
+mqar_dense_k4_mixed_seed6305,test window,mixed,"[32,64)",538,538
+mqar_dense_k4_mixed_seed6305,test window,mixed,"[64,128)",47,1047
+mqar_dense_k4_mixed_seed6305,test window,far,"[128,256)",68,4096
+mqar_dense_k4_mixed_seed6306,trained,near,"[0,32)",1818,1818
+mqar_dense_k4_mixed_seed6306,trained,near,"[32,64)",2278,2278
+mqar_dense_k4_mixed_seed6306,trained,mixed,"[0,32)",453,453
+mqar_dense_k4_mixed_seed6306,trained,mixed,"[128,256)",2058,2058
+mqar_dense_k4_mixed_seed6306,trained,mixed,"[32,64)",538,538
+mqar_dense_k4_mixed_seed6306,trained,mixed,"[64,128)",1047,1047
+mqar_dense_k4_mixed_seed6306,trained,far,"[128,256)",4096,4096
+mqar_dense_k4_mixed_seed6306,test window,near,"[0,32)",1818,1818
+mqar_dense_k4_mixed_seed6306,test window,near,"[32,64)",2278,2278
+mqar_dense_k4_mixed_seed6306,test window,mixed,"[0,32)",453,453
+mqar_dense_k4_mixed_seed6306,test window,mixed,"[128,256)",31,2058
+mqar_dense_k4_mixed_seed6306,test window,mixed,"[32,64)",538,538
+mqar_dense_k4_mixed_seed6306,test window,mixed,"[64,128)",37,1047
+mqar_dense_k4_mixed_seed6306,test window,far,"[128,256)",58,4096
+mqar_dense_k8_mixed_seed6304,trained,near,"[0,32)",3304,3304
+mqar_dense_k8_mixed_seed6304,trained,near,"[32,64)",4888,4888
+mqar_dense_k8_mixed_seed6304,trained,mixed,"[0,32)",758,758
+mqar_dense_k8_mixed_seed6304,trained,mixed,"[128,256)",4102,4102
+mqar_dense_k8_mixed_seed6304,trained,mixed,"[32,64)",1089,1089
+mqar_dense_k8_mixed_seed6304,trained,mixed,"[64,128)",2243,2243
+mqar_dense_k8_mixed_seed6304,trained,far,"[128,256)",8192,8192
+mqar_dense_k8_mixed_seed6304,test window,near,"[0,32)",3304,3304
+mqar_dense_k8_mixed_seed6304,test window,near,"[32,64)",4888,4888
+mqar_dense_k8_mixed_seed6304,test window,mixed,"[0,32)",758,758
+mqar_dense_k8_mixed_seed6304,test window,mixed,"[128,256)",67,4102
+mqar_dense_k8_mixed_seed6304,test window,mixed,"[32,64)",1089,1089
+mqar_dense_k8_mixed_seed6304,test window,mixed,"[64,128)",79,2243
+mqar_dense_k8_mixed_seed6304,test window,far,"[128,256)",126,8192
+mqar_dense_k8_mixed_seed6305,trained,near,"[0,32)",3304,3304
+mqar_dense_k8_mixed_seed6305,trained,near,"[32,64)",4888,4888
+mqar_dense_k8_mixed_seed6305,trained,mixed,"[0,32)",758,758
+mqar_dense_k8_mixed_seed6305,trained,mixed,"[128,256)",4102,4102
+mqar_dense_k8_mixed_seed6305,trained,mixed,"[32,64)",1089,1089
+mqar_dense_k8_mixed_seed6305,trained,mixed,"[64,128)",2243,2243
+mqar_dense_k8_mixed_seed6305,trained,far,"[128,256)",8192,8192
+mqar_dense_k8_mixed_seed6305,test window,near,"[0,32)",3304,3304
+mqar_dense_k8_mixed_seed6305,test window,near,"[32,64)",4888,4888
+mqar_dense_k8_mixed_seed6305,test window,mixed,"[0,32)",758,758
+mqar_dense_k8_mixed_seed6305,test window,mixed,"[128,256)",73,4102
+mqar_dense_k8_mixed_seed6305,test window,mixed,"[32,64)",1089,1089
+mqar_dense_k8_mixed_seed6305,test window,mixed,"[64,128)",74,2243
+mqar_dense_k8_mixed_seed6305,test window,far,"[128,256)",118,8192
+mqar_dense_k8_mixed_seed6306,trained,near,"[0,32)",3304,3304
+mqar_dense_k8_mixed_seed6306,trained,near,"[32,64)",4888,4888
+mqar_dense_k8_mixed_seed6306,trained,mixed,"[0,32)",758,758
+mqar_dense_k8_mixed_seed6306,trained,mixed,"[128,256)",4102,4102
+mqar_dense_k8_mixed_seed6306,trained,mixed,"[32,64)",1089,1089
+mqar_dense_k8_mixed_seed6306,trained,mixed,"[64,128)",2243,2243
+mqar_dense_k8_mixed_seed6306,trained,far,"[128,256)",8192,8192
+mqar_dense_k8_mixed_seed6306,test window,near,"[0,32)",3304,3304
+mqar_dense_k8_mixed_seed6306,test window,near,"[32,64)",4888,4888
+mqar_dense_k8_mixed_seed6306,test window,mixed,"[0,32)",758,758
+mqar_dense_k8_mixed_seed6306,test window,mixed,"[128,256)",59,4102
+mqar_dense_k8_mixed_seed6306,test window,mixed,"[32,64)",1089,1089
+mqar_dense_k8_mixed_seed6306,test window,mixed,"[64,128)",83,2243
+mqar_dense_k8_mixed_seed6306,test window,far,"[128,256)",132,8192
+mqar_dilated_k16_mixed_seed6304,trained,near,"[0,32)",270,4327
+mqar_dilated_k16_mixed_seed6304,trained,near,"[32,64)",824,12057
+mqar_dilated_k16_mixed_seed6304,trained,mixed,"[0,32)",70,1055
+mqar_dilated_k16_mixed_seed6304,trained,mixed,"[128,256)",461,8234
+mqar_dilated_k16_mixed_seed6304,trained,mixed,"[32,64)",156,2352
+mqar_dilated_k16_mixed_seed6304,trained,mixed,"[64,128)",304,4743
+mqar_dilated_k16_mixed_seed6304,trained,far,"[128,256)",1011,16384
+mqar_dilated_k16_mixed_seed6305,trained,near,"[0,32)",259,4327
+mqar_dilated_k16_mixed_seed6305,trained,near,"[32,64)",844,12057
+mqar_dilated_k16_mixed_seed6305,trained,mixed,"[0,32)",54,1055
+mqar_dilated_k16_mixed_seed6305,trained,mixed,"[128,256)",496,8234
+mqar_dilated_k16_mixed_seed6305,trained,mixed,"[32,64)",155,2352
+mqar_dilated_k16_mixed_seed6305,trained,mixed,"[64,128)",287,4743
+mqar_dilated_k16_mixed_seed6305,trained,far,"[128,256)",966,16384
+mqar_dilated_k16_mixed_seed6306,trained,near,"[0,32)",246,4327
+mqar_dilated_k16_mixed_seed6306,trained,near,"[32,64)",813,12057
+mqar_dilated_k16_mixed_seed6306,trained,mixed,"[0,32)",53,1055
+mqar_dilated_k16_mixed_seed6306,trained,mixed,"[128,256)",523,8234
+mqar_dilated_k16_mixed_seed6306,trained,mixed,"[32,64)",153,2352
+mqar_dilated_k16_mixed_seed6306,trained,mixed,"[64,128)",292,4743
+mqar_dilated_k16_mixed_seed6306,trained,far,"[128,256)",1005,16384
+mqar_dilated_k4_mixed_seed6304,trained,near,"[0,32)",486,1818
+mqar_dilated_k4_mixed_seed6304,trained,near,"[32,64)",621,2278
+mqar_dilated_k4_mixed_seed6304,trained,mixed,"[0,32)",150,453
+mqar_dilated_k4_mixed_seed6304,trained,mixed,"[128,256)",587,2058
+mqar_dilated_k4_mixed_seed6304,trained,mixed,"[32,64)",142,538
+mqar_dilated_k4_mixed_seed6304,trained,mixed,"[64,128)",276,1047
+mqar_dilated_k4_mixed_seed6304,trained,far,"[128,256)",1138,4096
+mqar_dilated_k4_mixed_seed6305,trained,near,"[0,32)",508,1818
+mqar_dilated_k4_mixed_seed6305,trained,near,"[32,64)",669,2278
+mqar_dilated_k4_mixed_seed6305,trained,mixed,"[0,32)",135,453
+mqar_dilated_k4_mixed_seed6305,trained,mixed,"[128,256)",538,2058
+mqar_dilated_k4_mixed_seed6305,trained,mixed,"[32,64)",164,538
+mqar_dilated_k4_mixed_seed6305,trained,mixed,"[64,128)",283,1047
+mqar_dilated_k4_mixed_seed6305,trained,far,"[128,256)",1159,4096
+mqar_dilated_k4_mixed_seed6306,trained,near,"[0,32)",582,1818
+mqar_dilated_k4_mixed_seed6306,trained,near,"[32,64)",739,2278
+mqar_dilated_k4_mixed_seed6306,trained,mixed,"[0,32)",136,453
+mqar_dilated_k4_mixed_seed6306,trained,mixed,"[128,256)",562,2058
+mqar_dilated_k4_mixed_seed6306,trained,mixed,"[32,64)",161,538
+mqar_dilated_k4_mixed_seed6306,trained,mixed,"[64,128)",282,1047
+mqar_dilated_k4_mixed_seed6306,trained,far,"[128,256)",1119,4096
+mqar_intervention_k16_mixed_seed6304,trained,near,"[0,32)",260,4327
+mqar_intervention_k16_mixed_seed6304,trained,near,"[32,64)",814,12057
+mqar_intervention_k16_mixed_seed6304,trained,mixed,"[0,32)",68,1055
+mqar_intervention_k16_mixed_seed6304,trained,mixed,"[128,256)",509,8234
+mqar_intervention_k16_mixed_seed6304,trained,mixed,"[32,64)",150,2352
+mqar_intervention_k16_mixed_seed6304,trained,mixed,"[64,128)",266,4743
+mqar_intervention_k16_mixed_seed6304,trained,far,"[128,256)",1053,16384
+mqar_intervention_k16_mixed_seed6305,trained,near,"[0,32)",1707,4327
+mqar_intervention_k16_mixed_seed6305,trained,near,"[32,64)",5007,12057
+mqar_intervention_k16_mixed_seed6305,trained,mixed,"[0,32)",426,1055
+mqar_intervention_k16_mixed_seed6305,trained,mixed,"[128,256)",3495,8234
+mqar_intervention_k16_mixed_seed6305,trained,mixed,"[32,64)",958,2352
+mqar_intervention_k16_mixed_seed6305,trained,mixed,"[64,128)",1977,4743
+mqar_intervention_k16_mixed_seed6305,trained,far,"[128,256)",6855,16384
+mqar_intervention_k16_mixed_seed6306,trained,near,"[0,32)",4325,4327
+mqar_intervention_k16_mixed_seed6306,trained,near,"[32,64)",12044,12057
+mqar_intervention_k16_mixed_seed6306,trained,mixed,"[0,32)",1055,1055
+mqar_intervention_k16_mixed_seed6306,trained,mixed,"[128,256)",8232,8234
+mqar_intervention_k16_mixed_seed6306,trained,mixed,"[32,64)",2352,2352
+mqar_intervention_k16_mixed_seed6306,trained,mixed,"[64,128)",4742,4743
+mqar_intervention_k16_mixed_seed6306,trained,far,"[128,256)",16372,16384
+mqar_linear_k16_mixed_seed6304,trained,near,"[0,32)",250,4327
+mqar_linear_k16_mixed_seed6304,trained,near,"[32,64)",859,12057
+mqar_linear_k16_mixed_seed6304,trained,mixed,"[0,32)",59,1055
+mqar_linear_k16_mixed_seed6304,trained,mixed,"[128,256)",547,8234
+mqar_linear_k16_mixed_seed6304,trained,mixed,"[32,64)",151,2352
+mqar_linear_k16_mixed_seed6304,trained,mixed,"[64,128)",295,4743
+mqar_linear_k16_mixed_seed6304,trained,far,"[128,256)",1045,16384
+mqar_linear_k16_mixed_seed6305,trained,near,"[0,32)",270,4327
+mqar_linear_k16_mixed_seed6305,trained,near,"[32,64)",805,12057
+mqar_linear_k16_mixed_seed6305,trained,mixed,"[0,32)",69,1055
+mqar_linear_k16_mixed_seed6305,trained,mixed,"[128,256)",523,8234
+mqar_linear_k16_mixed_seed6305,trained,mixed,"[32,64)",156,2352
+mqar_linear_k16_mixed_seed6305,trained,mixed,"[64,128)",311,4743
+mqar_linear_k16_mixed_seed6305,trained,far,"[128,256)",993,16384
+mqar_linear_k16_mixed_seed6306,trained,near,"[0,32)",250,4327
+mqar_linear_k16_mixed_seed6306,trained,near,"[32,64)",890,12057
+mqar_linear_k16_mixed_seed6306,trained,mixed,"[0,32)",53,1055
+mqar_linear_k16_mixed_seed6306,trained,mixed,"[128,256)",531,8234
+mqar_linear_k16_mixed_seed6306,trained,mixed,"[32,64)",158,2352
+mqar_linear_k16_mixed_seed6306,trained,mixed,"[64,128)",333,4743
+mqar_linear_k16_mixed_seed6306,trained,far,"[128,256)",1105,16384
+mqar_linear_k4_mixed_seed6304,trained,near,"[0,32)",470,1818
+mqar_linear_k4_mixed_seed6304,trained,near,"[32,64)",577,2278
+mqar_linear_k4_mixed_seed6304,trained,mixed,"[0,32)",113,453
+mqar_linear_k4_mixed_seed6304,trained,mixed,"[128,256)",513,2058
+mqar_linear_k4_mixed_seed6304,trained,mixed,"[32,64)",129,538
+mqar_linear_k4_mixed_seed6304,trained,mixed,"[64,128)",258,1047
+mqar_linear_k4_mixed_seed6304,trained,far,"[128,256)",1020,4096
+mqar_linear_k4_mixed_seed6305,trained,near,"[0,32)",474,1818
+mqar_linear_k4_mixed_seed6305,trained,near,"[32,64)",574,2278
+mqar_linear_k4_mixed_seed6305,trained,mixed,"[0,32)",99,453
+mqar_linear_k4_mixed_seed6305,trained,mixed,"[128,256)",494,2058
+mqar_linear_k4_mixed_seed6305,trained,mixed,"[32,64)",150,538
+mqar_linear_k4_mixed_seed6305,trained,mixed,"[64,128)",278,1047
+mqar_linear_k4_mixed_seed6305,trained,far,"[128,256)",1053,4096
+mqar_linear_k4_mixed_seed6306,trained,near,"[0,32)",1803,1818
+mqar_linear_k4_mixed_seed6306,trained,near,"[32,64)",2248,2278
+mqar_linear_k4_mixed_seed6306,trained,mixed,"[0,32)",448,453
+mqar_linear_k4_mixed_seed6306,trained,mixed,"[128,256)",2040,2058
+mqar_linear_k4_mixed_seed6306,trained,mixed,"[32,64)",531,538
+mqar_linear_k4_mixed_seed6306,trained,mixed,"[64,128)",1030,1047
+mqar_linear_k4_mixed_seed6306,trained,far,"[128,256)",4040,4096
+mqar_linear_k8_mixed_seed6304,trained,near,"[0,32)",399,3304
+mqar_linear_k8_mixed_seed6304,trained,near,"[32,64)",640,4888
+mqar_linear_k8_mixed_seed6304,trained,mixed,"[0,32)",92,758
+mqar_linear_k8_mixed_seed6304,trained,mixed,"[128,256)",514,4102
+mqar_linear_k8_mixed_seed6304,trained,mixed,"[32,64)",159,1089
+mqar_linear_k8_mixed_seed6304,trained,mixed,"[64,128)",296,2243
+mqar_linear_k8_mixed_seed6304,trained,far,"[128,256)",995,8192
+mqar_linear_k8_mixed_seed6305,trained,near,"[0,32)",399,3304
+mqar_linear_k8_mixed_seed6305,trained,near,"[32,64)",644,4888
+mqar_linear_k8_mixed_seed6305,trained,mixed,"[0,32)",100,758
+mqar_linear_k8_mixed_seed6305,trained,mixed,"[128,256)",506,4102
+mqar_linear_k8_mixed_seed6305,trained,mixed,"[32,64)",119,1089
+mqar_linear_k8_mixed_seed6305,trained,mixed,"[64,128)",310,2243
+mqar_linear_k8_mixed_seed6305,trained,far,"[128,256)",990,8192
+mqar_linear_k8_mixed_seed6306,trained,near,"[0,32)",478,3304
+mqar_linear_k8_mixed_seed6306,trained,near,"[32,64)",654,4888
+mqar_linear_k8_mixed_seed6306,trained,mixed,"[0,32)",116,758
+mqar_linear_k8_mixed_seed6306,trained,mixed,"[128,256)",522,4102
+mqar_linear_k8_mixed_seed6306,trained,mixed,"[32,64)",143,1089
+mqar_linear_k8_mixed_seed6306,trained,mixed,"[64,128)",298,2243
+mqar_linear_k8_mixed_seed6306,trained,far,"[128,256)",1098,8192
+mqar_window_k16_mixed_seed6304,trained,near,"[0,32)",260,4327
+mqar_window_k16_mixed_seed6304,trained,near,"[32,64)",894,12057
+mqar_window_k16_mixed_seed6304,trained,mixed,"[0,32)",56,1055
+mqar_window_k16_mixed_seed6304,trained,mixed,"[128,256)",102,8234
+mqar_window_k16_mixed_seed6304,trained,mixed,"[32,64)",173,2352
+mqar_window_k16_mixed_seed6304,trained,mixed,"[64,128)",348,4743
+mqar_window_k16_mixed_seed6304,trained,far,"[128,256)",239,16384
+mqar_window_k16_mixed_seed6305,trained,near,"[0,32)",260,4327
+mqar_window_k16_mixed_seed6305,trained,near,"[32,64)",897,12057
+mqar_window_k16_mixed_seed6305,trained,mixed,"[0,32)",43,1055
+mqar_window_k16_mixed_seed6305,trained,mixed,"[128,256)",122,8234
+mqar_window_k16_mixed_seed6305,trained,mixed,"[32,64)",179,2352
+mqar_window_k16_mixed_seed6305,trained,mixed,"[64,128)",364,4743
+mqar_window_k16_mixed_seed6305,trained,far,"[128,256)",238,16384
+mqar_window_k16_mixed_seed6306,trained,near,"[0,32)",252,4327
+mqar_window_k16_mixed_seed6306,trained,near,"[32,64)",917,12057
+mqar_window_k16_mixed_seed6306,trained,mixed,"[0,32)",54,1055
+mqar_window_k16_mixed_seed6306,trained,mixed,"[128,256)",117,8234
+mqar_window_k16_mixed_seed6306,trained,mixed,"[32,64)",183,2352
+mqar_window_k16_mixed_seed6306,trained,mixed,"[64,128)",370,4743
+mqar_window_k16_mixed_seed6306,trained,far,"[128,256)",252,16384
+mqar_window_k16_near_seed6304,trained,near,"[0,32)",4327,4327
+mqar_window_k16_near_seed6304,trained,near,"[32,64)",12057,12057
+mqar_window_k16_near_seed6304,trained,mixed,"[0,32)",1055,1055
+mqar_window_k16_near_seed6304,trained,mixed,"[128,256)",137,8234
+mqar_window_k16_near_seed6304,trained,mixed,"[32,64)",2352,2352
+mqar_window_k16_near_seed6304,trained,mixed,"[64,128)",141,4743
+mqar_window_k16_near_seed6304,trained,far,"[128,256)",263,16384
+mqar_window_k16_near_seed6305,trained,near,"[0,32)",4327,4327
+mqar_window_k16_near_seed6305,trained,near,"[32,64)",12057,12057
+mqar_window_k16_near_seed6305,trained,mixed,"[0,32)",1055,1055
+mqar_window_k16_near_seed6305,trained,mixed,"[128,256)",124,8234
+mqar_window_k16_near_seed6305,trained,mixed,"[32,64)",2352,2352
+mqar_window_k16_near_seed6305,trained,mixed,"[64,128)",149,4743
+mqar_window_k16_near_seed6305,trained,far,"[128,256)",255,16384
+mqar_window_k16_near_seed6306,trained,near,"[0,32)",4327,4327
+mqar_window_k16_near_seed6306,trained,near,"[32,64)",12057,12057
+mqar_window_k16_near_seed6306,trained,mixed,"[0,32)",1055,1055
+mqar_window_k16_near_seed6306,trained,mixed,"[128,256)",114,8234
+mqar_window_k16_near_seed6306,trained,mixed,"[32,64)",2352,2352
+mqar_window_k16_near_seed6306,trained,mixed,"[64,128)",143,4743
+mqar_window_k16_near_seed6306,trained,far,"[128,256)",247,16384
+mqar_window_k4_near_seed6304,trained,near,"[0,32)",1818,1818
+mqar_window_k4_near_seed6304,trained,near,"[32,64)",2278,2278
+mqar_window_k4_near_seed6304,trained,mixed,"[0,32)",453,453
+mqar_window_k4_near_seed6304,trained,mixed,"[128,256)",43,2058
+mqar_window_k4_near_seed6304,trained,mixed,"[32,64)",538,538
+mqar_window_k4_near_seed6304,trained,mixed,"[64,128)",51,1047
+mqar_window_k4_near_seed6304,trained,far,"[128,256)",58,4096
+mqar_window_k4_near_seed6305,trained,near,"[0,32)",1818,1818
+mqar_window_k4_near_seed6305,trained,near,"[32,64)",2278,2278
+mqar_window_k4_near_seed6305,trained,mixed,"[0,32)",453,453
+mqar_window_k4_near_seed6305,trained,mixed,"[128,256)",27,2058
+mqar_window_k4_near_seed6305,trained,mixed,"[32,64)",538,538
+mqar_window_k4_near_seed6305,trained,mixed,"[64,128)",46,1047
+mqar_window_k4_near_seed6305,trained,far,"[128,256)",59,4096
+mqar_window_k4_near_seed6306,trained,near,"[0,32)",1818,1818
+mqar_window_k4_near_seed6306,trained,near,"[32,64)",2278,2278
+mqar_window_k4_near_seed6306,trained,mixed,"[0,32)",453,453
+mqar_window_k4_near_seed6306,trained,mixed,"[128,256)",29,2058
+mqar_window_k4_near_seed6306,trained,mixed,"[32,64)",538,538
+mqar_window_k4_near_seed6306,trained,mixed,"[64,128)",45,1047
+mqar_window_k4_near_seed6306,trained,far,"[128,256)",66,4096
+mqar_window_k8_near_seed6304,trained,near,"[0,32)",3304,3304
+mqar_window_k8_near_seed6304,trained,near,"[32,64)",4888,4888
+mqar_window_k8_near_seed6304,trained,mixed,"[0,32)",758,758
+mqar_window_k8_near_seed6304,trained,mixed,"[128,256)",63,4102
+mqar_window_k8_near_seed6304,trained,mixed,"[32,64)",1089,1089
+mqar_window_k8_near_seed6304,trained,mixed,"[64,128)",81,2243
+mqar_window_k8_near_seed6304,trained,far,"[128,256)",134,8192
+mqar_window_k8_near_seed6305,trained,near,"[0,32)",3304,3304
+mqar_window_k8_near_seed6305,trained,near,"[32,64)",4888,4888
+mqar_window_k8_near_seed6305,trained,mixed,"[0,32)",758,758
+mqar_window_k8_near_seed6305,trained,mixed,"[128,256)",56,4102
+mqar_window_k8_near_seed6305,trained,mixed,"[32,64)",1089,1089
+mqar_window_k8_near_seed6305,trained,mixed,"[64,128)",82,2243
+mqar_window_k8_near_seed6305,trained,far,"[128,256)",144,8192
+mqar_window_k8_near_seed6306,trained,near,"[0,32)",3304,3304
+mqar_window_k8_near_seed6306,trained,near,"[32,64)",4888,4888
+mqar_window_k8_near_seed6306,trained,mixed,"[0,32)",758,758
+mqar_window_k8_near_seed6306,trained,mixed,"[128,256)",65,4102
+mqar_window_k8_near_seed6306,trained,mixed,"[32,64)",1089,1089
+mqar_window_k8_near_seed6306,trained,mixed,"[64,128)",91,2243
+mqar_window_k8_near_seed6306,trained,far,"[128,256)",138,8192

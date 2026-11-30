@@ -1,0 +1,85 @@
+{
+  "acceptance": 0.6,
+  "accepted": 3,
+  "break_even_acceptance": 0.9284460373608079,
+  "cost_ratio_c": 0.8400086386401057,
+  "draft": "offpolicy_seed6305",
+  "draft_forward_calls": 6,
+  "gamma": 4,
+  "host_overhead_seconds": 0.0005861459976586048,
+  "kind": "familiar",
+  "measured_speedup": 1.3823871984101024,
+  "projected_speedup": 0.5319975539493685,
+  "prompt_id": "SHORT-familiar-0011",
+  "proposed": 5,
+  "repetition": 0,
+  "seed": 716801,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.07910090199948172,
+    "rounds": [
+      {
+        "accepted": 0,
+        "bonus": false,
+        "cache_seconds": 0.06840147399998386,
+        "draft_cache_length": 48,
+        "draft_seconds": 0.06171308500051964,
+        "emitted": 1,
+        "proposed": 2,
+        "rejected": true,
+        "sampling_seconds": 0.001374654999381164,
+        "target_cache_length": 48,
+        "verify_seconds": 0.036393592999957036
+      },
+      {
+        "accepted": 3,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 51,
+        "draft_seconds": 0.09428719699644716,
+        "emitted": 3,
+        "proposed": 3,
+        "rejected": false,
+        "sampling_seconds": 0.0020069260062882677,
+        "target_cache_length": 51,
+        "verify_seconds": 0.03594670500024222
+      }
+    ],
+    "tokens": [
+      5097,
+      25,
+      3385,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4129897984,
+  "speculative_seconds": 0.3798106829999597,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.4828530499980843,
+    "eos": true,
+    "prefill_seconds": 0.04219237600045744,
+    "tokens": [
+      11190,
+      311,
+      279,
+      11601,
+      2383,
+      3897,
+      11,
+      279,
+      9106,
+      2038,
+      374,
+      3385,
+      13,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.5250454259985418,
+  "target_passes_per_output_token": 0.75,
+  "target_peak_allocated_bytes": 4114230272,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9738199582733519
+}

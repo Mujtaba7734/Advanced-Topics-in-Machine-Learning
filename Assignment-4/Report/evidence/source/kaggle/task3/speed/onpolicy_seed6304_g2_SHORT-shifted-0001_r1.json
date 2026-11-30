@@ -1,0 +1,77 @@
+{
+  "acceptance": 1.0,
+  "accepted": 4,
+  "break_even_acceptance": 0.8295510344636252,
+  "cost_ratio_c": 0.8046160123160471,
+  "draft": "onpolicy_seed6304",
+  "draft_forward_calls": 5,
+  "gamma": 2,
+  "host_overhead_seconds": 0.00036678299511549994,
+  "kind": "shifted",
+  "measured_speedup": 0.5767081556076383,
+  "projected_speedup": 1.191560911287284,
+  "prompt_id": "SHORT-shifted-0001",
+  "proposed": 4,
+  "repetition": 1,
+  "seed": 916942,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.07660283200311824,
+    "rounds": [
+      {
+        "accepted": 2,
+        "bonus": true,
+        "cache_seconds": 0.06851277399982791,
+        "draft_cache_length": 59,
+        "draft_seconds": 0.060522930001752684,
+        "emitted": 3,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0012851459978264757,
+        "target_cache_length": 59,
+        "verify_seconds": 0.03508420399884926
+      },
+      {
+        "accepted": 2,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 61,
+        "draft_seconds": 0.06339517100059311,
+        "emitted": 2,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0010762300007627346,
+        "target_cache_length": 61,
+        "verify_seconds": 0.03487237300214474
+      }
+    ],
+    "tokens": [
+      24,
+      21,
+      16,
+      15,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4135034368,
+  "speculative_seconds": 0.34171844299999066,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.15400899199812557,
+    "eos": true,
+    "prefill_seconds": 0.04306282100151293,
+    "tokens": [
+      24,
+      21,
+      16,
+      15,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.1970718129996385,
+  "target_passes_per_output_token": 0.6,
+  "target_peak_allocated_bytes": 4117230592,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9084739286112
+}

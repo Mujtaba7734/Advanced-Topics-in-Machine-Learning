@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrr}
+\toprule
+Method & Peak (MiB) & Prefill 512 (ms) & Prefill 2048 (ms) & Decode 64 (ms) \\
+\midrule
+FP16 & 3610 & 149 & 926 & 2292 \\
+Magnitude 50\% & 3611 & 151 & 938 & 2298 \\
+Wanda 50\% & 3611 & 141 & 901 & 2249 \\
+Adaptive 50\% & 3611 & 142 & 902 & 2227 \\
+AWQ INT3 & 3611 & 159 & 977 & 2289 \\
+AWQ INT4 & 3611 & 152 & 941 & 2239 \\
+Mixed, 4-bit budget & 3611 & 154 & 940 & 2213 \\
+\bottomrule
+\end{tabular}

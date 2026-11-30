@@ -1,0 +1,23 @@
+{
+  "correct": false,
+  "draft": "onpolicy_seed6304",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "FR",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0029",
+  "seconds": 0.2979293830030656,
+  "text": "The two-letter code above is:\n\nFrance",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    2038,
+    3403,
+    374,
+    1447,
+    49000,
+    151645
+  ],
+  "truncated": false
+}

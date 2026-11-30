@@ -1,0 +1,215 @@
+[{"stream_name":"stderr","time":6.724663133,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.724700232,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.724706394,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.724710444,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.287320066,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.287347811,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.287361628,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.287366466,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":25.107491492,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":25.107518979,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":25.107524878,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":25.107529432,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":25.107533759,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":25.405530568,"data":"\u001b[0mNote: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":26.977859076,"data":"Writing /kaggle/working/spectral_worker.py\n"}
+,{"stream_name":"stdout","time":26.995446001,"data":"Appending to /kaggle/working/spectral_worker.py\n"}
+,{"stream_name":"stdout","time":27.015613819,"data":"Appending to /kaggle/working/spectral_worker.py\n"}
+,{"stream_name":"stdout","time":27.032036902,"data":"Appending to /kaggle/working/spectral_worker.py\n"}
+,{"stream_name":"stdout","time":27.051007928,"data":"Appending to /kaggle/working/spectral_worker.py\n"}
+,{"stream_name":"stdout","time":27.06944233,"data":"Appending to /kaggle/working/spectral_worker.py\n"}
+,{"stream_name":"stdout","time":39.320566736,"data":"Passed adapter training, forward, dense reference, matching, restoration and condition checks.Passed adapter training, forward, dense reference, matching, restoration and condition checks.\n"}
+,{"stream_name":"stdout","time":39.320598498,"data":"\n"}
+,{"stream_name":"stdout","time":39.379146835,"data":"GPU assignment gsm8k 0 Tesla T4\n"}
+,{"stream_name":"stdout","time":39.379170444,"data":"GPU assignment samsum 1 Tesla T4\n"}
+,{"stream_name":"stdout","time":39.522836256,"data":"Passed adapter training, forward, dense reference, matching, restoration and condition checks.Passed adapter training, forward, dense reference, matching, restoration and condition checks.\n"}
+,{"stream_name":"stdout","time":39.52291155,"data":"\n"}
+,{"stream_name":"stdout","time":39.522921081,"data":"GPU assignment gsm8k 0 Tesla T4\n"}
+,{"stream_name":"stdout","time":39.522925801,"data":"GPU assignment samsum 1 Tesla T4\n"}
+,{"stream_name":"stderr","time":56.129726124,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":56.129748284,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":56.129751468,"data":"I0000 00:00:1795729303.590056      63 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":56.12975429,"data":"I0000 00:00:1795729303.590054      62 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":56.332319126,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":56.332346184,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":56.332351184,"data":"I0000 00:00:1795729303.590056      63 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":56.332364186,"data":"I0000 00:00:1795729303.590054      62 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":56.332368436,"data":"\n"}
+,{"stream_name":"stderr","time":56.332371917,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":56.332375723,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":56.33237952,"data":"I0000 00:00:1795729303.590056      63 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":56.332383372,"data":"I0000 00:00:1795729303.590054      62 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":64.228184571,"data":"\rGenerating train split:   0%|          | 0/14731 [00:00\u003c?, ? examples/s]\rGenerating train split:  68%|██████▊   | 10000/14731 [00:00\u003c00:00, 77816.98 examples/s]\rGenerating train split: 100%|██████████| 14731/14731 [00:00\u003c00:00, 80042.35 examples/s]\n"}
+,{"stream_name":"stderr","time":64.242633508,"data":"\rGenerating validation split:   0%|          | 0/818 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 818/818 [00:00\u003c00:00, 58816.46 examples/s]\n"}
+,{"stream_name":"stderr","time":64.249645111,"data":"\rGenerating test split:   0%|          | 0/819 [00:00\u003c?, ? examples/s]\rGenerating train split:   0%|          | 0/14731 [00:00\u003c?, ? examples/s]\rGenerating train split:  68%|██████▊   | 10000/14731 [00:00\u003c00:00, 77816.98 examples/s]\rGenerating train split: 100%|██████████| 14731/14731 [00:00\u003c00:00, 80042.35 examples/s]\n"}
+,{"stream_name":"stderr","time":64.249662658,"data":"\rGenerating validation split:   0%|          | 0/818 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 818/818 [00:00\u003c00:00, 58816.46 examples/s]\n"}
+,{"stream_name":"stderr","time":64.249669331,"data":"\rGenerating test split:   0%|          | 0/819 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stderr","time":64.249676938,"data":"\rGenerating train split:   0%|          | 0/14731 [00:00\u003c?, ? examples/s]\rGenerating train split:  68%|██████▊   | 10000/14731 [00:00\u003c00:00, 77816.98 examples/s]\rGenerating train split: 100%|██████████| 14731/14731 [00:00\u003c00:00, 80042.35 examples/s]\n"}
+,{"stream_name":"stderr","time":64.249679984,"data":"\rGenerating validation split:   0%|          | 0/818 [00:00\u003c?, ? examples/s]\rGenerating validation split: 100%|██████████| 818/818 [00:00\u003c00:00, 58816.46 examples/s]\n"}
+,{"stream_name":"stderr","time":64.256247021,"data":"\rGenerating test split:   0%|          | 0/819 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 819/819 [00:00\u003c00:00, 62561.65 examples/s]\n"}
+,{"stream_name":"stderr","time":64.458352603,"data":"\rGenerating test split: 100%|██████████| 819/819 [00:00\u003c00:00, 62561.65 examples/s]\n"}
+,{"stream_name":"stderr","time":64.458373221,"data":"\n"}
+,{"stream_name":"stderr","time":64.458377919,"data":"\rGenerating test split: 100%|██████████| 819/819 [00:00\u003c00:00, 62561.65 examples/s]\n"}
+,{"stream_name":"stderr","time":66.47082763,"data":"\rGenerating train split:   0%|          | 0/7473 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 7473/7473 [00:00\u003c00:00, 151019.19 examples/s]\n"}
+,{"stream_name":"stderr","time":66.475123526,"data":"\rGenerating test split:   0%|          | 0/1319 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1319/1319 [00:00\u003c00:00, 358750.21 examples/s]\n"}
+,{"stream_name":"stderr","time":66.623560712,"data":"\rGenerating train split:   0%|          | 0/7473 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 7473/7473 [00:00\u003c00:00, 151019.19 examples/s]\n"}
+,{"stream_name":"stderr","time":66.62357987,"data":"\rGenerating test split:   0%|          | 0/1319 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1319/1319 [00:00\u003c00:00, 358750.21 examples/s]\n"}
+,{"stream_name":"stderr","time":66.623586052,"data":"\n"}
+,{"stream_name":"stderr","time":66.623590192,"data":"\rGenerating train split:   0%|          | 0/7473 [00:00\u003c?, ? examples/s]\rGenerating train split: 100%|██████████| 7473/7473 [00:00\u003c00:00, 151019.19 examples/s]\n"}
+,{"stream_name":"stderr","time":66.623595456,"data":"\rGenerating test split:   0%|          | 0/1319 [00:00\u003c?, ? examples/s]\rGenerating test split: 100%|██████████| 1319/1319 [00:00\u003c00:00, 358750.21 examples/s]\n"}
+,{"stream_name":"stderr","time":67.476666247,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":67.621308952,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":67.67925463,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":67.679279068,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":67.679287269,"data":"\n"}
+,{"stream_name":"stderr","time":67.6793227,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":67.679327082,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":129.171978676,"data":"samsum 42 rollback_0.25\n"}
+,{"stream_name":"stderr","time":129.193804318,"data":"The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":129.200052733,"data":"gsm8k 42 rollback_0.25\n"}
+,{"stream_name":"stderr","time":129.218329676,"data":"The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":129.378927578,"data":"samsum 42 rollback_0.25\n"}
+,{"stream_name":"stdout","time":129.378958405,"data":"gsm8k 42 rollback_0.25\n"}
+,{"stream_name":"stderr","time":129.395630558,"data":"The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stderr","time":129.395652632,"data":"The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stderr","time":129.395658473,"data":"\n"}
+,{"stream_name":"stderr","time":129.395758396,"data":"The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stderr","time":129.395771938,"data":"The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":821.649655137,"data":"samsum 42 rollback_0.5\n"}
+,{"stream_name":"stdout","time":821.856795493,"data":"samsum 42 rollback_0.5\n"}
+,{"stream_name":"stdout","time":1256.249508193,"data":"gsm8k 42 rollback_0.5\n"}
+,{"stream_name":"stdout","time":1256.458595926,"data":"gsm8k 42 rollback_0.5\n"}
+,{"stream_name":"stdout","time":1389.543542073,"data":"samsum 42 rollback_0.75\n"}
+,{"stream_name":"stdout","time":1389.751900349,"data":"samsum 42 rollback_0.75\n"}
+,{"stream_name":"stdout","time":1905.406384806,"data":"samsum 42 gated\n"}
+,{"stream_name":"stdout","time":1905.614150288,"data":"samsum 42 gated\n"}
+,{"stream_name":"stdout","time":2295.920118617,"data":"gsm8k 42 rollback_0.75\n"}
+,{"stream_name":"stdout","time":2296.128870254,"data":"gsm8k 42 rollback_0.75\n"}
+,{"stream_name":"stdout","time":2457.048889405,"data":"samsum 42 whole_project\n"}
+,{"stream_name":"stdout","time":2457.256653786,"data":"samsum 42 whole_project\n"}
+,{"stream_name":"stdout","time":3339.47124437,"data":"samsum 42 whole_scale\n"}
+,{"stream_name":"stdout","time":3339.67857002,"data":"samsum 42 whole_scale\n"}
+,{"stream_name":"stdout","time":3385.083080178,"data":"gsm8k 42 gated\n"}
+,{"stream_name":"stdout","time":3385.290575743,"data":"gsm8k 42 gated\n"}
+,{"stream_name":"stdout","time":4221.455374739,"data":"samsum 42 top2_project\n"}
+,{"stream_name":"stdout","time":4221.663081229,"data":"samsum 42 top2_project\n"}
+,{"stream_name":"stdout","time":4431.586143335,"data":"gsm8k 42 whole_project\n"}
+,{"stream_name":"stdout","time":4431.793859296,"data":"gsm8k 42 whole_project\n"}
+,{"stream_name":"stdout","time":4985.382265219,"data":"samsum 42 top2_scale\n"}
+,{"stream_name":"stdout","time":4985.590288725,"data":"samsum 42 top2_scale\n"}
+,{"stream_name":"stdout","time":5745.445866741,"data":"samsum 42 top2_remove\n"}
+,{"stream_name":"stdout","time":5745.65334827,"data":"samsum 42 top2_remove\n"}
+,{"stream_name":"stdout","time":5822.926657686,"data":"gsm8k 42 whole_scale\n"}
+,{"stream_name":"stdout","time":5823.134266452,"data":"gsm8k 42 whole_scale\n"}
+,{"stream_name":"stdout","time":6503.509645,"data":"samsum 42 whole_distance\n"}
+,{"stream_name":"stdout","time":6503.717540781,"data":"samsum 42 whole_distance\n"}
+,{"stream_name":"stdout","time":7212.463206869,"data":"gsm8k 42 top2_project\n"}
+,{"stream_name":"stdout","time":7212.672280827,"data":"gsm8k 42 top2_project\n"}
+,{"stream_name":"stdout","time":7381.52362607,"data":"samsum 42 top2_distance\n"}
+,{"stream_name":"stdout","time":7381.731705994,"data":"samsum 42 top2_distance\n"}
+,{"stream_name":"stdout","time":8137.078267118,"data":"samsum 42 whole_orientation\n"}
+,{"stream_name":"stdout","time":8137.285875475,"data":"samsum 42 whole_orientation\n"}
+,{"stream_name":"stdout","time":8606.691359116,"data":"gsm8k 42 top2_scale\n"}
+,{"stream_name":"stdout","time":8607.030832907,"data":"gsm8k 42 top2_scale\n"}
+,{"stream_name":"stdout","time":9018.818758163,"data":"samsum 42 top2_orientation\n"}
+,{"stream_name":"stdout","time":9019.026470915,"data":"samsum 42 top2_orientation\n"}
+,{"stream_name":"stderr","time":9789.725833311,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":9855.05108089,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [01:05\u003c03:16, 65.53s/it]\rFetching 4 files: 100%|██████████| 4/4 [01:05\u003c00:00, 16.38s/it]\n"}
+,{"stream_name":"stderr","time":9855.256819825,"data":"\rFetching 4 files:  25%|██▌       | 1/4 [01:05\u003c03:16, 65.53s/it]\rFetching 4 files: 100%|██████████| 4/4 [01:05\u003c00:00, 16.38s/it]\n"}
+,{"stream_name":"stderr","time":9855.256846593,"data":"\n"}
+,{"stream_name":"stderr","time":9855.256851911,"data":"\rFetching 4 files:  25%|██▌       | 1/4 [01:05\u003c03:16, 65.53s/it]\rFetching 4 files: 100%|██████████| 4/4 [01:05\u003c00:00, 16.38s/it]\n"}
+,{"stream_name":"stderr","time":9863.571703093,"data":"\rLoading checkpoint shards:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:   0%|          | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":9871.062650179,"data":"\rLoading checkpoint shards:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  25%|██▌       | 1/4 [00:07\u003c00:22,  7.49s/it]\rLoading checkpoint shards:  25%|██▌       | 1/4 [00:07\u003c00:22,  7.49s/it]\n"}
+,{"stream_name":"stderr","time":9883.690813426,"data":"\rLoading checkpoint shards:  25%|██▌       | 1/4 [00:07\u003c00:22,  7.49s/it]\rLoading checkpoint shards:  50%|█████     | 2/4 [00:20\u003c00:21, 10.51s/it]\rLoading checkpoint shards:  50%|█████     | 2/4 [00:20\u003c00:21, 10.51s/it]\n"}
+,{"stream_name":"stderr","time":9900.530281376,"data":"\rLoading checkpoint shards:  50%|█████     | 2/4 [00:20\u003c00:21, 10.51s/it]\rLoading checkpoint shards:  75%|███████▌  | 3/4 [00:36\u003c00:13, 13.40s/it]\rLoading checkpoint shards:  75%|███████▌  | 3/4 [00:36\u003c00:13, 13.40s/it]\n"}
+,{"stream_name":"stderr","time":9915.663949203,"data":"\rLoading checkpoint shards:  75%|███████▌  | 3/4 [00:36\u003c00:13, 13.40s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:52\u003c00:00, 14.17s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:52\u003c00:00, 13.07s/it]\n"}
+,{"stream_name":"stderr","time":9915.866112521,"data":"\rLoading checkpoint shards: 100%|██████████| 4/4 [00:52\u003c00:00, 14.17s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:52\u003c00:00, 13.07s/it]\n"}
+,{"stream_name":"stderr","time":9915.866147135,"data":"\n"}
+,{"stream_name":"stderr","time":9915.866160303,"data":"\rLoading checkpoint shards: 100%|██████████| 4/4 [00:52\u003c00:00, 14.17s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:52\u003c00:00, 13.07s/it]\n"}
+,{"stream_name":"stdout","time":9943.490188543,"data":"samsum judged 32 of 436 seconds 27\n"}
+,{"stream_name":"stdout","time":9943.69844283,"data":"samsum judged 32 of 436 seconds 27\n"}
+,{"stream_name":"stdout","time":9972.214916215,"data":"samsum judged 64 of 436 seconds 56\n"}
+,{"stream_name":"stdout","time":9972.417419346,"data":"samsum judged 64 of 436 seconds 56\n"}
+,{"stream_name":"stdout","time":10000.721671366,"data":"samsum judged 96 of 436 seconds 85\n"}
+,{"stream_name":"stdout","time":10000.930250229,"data":"samsum judged 96 of 436 seconds 85\n"}
+,{"stream_name":"stdout","time":10030.143935703,"data":"samsum judged 128 of 436 seconds 114\n"}
+,{"stream_name":"stdout","time":10030.346874136,"data":"samsum judged 128 of 436 seconds 114\n"}
+,{"stream_name":"stdout","time":10056.109376529,"data":"gsm8k 42 top2_remove\n"}
+,{"stream_name":"stdout","time":10056.315667755,"data":"gsm8k 42 top2_remove\n"}
+,{"stream_name":"stdout","time":10059.379952683,"data":"samsum judged 160 of 436 seconds 143\n"}
+,{"stream_name":"stdout","time":10059.582695315,"data":"samsum judged 160 of 436 seconds 143\n"}
+,{"stream_name":"stdout","time":10090.531246839,"data":"samsum judged 192 of 436 seconds 174\n"}
+,{"stream_name":"stdout","time":10090.739741054,"data":"samsum judged 192 of 436 seconds 174\n"}
+,{"stream_name":"stdout","time":10120.607250511,"data":"samsum judged 224 of 436 seconds 204\n"}
+,{"stream_name":"stdout","time":10120.818262152,"data":"samsum judged 224 of 436 seconds 204\n"}
+,{"stream_name":"stdout","time":10152.21064512,"data":"samsum judged 256 of 436 seconds 236\n"}
+,{"stream_name":"stdout","time":10152.416591439,"data":"samsum judged 256 of 436 seconds 236\n"}
+,{"stream_name":"stdout","time":10184.374827082,"data":"samsum judged 288 of 436 seconds 268\n"}
+,{"stream_name":"stdout","time":10184.583761161,"data":"samsum judged 288 of 436 seconds 268\n"}
+,{"stream_name":"stdout","time":10215.94866954,"data":"samsum judged 320 of 436 seconds 300\n"}
+,{"stream_name":"stdout","time":10216.157371105,"data":"samsum judged 320 of 436 seconds 300\n"}
+,{"stream_name":"stdout","time":10247.46347922,"data":"samsum judged 352 of 436 seconds 331\n"}
+,{"stream_name":"stdout","time":10247.672475088,"data":"samsum judged 352 of 436 seconds 331\n"}
+,{"stream_name":"stdout","time":10280.202077035,"data":"samsum judged 384 of 436 seconds 364\n"}
+,{"stream_name":"stdout","time":10280.411048506,"data":"samsum judged 384 of 436 seconds 364\n"}
+,{"stream_name":"stdout","time":10312.897317705,"data":"samsum judged 416 of 436 seconds 397\n"}
+,{"stream_name":"stdout","time":10313.108314524,"data":"samsum judged 416 of 436 seconds 397\n"}
+,{"stream_name":"stdout","time":10333.978864952,"data":"samsum judged 436 of 436 seconds 418\n"}
+,{"stream_name":"stdout","time":10334.181641223,"data":"samsum judged 436 of 436 seconds 418\n"}
+,{"stream_name":"stdout","time":10334.62265633,"data":"Results /kaggle/working/spectral-research/samsum/68366ccf08b9c6d2/calibration/511072094ead4e34\n"}
+,{"stream_name":"stdout","time":10334.825441808,"data":"Results /kaggle/working/spectral-research/samsum/68366ccf08b9c6d2/calibration/511072094ead4e34\n"}
+,{"stream_name":"stdout","time":11464.482295136,"data":"gsm8k 42 whole_distance\n"}
+,{"stream_name":"stdout","time":11464.691609512,"data":"gsm8k 42 whole_distance\n"}
+,{"stream_name":"stdout","time":12846.485905177,"data":"gsm8k 42 top2_distance\n"}
+,{"stream_name":"stdout","time":12846.693266866,"data":"gsm8k 42 top2_distance\n"}
+,{"stream_name":"stdout","time":14244.432916919,"data":"gsm8k 42 whole_orientation\n"}
+,{"stream_name":"stdout","time":14244.639521826,"data":"gsm8k 42 whole_orientation\n"}
+,{"stream_name":"stdout","time":15616.309507444,"data":"gsm8k 42 top2_orientation\n"}
+,{"stream_name":"stdout","time":15616.516851282,"data":"gsm8k 42 top2_orientation\n"}
+,{"stream_name":"stderr","time":17004.082591943,"data":"\rLoading checkpoint shards:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:   0%|          | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":17010.899278314,"data":"\rLoading checkpoint shards:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  25%|██▌       | 1/4 [00:06\u003c00:20,  6.82s/it]\rLoading checkpoint shards:  25%|██▌       | 1/4 [00:06\u003c00:20,  6.82s/it]\n"}
+,{"stream_name":"stderr","time":17021.089290672,"data":"\rLoading checkpoint shards:  25%|██▌       | 1/4 [00:06\u003c00:20,  6.82s/it]\rLoading checkpoint shards:  50%|█████     | 2/4 [00:17\u003c00:17,  8.80s/it]\rLoading checkpoint shards:  50%|█████     | 2/4 [00:17\u003c00:17,  8.80s/it]\n"}
+,{"stream_name":"stderr","time":17031.348502024,"data":"\rLoading checkpoint shards:  50%|█████     | 2/4 [00:17\u003c00:17,  8.80s/it]\rLoading checkpoint shards:  75%|███████▌  | 3/4 [00:27\u003c00:09,  9.47s/it]\rLoading checkpoint shards:  75%|███████▌  | 3/4 [00:27\u003c00:09,  9.47s/it]\n"}
+,{"stream_name":"stderr","time":17044.587702293,"data":"\rLoading checkpoint shards:  75%|███████▌  | 3/4 [00:27\u003c00:09,  9.47s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:40\u003c00:00, 11.04s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:40\u003c00:00, 10.18s/it]\n"}
+,{"stream_name":"stderr","time":17044.793906952,"data":"\rLoading checkpoint shards: 100%|██████████| 4/4 [00:40\u003c00:00, 11.04s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:40\u003c00:00, 10.18s/it]\n"}
+,{"stream_name":"stderr","time":17044.793934261,"data":"\n"}
+,{"stream_name":"stderr","time":17044.793940007,"data":"\rLoading checkpoint shards: 100%|██████████| 4/4 [00:40\u003c00:00, 11.04s/it]\rLoading checkpoint shards: 100%|██████████| 4/4 [00:40\u003c00:00, 10.18s/it]\n"}
+,{"stream_name":"stdout","time":17078.60622979,"data":"gsm8k judged 32 of 436 seconds 34\n"}
+,{"stream_name":"stdout","time":17078.817783433,"data":"gsm8k judged 32 of 436 seconds 34\n"}
+,{"stream_name":"stdout","time":17111.44559951,"data":"gsm8k judged 64 of 436 seconds 67\n"}
+,{"stream_name":"stdout","time":17111.657598373,"data":"gsm8k judged 64 of 436 seconds 67\n"}
+,{"stream_name":"stdout","time":17143.619359792,"data":"gsm8k judged 96 of 436 seconds 99\n"}
+,{"stream_name":"stdout","time":17143.825509129,"data":"gsm8k judged 96 of 436 seconds 99\n"}
+,{"stream_name":"stdout","time":17177.816457284,"data":"gsm8k judged 128 of 436 seconds 133\n"}
+,{"stream_name":"stdout","time":17178.023310418,"data":"gsm8k judged 128 of 436 seconds 133\n"}
+,{"stream_name":"stdout","time":17210.1134558,"data":"gsm8k judged 160 of 436 seconds 165\n"}
+,{"stream_name":"stdout","time":17210.319605815,"data":"gsm8k judged 160 of 436 seconds 165\n"}
+,{"stream_name":"stdout","time":17242.927835974,"data":"gsm8k judged 192 of 436 seconds 198\n"}
+,{"stream_name":"stdout","time":17243.139898971,"data":"gsm8k judged 192 of 436 seconds 198\n"}
+,{"stream_name":"stdout","time":17275.743797631,"data":"gsm8k judged 224 of 436 seconds 231\n"}
+,{"stream_name":"stdout","time":17275.955904385,"data":"gsm8k judged 224 of 436 seconds 231\n"}
+,{"stream_name":"stdout","time":17307.692958442,"data":"gsm8k judged 256 of 436 seconds 263\n"}
+,{"stream_name":"stdout","time":17307.899187972,"data":"gsm8k judged 256 of 436 seconds 263\n"}
+,{"stream_name":"stdout","time":17341.672631727,"data":"gsm8k judged 288 of 436 seconds 297\n"}
+,{"stream_name":"stdout","time":17341.885927901,"data":"gsm8k judged 288 of 436 seconds 297\n"}
+,{"stream_name":"stdout","time":17374.540924218,"data":"gsm8k judged 320 of 436 seconds 330\n"}
+,{"stream_name":"stdout","time":17374.747352953,"data":"gsm8k judged 320 of 436 seconds 330\n"}
+,{"stream_name":"stdout","time":17407.306742272,"data":"gsm8k judged 352 of 436 seconds 362\n"}
+,{"stream_name":"stdout","time":17407.519108221,"data":"gsm8k judged 352 of 436 seconds 362\n"}
+,{"stream_name":"stdout","time":17439.607616616,"data":"gsm8k judged 384 of 436 seconds 395\n"}
+,{"stream_name":"stdout","time":17439.814559599,"data":"gsm8k judged 384 of 436 seconds 395\n"}
+,{"stream_name":"stdout","time":17473.277824705,"data":"gsm8k judged 416 of 436 seconds 428\n"}
+,{"stream_name":"stdout","time":17473.484552171,"data":"gsm8k judged 416 of 436 seconds 428\n"}
+,{"stream_name":"stdout","time":17493.834506495,"data":"gsm8k judged 436 of 436 seconds 449\n"}
+,{"stream_name":"stdout","time":17494.036794562,"data":"gsm8k judged 436 of 436 seconds 449\n"}
+,{"stream_name":"stdout","time":17494.768995769,"data":"Results /kaggle/working/spectral-research/gsm8k/375458ebec20feb2/calibration/01f5bf028d5554ff\n"}
+,{"stream_name":"stdout","time":17494.97132386,"data":"Results /kaggle/working/spectral-research/gsm8k/375458ebec20feb2/calibration/01f5bf028d5554ff\n"}
+,{"stream_name":"stderr","time":17503.149818304,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17503.14984771,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17503.363914229,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17503.363938077,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17504.146967387,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":17504.236267733,"data":"[NbConvertApp] Writing 52014 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":17506.679247411,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17507.502479948,"data":"[NbConvertApp] Writing 447579 bytes to __results__.html\n"}
+]

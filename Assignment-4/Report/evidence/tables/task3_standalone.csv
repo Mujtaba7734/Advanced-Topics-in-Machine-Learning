@@ -1,0 +1,16 @@
+draft,workload,prompts,correct,truncated
+offpolicy_seed6304,familiar,30,10,16
+offpolicy_seed6304,math,60,3,46
+offpolicy_seed6304,shifted,30,16,3
+offpolicy_seed6305,familiar,30,10,15
+offpolicy_seed6305,math,60,7,36
+offpolicy_seed6305,shifted,30,18,3
+onpolicy_seed6304,familiar,30,11,16
+onpolicy_seed6304,math,60,1,51
+onpolicy_seed6304,shifted,30,14,5
+onpolicy_seed6305,familiar,30,10,17
+onpolicy_seed6305,math,60,3,37
+onpolicy_seed6305,shifted,30,13,8
+original,familiar,30,9,15
+original,math,60,14,18
+original,shifted,30,13,2

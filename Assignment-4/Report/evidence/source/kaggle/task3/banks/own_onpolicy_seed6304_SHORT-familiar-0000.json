@@ -1,0 +1,22 @@
+[
+  {
+    "bank": "own_onpolicy_seed6304",
+    "kind": "familiar",
+    "position": 1,
+    "producer": "onpolicy_seed6304",
+    "prompt": "Read this report date: May 25, 2020. Return only the month.",
+    "prompt_id": "SHORT-familiar-0000",
+    "response_prefix_token_ids": []
+  },
+  {
+    "bank": "own_onpolicy_seed6304",
+    "kind": "familiar",
+    "position": 2,
+    "producer": "onpolicy_seed6304",
+    "prompt": "Read this report date: May 25, 2020. Return only the month.",
+    "prompt_id": "SHORT-familiar-0000",
+    "response_prefix_token_ids": [
+      11109
+    ]
+  }
+]

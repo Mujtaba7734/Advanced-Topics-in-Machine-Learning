@@ -1,0 +1,8 @@
+Condition,Exact matches,No extraction,Flagged truncation
+Base,569,0,14
+Full FT (625),758,0,12
+Full FT,860,0,9
+Full FT + L2-SP,859,0,6
+LoRA-4,790,1,12
+LoRA-16,827,0,4
+OPLoRA-16,812,0,9

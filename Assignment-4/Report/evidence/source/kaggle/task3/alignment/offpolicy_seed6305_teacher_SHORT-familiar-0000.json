@@ -1,0 +1,26 @@
+[
+  {
+    "bank": "teacher",
+    "expected_acceptance": 0.9919486669823527,
+    "forward_kl": 0.007978374138474464,
+    "greedy_agreement": 1,
+    "kind": "familiar",
+    "position": 1,
+    "position_bin": "1-16",
+    "prompt_id": "SHORT-familiar-0000",
+    "reverse_kl": 0.0477665513753891,
+    "tv": 0.008051333017647266
+  },
+  {
+    "bank": "teacher",
+    "expected_acceptance": 0.9963320409879088,
+    "forward_kl": 0.003040996380150318,
+    "greedy_agreement": 1,
+    "kind": "familiar",
+    "position": 2,
+    "position_bin": "1-16",
+    "prompt_id": "SHORT-familiar-0000",
+    "reverse_kl": 0.006154743023216724,
+    "tv": 0.00366795901209116
+  }
+]

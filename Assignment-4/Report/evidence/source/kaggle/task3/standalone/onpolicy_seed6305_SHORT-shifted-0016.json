@@ -1,0 +1,31 @@
+{
+  "correct": false,
+  "draft": "onpolicy_seed6305",
+  "extracted": "3508",
+  "format_compliant": false,
+  "gold": "3508",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0016",
+  "seconds": 0.5341351289971499,
+  "text": "The count given is already in digit form: **3508**.",
+  "tokens": [
+    785,
+    1760,
+    2661,
+    374,
+    2669,
+    304,
+    15723,
+    1352,
+    25,
+    3070,
+    18,
+    20,
+    15,
+    23,
+    334,
+    13,
+    151645
+  ],
+  "truncated": false
+}

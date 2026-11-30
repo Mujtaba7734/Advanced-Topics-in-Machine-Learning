@@ -1,0 +1,77 @@
+{
+  "acceptance": 1.0,
+  "accepted": 4,
+  "break_even_acceptance": 0.8818356803059659,
+  "cost_ratio_c": 0.8515518562815562,
+  "draft": "onpolicy_seed6305",
+  "draft_forward_calls": 5,
+  "gamma": 2,
+  "host_overhead_seconds": 0.0004321220039855689,
+  "kind": "shifted",
+  "measured_speedup": 0.5441659598548867,
+  "projected_speedup": 1.1280443743216477,
+  "prompt_id": "SHORT-shifted-0004",
+  "proposed": 4,
+  "repetition": 1,
+  "seed": 946963,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.07861749099902227,
+    "rounds": [
+      {
+        "accepted": 2,
+        "bonus": true,
+        "cache_seconds": 0.06735735699840006,
+        "draft_cache_length": 59,
+        "draft_seconds": 0.06228024899610318,
+        "emitted": 3,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0013606489992525894,
+        "target_cache_length": 59,
+        "verify_seconds": 0.03455812600077479
+      },
+      {
+        "accepted": 2,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 61,
+        "draft_seconds": 0.06022150600256282,
+        "emitted": 2,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.001017075999698136,
+        "target_cache_length": 61,
+        "verify_seconds": 0.03423188899978413
+      }
+    ],
+    "tokens": [
+      21,
+      19,
+      22,
+      16,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4135034368,
+  "speculative_seconds": 0.34007646499958355,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.14385707000110415,
+    "eos": true,
+    "prefill_seconds": 0.041200965999451,
+    "tokens": [
+      21,
+      19,
+      22,
+      16,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.18505803600055515,
+  "target_passes_per_output_token": 0.6,
+  "target_peak_allocated_bytes": 4117230592,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9563661348035372
+}

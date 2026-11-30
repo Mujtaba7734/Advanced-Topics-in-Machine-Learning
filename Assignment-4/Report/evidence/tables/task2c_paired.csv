@@ -1,0 +1,6 @@
+comparison,metric,bootstrap_mean,ci_low,ci_high,pairs,resamples
+hybrid_int2_minus_fp16_full,accuracy,-0.02781944444444445,-0.05555555555555558,-0.005555555555555536,180,2000
+int4_channelkey_minus_fp16_full,accuracy,0.0,0.0,0.0,180,2000
+int4_tokenwise_minus_fp16_full,accuracy,-1.0,-1.0,-1.0,180,2000
+question_aware_minus_fp16_full,accuracy,-0.0056444444444444354,-0.01666666666666672,0.0,180,2000
+sink_recent_minus_fp16_full,accuracy,-0.6656222222222222,-0.7333333333333334,-0.5944444444444444,180,2000

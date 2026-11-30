@@ -1,0 +1,9 @@
+\begin{tabular}{lrrrr}
+\toprule
+Method & Fwd 1k (ms) & Fwd+bwd 1k (ms) & Fwd 8k (ms) & Peak 8k (MiB) \\
+\midrule
+Dense & 2.496 & 6.350 & 115.706 & 4271.2 \\
+Tiled & 5.931 & 17.527 & 239.716 & 68.3 \\
+PyTorch SDPA & 0.212 & 0.976 & 5.514 & 55.2 \\
+\bottomrule
+\end{tabular}

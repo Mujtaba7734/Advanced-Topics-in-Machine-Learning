@@ -1,0 +1,138 @@
+\documentclass{article}
+\usepackage[final,main]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\resulttable}[3]{\begin{table}[!htbp]\centering\small
+\caption{#2}\label{#3}\input{evidence/tables/#1}\end{table}}
+\newcommand{\resultfigure}[3]{\begin{figure}[!htbp]\centering
+\includegraphics[width=0.90\linewidth,height=0.36\textheight,keepaspectratio]{evidence/figures/#1.pdf}
+\caption{#2}\label{#3}\end{figure}}
+
+\title{Compressing Weights, Preserving Context, Accelerating Generation}
+\author{Muhammad Mujtaba \\ 28100480}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report studies how much a language model can be compressed before its answers change, which earlier tokens it needs to retrieve an answer, and whether a smaller model can help it generate tokens faster. At 50\% sparsity, Wanda answered 58.15\% of HellaSwag questions correctly, compared with 39.90\% when weights were removed by magnitude alone. In associative recall, the dense model recovered the correct value on 99.93\% of distant queries. Applying a local window to the same trained model reduced that accuracy to 1.56\%. When compressing the context cache, selecting tokens using the question gave 179 correct answers out of 180, compared with 60 for keeping the first and most recent tokens at the same storage budget. Training the draft on target responses raised four-token proposal acceptance from 74\% to about 78\%. The target made fewer passes per output token, but generating proposals and updating the cache still made decoding slower overall.
+
+\noindent\href{https://github.com/Mujtaba7734/Advanced-Topics-in-Machine-Learning}{github.com/Mujtaba7734/Advanced-Topics-in-Machine-Learning}
+\end{abstract}
+
+\section{Introduction and research questions}
+Task 1 tests whether giving more storage to the parts of a model that are most affected by compression helps preserve its answers. Pruning methods are compared at the same overall sparsity, and quantization methods are compared at the same packed size. Perplexity on WikiText-2 and C4 measures how the probability of ordinary text changes. HellaSwag tests whether those changes also affect which ending the model chooses for a short scenario.
+
+Task 2 first compares three ways to compute exact attention on the same inputs. Output and gradient checks establish how closely the methods agree before their time and memory use are compared. The recall experiment then holds the trained model fixed and changes how far back it can look for a value. The cache experiment holds the question fixed and changes which earlier tokens are kept and how precisely they are stored.
+
+Task 3 tests whether training a draft to agree with the target makes generation faster. The two training methods differ in who generates the response leading up to each prediction. Each draft is evaluated with two and four proposals per round. The accepted fraction measures agreement during generation, while elapsed time includes the cost of proposing, checking, and storing those tokens.
+
+\noindent\textbf{Common setup.}
+Evaluation items were fixed within each comparison. The common seed was 6304. Recall used three seeds and draft training used two. Timings came from saved Kaggle runs (Appendix~\ref{app:evidence}).
+
+\section{Task 1: Model Compression}
+\noindent\textbf{Setup.}
+The Qwen2.5-1.5B base model \citep{yang2024qwen} was compressed in two ways. Pruning removed weights from the attention and feed-forward projections in each block. Quantization kept the weights and reduced the number of bits used to store them. Each condition started independently from the original model. The embeddings, normalization parameters, biases, and output head stayed fixed.
+
+Magnitude pruning ranked weights by their absolute value. Wanda also used the size of the input to each weight. A small weight can still make a large contribution when its input is large. The adaptive variant first pruned each projection on 128 C4 calibration windows and measured how much its output changed. Projections whose outputs changed more kept more weights. The mixed-precision variant used a similar test with quantized weights to decide which projections received more bits.
+
+Each model predicted the next token on 50,000 scored tokens from WikiText-2 \citep{merity2016wikitext} and another 50,000 from held-out C4 \citep{raffel2020t5}. Lower perplexity means the model assigned higher probability to the observed text. On HellaSwag \citep{zellers2019hellaswag}, the model scored possible endings to a short scenario and selected the ending with the highest log likelihood per character. Table~\ref{tab:compression} gives length-normalized accuracy. On the 512-item subset, the uncompressed model scored 46.29\% using raw likelihood and 58.01\% after length normalization. On all 2,000 items, the corresponding scores were 50.35\% and 69.35\%. Each compressed model is compared with the baseline on the same items. 
+% TODO: Check full-set and subset item counts when discussing pruning.
+
+\subsection{Results and analysis}
+\resulttable{task1_all}{Model size, perplexity, and HellaSwag accuracy.}{tab:compression}
+
+\noindent\textbf{RQ 1.} At 25\% sparsity, WikiText-2 perplexity was 21.33 for magnitude pruning and 16.55 for Wanda. At 50\%, it rose to 127.8 and 25.5, respectively. Each output of a projection is a sum of terms of the form $w_j x_j$. Removing a small weight can still change the sum substantially when its input is large. Wanda accounts for both terms when choosing which weights to keep. This likely explains why its advantage over magnitude pruning grew between 25\% and 50\% sparsity. Even Wanda reached a perplexity above 65,000 at 75\% sparsity. At 50\%, forcing Wanda to keep two weights in each group of four also reduced correct HellaSwag answers from 277 to 229 on the same 512 items. The group restriction can force out a useful weight when several important inputs fall together.
+
+On validation row 93, a woman tilts a kitchen appliance toward the viewer. The four endings describe turning its dial (correct), sliding a blade, measuring a piece of cake, or taking out a lemon. In that order, Wanda's scores per character were $-0.534$, $-0.540$, $-0.684$, and $-0.586$ at 50\% sparsity. Magnitude pruning gave $-0.888$, $-0.798$, $-0.814$, and $-0.879$. Sliding the blade overtook turning the dial. This was the first saved item on which Wanda was correct and magnitude pruning was wrong at this sparsity.
+
+\noindent\textbf{RQ 2.} Across 28 layers, the attention output projection had the lowest median pruning error. At 50\% overall sparsity it lost a median 71\% of its weights, compared with 49\% for the feed-forward gate. Under the 3-bit budget, the median assignment was 8 bits for keys and 2 for attention outputs. The rule rewarded the estimated reduction in error per byte, so both the probe error and the size of the projection affected the allocation (Figures~\ref{fig:prune-map} and~\ref{fig:bits-map}).
+
+\noindent\textbf{RQ 3.} Adaptive pruning lost 5.66 HellaSwag points against uniform Wanda at 50\% sparsity (Table~\ref{tab:compression-paired}). At 75\%, C4 perplexity still rose, but the HellaSwag interval included zero. Perplexity changes whenever a token probability changes. A HellaSwag answer changes only when another ending moves into first place. Mixed precision also lost 25.02 points against AWQ at the 3-bit budget and 4.97 at the 4-bit budget. At 3 bits the median calibration error actually fell from 0.0163 to 0.00550 while WikiText-2 perplexity rose from 29.32 to 543.3. The probe measured each projection separately. In the full model, changing a key can change which earlier tokens a query attends to. The next layer then receives a different mixture of their values. Errors like this can build up across layers even when the typical projection changes little in isolation. The experiment measured the final loss, so the contribution of any one layer remains unclear.
+
+\noindent\textbf{RQ 4.} AWQ INT4 reduced estimated storage from 2,944 to 1,110 MiB, including the information needed to decode the weights. Both models still ran dense FP16 operations, peaked near 3,610 MiB and took 2.24--2.29 seconds to generate 64 tokens. The packed weights therefore saved space on paper while the kernel still processed full-size tensors. The logs repeat a common 22.7-second calibration time across conditions, so they cannot establish the extra calibration time for each allocation rule (Table~\ref{tab:compression-resources}).
+
+\section{Task 2: Attention and Context Memory}
+\noindent\textbf{Setup.}
+The first experiment tested whether attention could use less GPU memory while producing the same output. Dense attention stored a score for every query and key. Tiled attention read the keys in blocks and updated the softmax after each block. PyTorch scaled dot-product attention (SDPA) \citep{pytorchSDPA} selected an available kernel. The three methods were timed at six lengths from 256 to 8,192 tokens in FP16 and FP32. Each condition used ten warmups and ten timed repetitions. Timings that included the backward pass were available through 1,024 tokens.
+
+In associative recall, each query repeated an earlier key. A prediction counted as correct when it matched the value paired with that key. In the cache experiment, the same model answered the same questions after different policies compressed the stored context. A correct answer required retrieving the reference value from the prompt.
+% TODO: Identify the fixed-checkpoint comparison when explaining recall.
+
+\subsection{Results and analysis}
+\subsubsection*{2A. Exact attention}
+\resulttable{task2a_main}{FP16 attention time and peak GPU memory.}{tab:attention}
+\resultfigure{task2a_time_memory}{Forward time and peak GPU memory by sequence length.}{fig:attention-time}
+\noindent\textbf{RQ 1.} Tiling and SDPA both matched dense attention within $4.8\times10^{-7}$ on the output check. Appendix Table~\ref{tab:attention-checks} gives the differences for each method. Gradient differences were below $4\times10^{-6}$. Changing a future token left earlier outputs unchanged. The length-by-dtype checks used dense FP32 as the reference. Across 256--1,024 tokens, maximum SDPA output error was below $0.001$ in FP16 and $7\times10^{-7}$ in FP32 (Appendix Table~\ref{tab:grid-errors}). Peak memory includes backward and reference checks through 1,024 tokens and forward execution only at longer lengths. All three methods still compared each query with its eligible keys. What changed was how many scores were stored at once. At 8,192 tokens, tiling reduced peak memory from 4,271 to 68 MiB, but the Python loop took 240 ms compared with 116 ms for dense attention. PyTorch selected its efficient-attention backend throughout the saved grid. At 8,192 tokens it used 55 MiB and took 5.51 ms. Its optimized kernel also completed the forward and backward passes at 1,024 tokens in 0.98 ms, compared with 6.35 ms for dense and 17.53 ms for tiled attention.
+
+\subsubsection*{2B. Associative recall}
+The multi-query associative recall (MQAR) runs compared dense, local-window, linear, and dilated attention. Each variant trained on near or mixed distances for 4,500 updates with seeds 6304--6306. A second test took the trained dense model and applied a local window during evaluation. The weights and queries stayed fixed. Near queries were 1--63 tokens from their keys and far queries were 128--250 tokens away. Table~\ref{tab:mqar-load} uses a dash where a comparison was unavailable.
+
+\resulttable{task2b_main}{Recall accuracy at \(K=16\), averaged over three seeds.}{tab:mqar}
+
+\resultfigure{task2b_mask}{Recall with 16 pairs. Each dot represents one seed.}{fig:mask}
+
+\noindent\textbf{RQ 2.} The near-trained dense model answered 99.93\% of far queries correctly. Applying a window to those same weights reduced far recall to 1.56\% while keeping near recall at 100\%. The window-trained model gave the same scores. Each of the two attention layers could look back at most 63 positions under the window. Even if one layer passed information to the next, the query could reach back only 126 positions. The closest far key was 128 positions away, with its value immediately after it. Both were therefore out of reach. Near queries could still read the value directly. This explains why the same weights gave such different results on the two sets (Figure~\ref{fig:mask}).
+
+Adding more pairs also made recall harder. From four to 16 pairs (Table~\ref{tab:mqar-load}), mixed-set accuracy fell from 49.50\% to 6.48\% for linear attention and from 27.80\% to 6.11\% for dilated attention. Linear attention adds the key and value information from each pair to one running sum per head. With more pairs in that sum, a query may also pick up contributions from other values. In the dilated model, two heads looked back locally and two could attend directly to every fourth position. A distant value between those positions had to reach the query through an intermediate token. Both restrictions could account for errors, although these runs changed the trained model as well as its access. On one CPU thread, dense causal attention took 0.89 ms and selecting the top 64 scores per query took 5.49 ms including attention (256 tokens, four heads, 30 timed forwards). Both computed the full score matrix before selection. This operator test measures selection cost. Recall for a trained content-selected model remains unknown.
+
+With 16 pairs, mixed-trained dense accuracy averaged 37.67\%, combining 6.38\%, 99.99\%, and 6.65\% across seeds. Before final testing, the prediction was that two local and two global heads would beat the window, linear, and dilated models on mixed and far queries but finish below dense attention. The first part held. The intervention also exceeded the dense mean on both splits, contrary to the second part. It reached 49.30\% on mixed queries and 49.40\% on far queries. The two global heads could read any earlier value directly. Giving them that access changed which tokens they could use while keeping the number of trainable parameters fixed. Its mixed scores still ranged from 6.06\% to 99.98\%, so the higher mean gives limited evidence that it trains more reliably than dense attention (Figure~\ref{fig:learning}).
+
+\subsubsection*{2C. KV-cache retrieval}
+The Qwen2.5-1.5B-Instruct evaluation edits the context KV cache before processing the question suffix. Compressed policies share a per-prompt budget set by the channel-wise INT4 layout. Eviction retains selected full-precision positions. Quantized policies keep the context at lower precision, and the hybrid keeps selected positions in FP16 with INT2 elsewhere. That layout groups keys by channel and values by token.
+
+\resulttable{task2c_main}{Accuracy and cache cost on 180 prompts.}{tab:kv}
+\resulttable{task2c_int4_cases}{Answers and next-token KL for matched INT4 cases.}{tab:kv-cases}
+
+\noindent\textbf{RQ 3.} Question-aware eviction answered 179 of 180 questions correctly, compared with 60 for keeping the first and most recent tokens. Both used 30.71 MiB. The question-aware rule kept 99.98\% of evidence tokens in FP16, compared with 33.33\% for the other rule. The reference answer also became more likely, with mean negative log likelihood falling from 9.16 to 0.018. These measurements explain why the choice of positions mattered. Selecting by position alone often discarded the value needed for the answer. Keeping selected positions in FP16 and the rest at two bits gave 175 correct answers at 29.75 MiB.
+
+The two INT4 layouts each used 30.73 MiB, yet token-wise INT4 scored 0/180 and channel-wise keys scored 180/180. For the 2,048-token case with the evidence at the start, the reference answer was 26836. Channel-wise keys gave 26836, while token-wise INT4 produced no extracted answer (Table~\ref{tab:kv-cases}). The table uses the first case at each length and position without distractors. A dash marks an empty answer. Across the same 180 prompts, mean squared error in the reconstructed keys fell from 3.874 to 0.0081 when keys were grouped by channel. The mean error in the values was 0.0138 for both layouts. A query uses the keys to decide which positions to read, so the larger key errors could have changed which values received attention. The output distribution showed the same pattern. Post-prefill logit KL averaged 5.338 for token-wise INT4 and 0.0025 for channel-wise keys. The measurements narrow the failure to the key side of this comparison. They leave open whether grouping alone or an error in its implementation caused the gap.
+
+\noindent\textbf{RQ 4.} Both eviction policies took about 36 ms to process the prompt before compression and 186--187 ms to decode. The difference appeared when choosing the positions to keep. Question-aware preprocessing took 80 ms, compared with 29 ms for the simpler rule. The FP16/INT2 hybrid took 657 ms to prepare. Channel-wise INT4 used 30.73 MiB packed, but restoring the cache to FP16 brought its live size back to about 108 MiB. It decoded in 227 ms, close to 224 ms for full FP16. In the separate packing test, including unpacking raised decode time from 5.7 to 16.8 ms at batch one and 2,048 tokens (Table~\ref{tab:cache-packing}).
+
+\section{Task 3: Draft-Model Distillation for Speculative Decoding}
+\noindent\textbf{Setup.}
+The Qwen2.5-0.5B-Instruct draft model proposed tokens and the Qwen2.5-1.5B-Instruct target model checked several proposals in one pass. The target stayed frozen. Each training run started from the same draft and updated rank-8 LoRA adapters on its query, key, value, and output projections, with scaling parameter 16. Both methods trained on the next-token probabilities assigned by the target. In off-policy training, the preceding tokens came from a fixed set of target responses. In on-policy training, the updated draft generated fresh responses for the target to score. Each seed used 30,000 scored math tokens and 10,000 short-form tokens.
+
+Acceptance counts accepted tokens as a fraction of all proposed tokens. The speed ratio divides target-only time by speculative time, so a value above one means speculation finished sooner. The speed evaluation used 60 GSM8K prompts \citep{cobbe2021gsm8k} and 60 short-form prompts, split evenly between familiar and shifted templates. Each draft was timed with two and four proposals over two repetitions per prompt, using an adjacent target-only reference. Generation stopped at the end-of-sequence token or after 64 tokens. Standalone answers had separate limits of 512 tokens for math and 32 for short-form.
+% TODO: Distinguish the speed benchmark from standalone answer scoring.
+
+\subsection{Results and analysis}
+For target distribution $p$ and draft distribution $q$, proposals are accepted with probability $\min(1,p(x)/q(x))$. On rejection the sampler draws from the normalized positive part of $p-q$. If all proposals are accepted, it can emit one additional target draw. Appendix Table~\ref{tab:smoke} reports the local Markov test. In a local rerun with 100,000 sequences per sampler, the exact sampler gave $p=0.293$ against the target probabilities for all 27 three-token outcomes. Using the wrong replacement distribution gave $p<0.01$. Three further tests forced a rejection followed by EOS, acceptance of a proposed EOS, and EOS on the bonus draw. On each test, both caches held exactly the prompt and returned tokens, in order.
+
+All four runs used 157 updates. Off-policy training took 3,965--4,088 seconds and on-policy training took 2,330--2,342 seconds (see Appendix Table~\ref{tab:distillation}). The component timings are incomplete, so the totals alone cannot explain the difference.
+
+\noindent\textbf{RQ 1.} On the same first 16 positions of teacher-generated math responses, expected acceptance rose from 88.42\% for the original draft to 89.57--89.82\% off-policy and 88.80--88.84\% on-policy. The off-policy drafts had trained on teacher continuations, which may explain their larger gain there. For off-policy seed 6304, expected acceptance was 87.69\% on original-draft prefixes and 87.26\% on its own prefixes. Changing who supplied the earlier tokens changed the agreement measured for the same draft. Exact speculative sampling gives the target law by correcting rejected proposals. The Markov test supports that prediction. The language-model prefix banks used separate samples and lack a direct test of equality.
+
+\resulttable{task3_all}{Acceptance and speed by proposal count.}{tab:speculation}
+\resultfigure{task3_speed}{Mean speed relative to target-only decoding.}{fig:speed}
+
+\noindent\textbf{RQ 2.} With four proposals, off-policy seed 6304 accepted 86.2\% on familiar short answers, 76.3\% on shifted short answers, and 74.9\% on math. Math outputs averaged 63.7 tokens and took 16.6 rounds, compared with 18.6 tokens and 5.3 rounds on familiar prompts. The model had more rounds in which to disagree on a longer answer. Position mattered even within math. On teacher prefixes, expected acceptance fell from 89.57\% at positions 1--16 to 86.21\% at 17--32, then rose to 87.94\% at 33--64 (Figure~\ref{fig:alignment}). Domain and length varied together in the prompt comparison, so these results cannot isolate either effect.
+
+\noindent\textbf{RQ 3.} On a fixed prefix, expected acceptance is $1-\mathrm{TV}(p,q)$, the probability mass shared by the two models. Off-policy training lowered forward KL on early teacher math prefixes from 0.154 to 0.111--0.119. The direction carried over to generation. Four-proposal acceptance rose from 74.0\% to 78.1\% and 78.0\%, and target passes per output token fell from 0.564 to 0.527 and 0.524. A single-prefix score cannot predict a whole round exactly. Each accepted token changes the prefix for the next proposal, and a rejection ends the accepted run. With two proposals the original draft accepted a higher fraction (83.1\%) but needed more target passes per token (0.744), since each check could emit fewer tokens.
+
+Both off-policy acceptance intervals excluded zero at four proposals. The two on-policy intervals included zero, as did all four intervals for changes in speed. Off-policy seed 6304 generated 14.8 tokens/s compared with 25.6 for the target alone. The slowdown persisted when measured per output token.
+
+The original four-proposal draft spent 118 ms per round drafting, 35 ms checking proposals, 2 ms sampling, and 63 ms updating caches (Figure~\ref{fig:round-time}). The draft generated the four proposals in order because each new token depended on the one before it. Once all four were available, the target could check them together in one pass. Distillation improved the chance that a proposal was accepted, but each round still paid for those successive draft steps and the cache updates. Together they took over five times as long as verification. For off-policy seed 6304 the timing model predicted a speed ratio of 0.802, compared with 0.651 measured. Its mean break-even acceptance was 92.7\% on cases with a finite threshold, well above the observed 78.1\%.
+
+\resulttable{task3_intervals}{Paired changes from the original draft across 120 prompts.}{tab:speculation-paired}
+\resulttable{task3_workloads}{Mean speed by workload with four proposals.}{tab:speculation-workloads}
+\resulttable{task3_standalone}{Correct answers from each draft used alone.}{tab:standalone}
+
+\noindent\textbf{RQ 4.} On shifted short answers, both off-policy drafts had a higher speed ratio than the original draft (about 0.70 versus 0.522), but all remained slower than the target alone. Short answers can end before a round uses all its proposals. On 24 math prompts forced to generate exactly 64 tokens, all five ratios still fell below 0.65. Early stopping therefore explains only part, if any, of the slowdown. Draft passes and cache updates still had to run on each round.
+
+The distilled drafts correctly answered 1--7 of 60 standalone math questions, versus 14 for the original. On shifted short-form questions, off-policy accuracy rose from 13/30 to 16/30 and 18/30 (Table~\ref{tab:standalone}). Acceptance and standalone quality measure different objectives, since exact speculative decoding samples from the target and standalone generation samples from the draft.
+
+The merged adapters preserved top-1 choices in the saved FP16 validation batch, despite maximum absolute logit differences of 0.125--0.206 (Table~\ref{tab:merge}). No separate unmerged timing was recovered. With four proposals, the off-policy 6304 draft took about 2.57 seconds per request on average against 1.49 seconds for its adjacent target-only runs. An upfront training cost $C$ breaks even after $C/(t_{\mathrm{target}}-t_{\mathrm{spec}})$ requests only when the denominator is positive. It is negative here, so there is no deployment break-even against target-only at those measured costs.
+
+\section{Conclusion}
+At 50\% sparsity, the model kept more of its HellaSwag accuracy when pruning accounted for the inputs to each weight. Pruning fewer weights from the projections with larger calibration errors gave lower accuracy than applying Wanda uniformly. The calibration probe measured local changes, while the benchmark scored the final choice of ending. In recall, the same trained weights lost almost all far-query accuracy once the window put the key out of reach. In cache retrieval, using the question to preserve the relevant tokens recovered 119 more answers at the same mean size. Off-policy training also improved the decision it was trained to make. The draft more often proposed a token the target accepted. The saved target passes were too few to pay for generating the proposals and updating the caches.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\input{appendix}
+\end{document}
+
+

@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "onpolicy_seed6304",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "DE",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0011",
+  "seconds": 0.06719698199958657,
+  "text": "DE",
+  "tokens": [
+    1150,
+    151645
+  ],
+  "truncated": false
+}

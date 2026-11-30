@@ -1,0 +1,1150 @@
+{
+  "benchmarks": [
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        1.3509400000657479,
+        1.3656870000886556,
+        1.3018640001973836,
+        1.314844000262383,
+        1.4245649999793386,
+        1.3494610002453555,
+        1.3815960001011263,
+        1.3622270002997539,
+        1.278547999845614,
+        1.3390970002546965
+      ],
+      "forward_ms": [
+        0.37401700001282734,
+        0.5831070002386696,
+        0.3691839997372881,
+        0.6764989998373494,
+        0.5806529998153565,
+        0.5726149997826724,
+        0.6121299998085306,
+        0.579325000217068,
+        0.6343740001284459,
+        0.551571999949374
+      ],
+      "gradient_max_abs_vs_fp32": 1.0819348972290754e-07,
+      "length": 256,
+      "operator": "dense",
+      "output_max_abs_vs_fp32": 0.0009281635284423828,
+      "peak_allocated_bytes": 31523840,
+      "peak_reserved_bytes": 52428800,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        2.951925999695959,
+        2.774798000245937,
+        2.683468999748584,
+        2.2301999997580424,
+        2.2118429997135536,
+        2.2624190000897215,
+        2.279142999668693,
+        2.3382320000564505,
+        2.1977090000291355,
+        2.2808960002294043
+      ],
+      "forward_ms": [
+        0.6619010000576964,
+        0.9722949998831609,
+        1.0839210003723565,
+        1.1838790001093003,
+        1.2264889996913553,
+        1.2641759999496571,
+        1.2509899997894536,
+        1.2327809999987949,
+        1.4062579998608271,
+        1.1715259997799876
+      ],
+      "gradient_max_abs_vs_fp32": 8.220558811444789e-08,
+      "length": 256,
+      "operator": "tiled",
+      "output_max_abs_vs_fp32": 0.0009047985076904297,
+      "peak_allocated_bytes": 32867328,
+      "peak_reserved_bytes": 54525952,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        0.6507400003101793,
+        0.6487989999186539,
+        0.6632990002799488,
+        0.6402770000022429,
+        0.7024029996500758,
+        0.6460570002673194,
+        0.6342840001707373,
+        0.6829939998169721,
+        0.6503370000245923,
+        0.6342410001707321
+      ],
+      "forward_ms": [
+        0.11482599984447006,
+        0.11616200026765,
+        0.11225900016142987,
+        0.1106489999074256,
+        0.11064499994972721,
+        0.1245290000042587,
+        0.11623900036283885,
+        0.23570700022901292,
+        0.11463600003480678,
+        0.11140000015075202
+      ],
+      "gradient_max_abs_vs_fp32": 8.174681624950608e-07,
+      "length": 256,
+      "operator": "sdpa",
+      "output_max_abs_vs_fp32": 0.0009579658508300781,
+      "peak_allocated_bytes": 28902400,
+      "peak_reserved_bytes": 54525952,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        1.0855599998649268,
+        1.1009720001311507,
+        1.1167859997840424,
+        1.1429989999669488,
+        1.1447460001363652,
+        1.190359000247554,
+        1.1532260000421957,
+        1.1137900000903755,
+        1.0860079996746208,
+        1.0535930000514782
+      ],
+      "forward_ms": [
+        0.29064999989714124,
+        0.45049199979985133,
+        0.5529670002033527,
+        0.5420140000751417,
+        0.6380400000125519,
+        0.5446850000225822,
+        0.6238250002752466,
+        0.5036369998379087,
+        0.6391379997694457,
+        0.5198939998081187
+      ],
+      "gradient_max_abs_vs_fp32": 0.0,
+      "length": 256,
+      "operator": "dense",
+      "output_max_abs_vs_fp32": 0.0,
+      "peak_allocated_bytes": 32310272,
+      "peak_reserved_bytes": 54525952,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        1.8569239996395481,
+        1.8661290000636654,
+        3.147989999888523,
+        3.4780230002979806,
+        2.8409199999259727,
+        2.654013000210398,
+        2.2584769999411947,
+        3.1158850001702376,
+        3.135398999802419,
+        3.0750749997423554
+      ],
+      "forward_ms": [
+        0.5428320000646636,
+        0.8701599999767495,
+        1.013236999824585,
+        1.0501579999981914,
+        0.8500979997734248,
+        1.0159080002267729,
+        0.9654440000304021,
+        0.9887969999908819,
+        0.9897679997266096,
+        1.0613300000841264
+      ],
+      "gradient_max_abs_vs_fp32": 3.092281986027956e-11,
+      "length": 256,
+      "operator": "tiled",
+      "output_max_abs_vs_fp32": 5.364418029785156e-07,
+      "peak_allocated_bytes": 32343040,
+      "peak_reserved_bytes": 54525952,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        0.9305439998570364,
+        0.9161220000351022,
+        0.9251599999515747,
+        1.015184000152658,
+        1.0208249996139784,
+        0.9850809997260512,
+        0.8880189998308197,
+        0.9033579999595531,
+        0.9002449996842188,
+        0.9116740002355073
+      ],
+      "forward_ms": [
+        0.2046449999397737,
+        0.18275399997946806,
+        0.17511400028524804,
+        0.173166999957175,
+        0.19453799995972076,
+        0.23286600026040105,
+        0.23139099994295975,
+        0.2648330000738497,
+        0.25861199992505135,
+        0.22720399965692195
+      ],
+      "gradient_max_abs_vs_fp32": 8.731149137020111e-11,
+      "length": 256,
+      "operator": "sdpa",
+      "output_max_abs_vs_fp32": 5.066394805908203e-07,
+      "peak_allocated_bytes": 28115968,
+      "peak_reserved_bytes": 54525952,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        2.1978209997541853,
+        2.178278999963368,
+        2.1804889997838472,
+        2.232523000202491,
+        2.1931590003987367,
+        2.1813630000906414,
+        2.1848020001016266,
+        2.169857999888336,
+        2.22349400019084,
+        2.179410000280768
+      ],
+      "forward_ms": [
+        0.8919669999158941,
+        0.8777950001785939,
+        0.9294800001953263,
+        0.9463870001127361,
+        0.892014000328345,
+        0.9055360001184454,
+        0.9000289996947686,
+        0.8929630002967315,
+        0.8447110003544367,
+        0.8787629999460478
+      ],
+      "gradient_max_abs_vs_fp32": 9.017867341754027e-08,
+      "length": 512,
+      "operator": "dense",
+      "output_max_abs_vs_fp32": 0.0006589889526367188,
+      "peak_allocated_bytes": 62915584,
+      "peak_reserved_bytes": 81788928,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        6.153074999929231,
+        5.927417000293644,
+        6.346582000333001,
+        5.997054000090429,
+        6.0226479999982985,
+        5.528138000045146,
+        10.749317000318115,
+        6.348178000280313,
+        6.443815999773506,
+        13.000677000036376
+      ],
+      "forward_ms": [
+        1.9440159999248863,
+        2.4433600001430023,
+        2.4590680000073917,
+        2.53436299999521,
+        2.5438960001338273,
+        2.516415000172856,
+        2.62421599973095,
+        2.61426199995185,
+        2.755172999968636,
+        2.618490999793721
+      ],
+      "gradient_max_abs_vs_fp32": 9.777556897461182e-08,
+      "length": 512,
+      "operator": "tiled",
+      "output_max_abs_vs_fp32": 0.0009608268737792969,
+      "peak_allocated_bytes": 59769856,
+      "peak_reserved_bytes": 88080384,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        0.8506879999004013,
+        0.7869360001677705,
+        0.8247219998338551,
+        0.8027300000321702,
+        0.8585810001022764,
+        0.8557400001336646,
+        0.8423439999205584,
+        0.7863100004215084,
+        0.8099270003185666,
+        0.7994460002009873
+      ],
+      "forward_ms": [
+        0.22235699998418568,
+        0.19858499990732525,
+        0.21705000017391285,
+        0.19493899981171126,
+        0.19321799982208177,
+        0.19415699989622226,
+        0.205348000235972,
+        0.1999790001718793,
+        0.19554299979063217,
+        0.22152100018502097
+      ],
+      "gradient_max_abs_vs_fp32": 8.433100333604671e-07,
+      "length": 512,
+      "operator": "sdpa",
+      "output_max_abs_vs_fp32": 0.00098419189453125,
+      "peak_allocated_bytes": 57672704,
+      "peak_reserved_bytes": 88080384,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        2.2219590000531753,
+        2.2178290000738343,
+        2.210266000020056,
+        2.209945999766205,
+        2.2069439996812434,
+        2.3143400003391434,
+        2.565135000168084,
+        2.413716000319255,
+        2.2882779999235936,
+        2.420230999632622
+      ],
+      "forward_ms": [
+        0.8555790000173147,
+        0.8559140001125343,
+        0.8534780004083586,
+        0.8504689999426773,
+        0.8717280002201733,
+        0.8437430001322355,
+        0.8576750001338951,
+        0.8545830000912247,
+        0.8527280001544568,
+        0.846364999688376
+      ],
+      "gradient_max_abs_vs_fp32": 0.0,
+      "length": 512,
+      "operator": "dense",
+      "output_max_abs_vs_fp32": 0.0,
+      "peak_allocated_bytes": 64488448,
+      "peak_reserved_bytes": 88080384,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        5.8648559997891425,
+        5.88779899999281,
+        5.887713999982225,
+        6.264431999625231,
+        6.242836000183161,
+        6.776193999940006,
+        6.994416999987152,
+        6.91509699981907,
+        6.889861999752611,
+        6.391949999851931
+      ],
+      "forward_ms": [
+        1.5038000001368346,
+        2.459076999912213,
+        2.636339000218868,
+        2.333846000055928,
+        2.486612999746285,
+        2.086881000195717,
+        2.249264000056428,
+        2.646761000050901,
+        2.6227319999634346,
+        2.5923610000972985
+      ],
+      "gradient_max_abs_vs_fp32": 4.001776687800884e-11,
+      "length": 512,
+      "operator": "tiled",
+      "output_max_abs_vs_fp32": 6.854534149169922e-07,
+      "peak_allocated_bytes": 60294144,
+      "peak_reserved_bytes": 88080384,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        1.3810209998155187,
+        1.3662399996974273,
+        1.3455580001391354,
+        1.3947870002084528,
+        1.4497070001198153,
+        1.2646729996959039,
+        1.3429519999590411,
+        1.3618230000247422,
+        1.3028430003032554,
+        1.3330529995982943
+      ],
+      "forward_ms": [
+        0.3282190000390983,
+        0.34202599999844097,
+        0.3315350004413631,
+        0.3868290000355046,
+        0.36095799987378996,
+        0.3650889998425555,
+        0.3658400000858819,
+        0.37463999979081564,
+        0.36079499977859086,
+        0.3612579998844012
+      ],
+      "gradient_max_abs_vs_fp32": 5.4569682106375694e-11,
+      "length": 512,
+      "operator": "sdpa",
+      "output_max_abs_vs_fp32": 5.960464477539062e-07,
+      "peak_allocated_bytes": 56099840,
+      "peak_reserved_bytes": 88080384,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        6.410923000203184,
+        6.347504000132176,
+        6.353399000090576,
+        6.3650510001025395,
+        6.337107000035758,
+        6.359936000080779,
+        6.3720849998389895,
+        6.301925000116171,
+        5.642289999741479,
+        5.628592999983084
+      ],
+      "forward_ms": [
+        2.5180769998769392,
+        2.4861729998519877,
+        2.5497940000605013,
+        2.4904730003072473,
+        2.4940230000538577,
+        2.4755089998507174,
+        2.4970859999484674,
+        2.544642999964708,
+        2.5084970002353657,
+        2.4796030002107727
+      ],
+      "gradient_max_abs_vs_fp32": 8.746064850129187e-08,
+      "length": 1024,
+      "operator": "dense",
+      "output_max_abs_vs_fp32": 0.0008745193481445312,
+      "peak_allocated_bytes": 176423936,
+      "peak_reserved_bytes": 192937984,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        22.505258999899524,
+        20.770495000306255,
+        21.141489000001457,
+        18.729034999978467,
+        15.340709000156494,
+        16.176240999811853,
+        16.714179999780754,
+        17.332055999759177,
+        17.064557000139757,
+        17.721480000091105
+      ],
+      "forward_ms": [
+        5.9310060000825615,
+        6.629020000218588,
+        6.025063999913982,
+        6.056532000002335,
+        5.815343999984179,
+        5.866707000222959,
+        5.93148600000859,
+        5.92202100006034,
+        6.158905000120285,
+        5.681357999947068
+      ],
+      "gradient_max_abs_vs_fp32": 1.2485315892263316e-07,
+      "length": 1024,
+      "operator": "tiled",
+      "output_max_abs_vs_fp32": 0.0009357929229736328,
+      "peak_allocated_bytes": 170132480,
+      "peak_reserved_bytes": 247463936,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "dtype": "torch.float16",
+      "forward_backward_ms": [
+        1.0973530002047482,
+        1.1632920000010927,
+        0.9755209998729697,
+        0.9850269998423755,
+        0.9975950001717138,
+        0.9756149997883767,
+        0.974928999767144,
+        0.9572359999765467,
+        0.9422120001545409,
+        0.9544649997224042
+      ],
+      "forward_ms": [
+        0.20181399986540782,
+        0.18141600003218628,
+        0.22616800015384797,
+        0.20971399999325513,
+        0.2259089997096453,
+        0.21153599982426385,
+        0.22251900008996017,
+        0.21301700007825275,
+        0.20818300026803627,
+        0.2206789999945613
+      ],
+      "gradient_max_abs_vs_fp32": 6.994723662501201e-07,
+      "length": 1024,
+      "operator": "sdpa",
+      "output_max_abs_vs_fp32": 0.0009548664093017578,
+      "peak_allocated_bytes": 165938176,
+      "peak_reserved_bytes": 247463936,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        5.527855999844178,
+        5.527345999780664,
+        5.556156000238843,
+        5.544183999973029,
+        5.499443999724463,
+        5.492135999702441,
+        5.495921000147064,
+        5.491822000294633,
+        5.505627999809803,
+        5.494062999787275
+      ],
+      "forward_ms": [
+        1.8564210004115012,
+        1.846330999796919,
+        1.9031349997931102,
+        1.9618799997260794,
+        1.9678159997056355,
+        1.9964580001214927,
+        1.976287000161392,
+        1.9700540001394984,
+        1.96184100013852,
+        1.9616760000644717
+      ],
+      "gradient_max_abs_vs_fp32": 0.0,
+      "length": 1024,
+      "operator": "dense",
+      "output_max_abs_vs_fp32": 0.0,
+      "peak_allocated_bytes": 179569664,
+      "peak_reserved_bytes": 247463936,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        13.712392000343243,
+        14.87274700002672,
+        14.355093000176566,
+        18.298108999715623,
+        14.936287000182347,
+        13.482460999966861,
+        13.699858000109089,
+        13.620417999845813,
+        13.62961000040741,
+        14.151926999602438
+      ],
+      "forward_ms": [
+        4.528824999852077,
+        5.5030419998729485,
+        5.4665579996253655,
+        5.674511000052007,
+        5.789141999684944,
+        5.547380999814777,
+        5.587834999914776,
+        5.474285999753192,
+        5.762877000051958,
+        5.575248999775795
+      ],
+      "gradient_max_abs_vs_fp32": 2.9103830456733704e-11,
+      "length": 1024,
+      "operator": "tiled",
+      "output_max_abs_vs_fp32": 7.152557373046875e-07,
+      "peak_allocated_bytes": 171181056,
+      "peak_reserved_bytes": 247463936,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "dtype": "torch.float32",
+      "forward_backward_ms": [
+        2.622423000048002,
+        2.619343000333174,
+        2.654944999903819,
+        2.639605000240408,
+        2.6247289997627377,
+        2.6315909999539144,
+        2.615835000142397,
+        2.646675000050891,
+        2.6130709998142265,
+        2.6225029996567173
+      ],
+      "forward_ms": [
+        0.4851030003010237,
+        0.5249190003269177,
+        0.5394529998739017,
+        0.5741410000155156,
+        0.519685000199388,
+        0.5439980000119249,
+        0.5411550000644638,
+        0.5165029997442616,
+        0.5139319996487757,
+        0.5348830000002636
+      ],
+      "gradient_max_abs_vs_fp32": 3.2741809263825417e-11,
+      "length": 1024,
+      "operator": "sdpa",
+      "output_max_abs_vs_fp32": 6.258487701416016e-07,
+      "peak_allocated_bytes": 162792448,
+      "peak_reserved_bytes": 247463936,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        7.586415000332636,
+        7.564094999906956,
+        7.5759060000564205,
+        7.610339000166277,
+        7.565775999864854,
+        7.6217830001041875,
+        7.565810999949463,
+        7.5675129996852775,
+        7.581996000226354,
+        7.573002999833989
+      ],
+      "length": 2048,
+      "operator": "dense",
+      "peak_allocated_bytes": 312737792,
+      "peak_reserved_bytes": 356515840,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        21.9212939996396,
+        26.868493000165472,
+        23.32402499996533,
+        22.832381000171154,
+        18.119129000297107,
+        17.804047000026912,
+        17.889049000132218,
+        18.323547999898437,
+        17.84104899979866,
+        20.06208200009496
+      ],
+      "length": 2048,
+      "operator": "tiled",
+      "peak_allocated_bytes": 43089920,
+      "peak_reserved_bytes": 356515840,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        0.4100609999113658,
+        0.374072000340675,
+        0.41592000025048037,
+        0.4027320001114276,
+        0.3978959998676146,
+        0.3977000001214037,
+        0.4134560003876686,
+        0.41766599997572484,
+        0.4021280001325067,
+        0.3977000001214037
+      ],
+      "length": 2048,
+      "operator": "sdpa",
+      "peak_allocated_bytes": 32768000,
+      "peak_reserved_bytes": 356515840,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        7.129962999897543,
+        7.124050999664178,
+        7.15711500015459,
+        7.150660999741376,
+        7.144863000121404,
+        7.141535999835469,
+        7.130211000003328,
+        7.162010999763879,
+        7.19883400006438,
+        7.173745000272902
+      ],
+      "length": 2048,
+      "operator": "dense",
+      "peak_allocated_bytes": 313786368,
+      "peak_reserved_bytes": 356515840,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        15.642295999896305,
+        16.41848100007337,
+        16.45893100021567,
+        16.399235999870143,
+        16.14413000015702,
+        17.0865270001741,
+        16.776958999798808,
+        16.105114999845682,
+        16.119524000259844,
+        17.583798000032402
+      ],
+      "length": 2048,
+      "operator": "tiled",
+      "peak_allocated_bytes": 50159616,
+      "peak_reserved_bytes": 356515840,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        1.442490000044927,
+        1.4614560000154597,
+        1.4508469998872897,
+        1.4461370001299656,
+        1.510813000095368,
+        1.4331069996842416,
+        1.3853149998794834,
+        1.4759589998902811,
+        1.4778889999433886,
+        1.534615999844391
+      ],
+      "length": 2048,
+      "operator": "sdpa",
+      "peak_allocated_bytes": 41156608,
+      "peak_reserved_bytes": 356515840,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        35.042423000049894,
+        35.01344899996184,
+        35.16913700013902,
+        33.896868000283575,
+        35.458746000131214,
+        35.5859739997868,
+        35.019302000364405,
+        33.51015899988852,
+        34.53439199984132,
+        35.37608700025885
+      ],
+      "length": 4096,
+      "operator": "dense",
+      "peak_allocated_bytes": 1153695744,
+      "peak_reserved_bytes": 1321205760,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        59.91483500019967,
+        58.57762799996635,
+        62.28314500003762,
+        60.68287300013253,
+        60.83675999980187,
+        59.84913900010724,
+        61.30572299980486,
+        60.44277000000875,
+        61.32679999973334,
+        59.71245799992175
+      ],
+      "length": 4096,
+      "operator": "tiled",
+      "peak_allocated_bytes": 60121088,
+      "peak_reserved_bytes": 1321205760,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        1.2143839999225747,
+        1.2682459996540274,
+        1.2412199998834694,
+        1.2938859999849228,
+        1.2839860000894987,
+        1.2646240002140985,
+        1.2325920001785562,
+        1.2541940000119212,
+        1.2442769998415315,
+        1.2671810000028927
+      ],
+      "length": 4096,
+      "operator": "sdpa",
+      "peak_allocated_bytes": 48496640,
+      "peak_reserved_bytes": 1321205760,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        37.50476899995192,
+        36.89599300014379,
+        36.766452999927424,
+        35.75111400004971,
+        35.64986899982614,
+        36.63490400003866,
+        37.276925000242045,
+        36.92389900015769,
+        35.7415020002918,
+        36.068219000298996
+      ],
+      "length": 4096,
+      "operator": "dense",
+      "peak_allocated_bytes": 1164181504,
+      "peak_reserved_bytes": 1321205760,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        54.56848199992237,
+        56.95411000033346,
+        54.37466700004734,
+        53.17022700000962,
+        55.62409899994236,
+        54.174249000425334,
+        55.499327999768866,
+        57.91534900026818,
+        56.19137099984073,
+        58.31263299978673
+      ],
+      "length": 4096,
+      "operator": "tiled",
+      "peak_allocated_bytes": 78471168,
+      "peak_reserved_bytes": 1321205760,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        8.353105999958643,
+        7.959433999985777,
+        7.982008999988466,
+        7.729308999842033,
+        7.65160500031925,
+        7.689430000027642,
+        7.457976999830862,
+        7.58886799985703,
+        7.68639699981577,
+        7.610348000071099
+      ],
+      "length": 4096,
+      "operator": "sdpa",
+      "peak_allocated_bytes": 65273856,
+      "peak_reserved_bytes": 1321205760,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        115.59890000035011,
+        116.13015100010671,
+        115.81219099980444,
+        115.2592610001193,
+        115.40963500010548,
+        115.81774500018582,
+        115.32803199997943,
+        115.59734999991633,
+        116.24574200004645,
+        115.89311699981408
+      ],
+      "length": 8192,
+      "operator": "dense",
+      "peak_allocated_bytes": 4478730240,
+      "peak_reserved_bytes": 4651483136,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        263.141854999958,
+        260.30736799975784,
+        246.83250099997167,
+        240.8703890000652,
+        235.66189699977258,
+        238.56144199999108,
+        237.13470399979997,
+        229.44615599999452,
+        237.119716000052,
+        249.2411580001317
+      ],
+      "length": 8192,
+      "operator": "tiled",
+      "peak_allocated_bytes": 71655424,
+      "peak_reserved_bytes": 4651483136,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float16",
+      "forward_ms": [
+        5.327818999830924,
+        5.436620999716979,
+        5.5028710003171,
+        5.561807999583834,
+        5.635195000195381,
+        5.662371000198618,
+        5.5843989998720645,
+        5.5252720003409195,
+        5.434453000361827,
+        5.4914469997129345
+      ],
+      "length": 8192,
+      "operator": "sdpa",
+      "peak_allocated_bytes": 57933824,
+      "peak_reserved_bytes": 4651483136,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        116.6833460001726,
+        115.69166700019196,
+        118.69340300017939,
+        116.82306700004119,
+        116.70162599966716,
+        116.92757100036033,
+        117.88531399997737,
+        117.42956099988078,
+        116.0749109999415,
+        116.95120600006703
+      ],
+      "length": 8192,
+      "operator": "dense",
+      "peak_allocated_bytes": 4503896064,
+      "peak_reserved_bytes": 4651483136,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "explicit_python",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        213.37108399984572,
+        213.34108800010654,
+        213.79907599975922,
+        212.68347000022914,
+        207.97039700028108,
+        213.64634099973046,
+        213.01664000020537,
+        214.1213949998928,
+        209.6695360000922,
+        214.24438400026702
+      ],
+      "length": 8192,
+      "operator": "tiled",
+      "peak_allocated_bytes": 113074176,
+      "peak_reserved_bytes": 4653580288,
+      "repetitions": 10,
+      "warmups": 10
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "backward_status": "not_run_memory_feasibility_gate",
+      "dtype": "torch.float32",
+      "forward_ms": [
+        23.859962000187807,
+        23.99131900028806,
+        23.951103999934276,
+        22.91350399991643,
+        23.18955900000219,
+        22.702320999997028,
+        23.301113999877998,
+        23.7158569998428,
+        23.573682000005647,
+        23.169395999957487
+      ],
+      "length": 8192,
+      "operator": "sdpa",
+      "peak_allocated_bytes": 91488256,
+      "peak_reserved_bytes": 4653580288,
+      "repetitions": 10,
+      "unsupported_backends": [
+        {
+          "backend": "SDPBackend.FLASH_ATTENTION",
+          "error": "No available kernel. Aborting execution."
+        }
+      ],
+      "warmups": 10
+    }
+  ],
+  "checks": {
+    "causal_future_max_abs": 0.0,
+    "extreme_score_max_abs": 9.5367431640625e-07,
+    "sdpa": {
+      "gradient_max_abs": 3.0994415283203125e-06,
+      "output_max_abs": 4.76837158203125e-07
+    },
+    "tiled": {
+      "gradient_max_abs": 3.814697265625e-06,
+      "output_max_abs": 4.76837158203125e-07
+    }
+  }
+}

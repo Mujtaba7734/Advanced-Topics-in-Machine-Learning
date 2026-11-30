@@ -1,0 +1,32 @@
+{
+  "correct": false,
+  "draft": "onpolicy_seed6304",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "DE",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0002",
+  "seconds": 0.5780115730012767,
+  "text": "The two-letter code extracted from \"entry country_code=DE\" is \"DE\".",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    2038,
+    27432,
+    504,
+    330,
+    4085,
+    3146,
+    4136,
+    28,
+    1150,
+    1,
+    374,
+    330,
+    1150,
+    3263,
+    151645
+  ],
+  "truncated": false
+}

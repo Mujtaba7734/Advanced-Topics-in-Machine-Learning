@@ -1,0 +1,18 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": "978",
+  "format_compliant": false,
+  "gold": "110",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0025",
+  "seconds": 0.13218498999776784,
+  "text": "978",
+  "tokens": [
+    24,
+    22,
+    23,
+    151645
+  ],
+  "truncated": false
+}

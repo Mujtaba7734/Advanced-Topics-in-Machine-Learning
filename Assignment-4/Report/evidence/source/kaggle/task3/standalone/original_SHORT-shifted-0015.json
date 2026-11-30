@@ -1,0 +1,32 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": "6",
+  "format_compliant": false,
+  "gold": "October",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0015",
+  "seconds": 0.5786568559997249,
+  "text": "October. The date field value for October 6th can be understood as October.",
+  "tokens": [
+    30194,
+    13,
+    576,
+    2400,
+    2070,
+    897,
+    369,
+    6527,
+    220,
+    21,
+    339,
+    646,
+    387,
+    15985,
+    438,
+    6527,
+    13,
+    151645
+  ],
+  "truncated": false
+}

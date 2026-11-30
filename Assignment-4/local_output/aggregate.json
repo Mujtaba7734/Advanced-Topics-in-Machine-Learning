@@ -1,0 +1,19 @@
+{
+  "task1": {
+    "conditions": {},
+    "paired_intervals": {}
+  },
+  "task2b": {
+    "final_runs": 0,
+    "results": {}
+  },
+  "task2c": {
+    "paired_accuracy_intervals": {},
+    "policies": {}
+  },
+  "task3": {
+    "alignment": {},
+    "paired_intervals": {},
+    "speed": {}
+  }
+}

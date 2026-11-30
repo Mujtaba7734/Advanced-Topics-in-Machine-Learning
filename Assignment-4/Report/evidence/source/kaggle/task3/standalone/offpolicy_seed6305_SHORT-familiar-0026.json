@@ -1,0 +1,27 @@
+{
+  "correct": false,
+  "draft": "offpolicy_seed6305",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "AU",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0026",
+  "seconds": 0.41259345399885206,
+  "text": "The destination code for this shipping label is **AU**.",
+  "tokens": [
+    785,
+    9106,
+    2038,
+    369,
+    419,
+    11601,
+    2383,
+    374,
+    3070,
+    35028,
+    334,
+    13,
+    151645
+  ],
+  "truncated": false
+}

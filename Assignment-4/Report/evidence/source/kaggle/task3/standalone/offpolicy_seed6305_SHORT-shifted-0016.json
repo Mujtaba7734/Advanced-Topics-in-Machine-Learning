@@ -1,0 +1,30 @@
+{
+  "correct": false,
+  "draft": "offpolicy_seed6305",
+  "extracted": "3508",
+  "format_compliant": false,
+  "gold": "3508",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0016",
+  "seconds": 0.5217516039992915,
+  "text": "The count for the JSON string you provided is 3508.",
+  "tokens": [
+    785,
+    1760,
+    369,
+    279,
+    4718,
+    914,
+    498,
+    3897,
+    374,
+    220,
+    18,
+    20,
+    15,
+    23,
+    13,
+    151645
+  ],
+  "truncated": false
+}

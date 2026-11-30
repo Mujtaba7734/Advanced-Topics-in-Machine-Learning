@@ -1,0 +1,22 @@
+[
+  {
+    "bank": "exact_spec_original_gamma4",
+    "kind": "familiar",
+    "position": 1,
+    "producer": "original_gamma4",
+    "prompt": "Read this report date: May 25, 2020. Return only the month.",
+    "prompt_id": "SHORT-familiar-0000",
+    "response_prefix_token_ids": []
+  },
+  {
+    "bank": "exact_spec_original_gamma4",
+    "kind": "familiar",
+    "position": 2,
+    "producer": "original_gamma4",
+    "prompt": "Read this report date: May 25, 2020. Return only the month.",
+    "prompt_id": "SHORT-familiar-0000",
+    "response_prefix_token_ids": [
+      11109
+    ]
+  }
+]

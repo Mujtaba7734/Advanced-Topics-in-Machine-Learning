@@ -1,0 +1,6 @@
+repairs {"gsm8k": 15, "samsum": 15}
+Command '['kaggle', 'kernels', 'output', 'meowmeowmeowwww/spectral-research-spectrum', '-p', 'F:\\Advanced Topics in Machine Learning\\Project\\spectral_pilot\\kaggle_runs\\spectrum\\results', '--page-size', '200', '--file-pattern', '(complete\\.json|scored_summary\\.csv|paired_contrasts\\.csv|frozen-.*\\.json)$']' returned non-zero exit status 1.
+{"gsm8k": 30, "samsum": 30}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/meowmeowmeowwww/spectral-research-finale
+
+Selection and both confirmation seeds are submitted together.

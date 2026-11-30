@@ -1,0 +1,58 @@
+{
+  "acceptance": 1.0,
+  "accepted": 2,
+  "break_even_acceptance": 0.894249125595513,
+  "cost_ratio_c": 0.8314953458935853,
+  "draft": "offpolicy_seed6304",
+  "draft_forward_calls": 2,
+  "gamma": 2,
+  "host_overhead_seconds": 0.00041199999395757914,
+  "kind": "familiar",
+  "measured_speedup": 0.4504818306636902,
+  "projected_speedup": 1.113614423854857,
+  "prompt_id": "SHORT-familiar-0024",
+  "proposed": 2,
+  "repetition": 0,
+  "seed": 846892,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.07921385200097575,
+    "rounds": [
+      {
+        "accepted": 2,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 52,
+        "draft_seconds": 0.061764813002810115,
+        "emitted": 2,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.001029883002047427,
+        "target_cache_length": 52,
+        "verify_seconds": 0.038289938998786965
+      }
+    ],
+    "tokens": [
+      33727,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4131070976,
+  "speculative_seconds": 0.18071048699857784,
+  "target_forward_calls": 1,
+  "target_only": {
+    "decode_seconds": 0.03714080500139971,
+    "eos": true,
+    "prefill_seconds": 0.04426598600184661,
+    "tokens": [
+      33727,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.08140679100324633,
+  "target_passes_per_output_token": 0.5,
+  "target_peak_allocated_bytes": 4115227648,
+  "target_verifications": 1,
+  "verification_ratio_vgamma": 1.030939932436681
+}

@@ -1,0 +1,21 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": "2022",
+  "format_compliant": false,
+  "gold": "May",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0009",
+  "seconds": 0.2218697619973682,
+  "text": "May 2022",
+  "tokens": [
+    11109,
+    220,
+    17,
+    15,
+    17,
+    17,
+    151645
+  ],
+  "truncated": false
+}

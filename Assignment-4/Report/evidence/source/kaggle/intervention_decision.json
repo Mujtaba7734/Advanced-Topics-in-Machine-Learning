@@ -1,0 +1,6 @@
+{
+  "choice": "two_local_two_global",
+  "development_evidence": "K=16 mixed-trained development accuracy at update 4500, averaged over seeds 6304/6305/6306: dense near/far/mixed 0.3751/0.3748/0.3756; window 0.0703/0.0141/0.0359; linear 0.0630/0.0640/0.0624; dilated 0.0699/0.0619/0.0631.",
+  "prediction": "On the frozen K=16 test, the two-local/two-global intervention will outperform window, linear, and dilated attention on far and mixed queries, but remain below dense attention.",
+  "recorded_utc": "2026-11-21T19:07:50.355113+00:00"
+}

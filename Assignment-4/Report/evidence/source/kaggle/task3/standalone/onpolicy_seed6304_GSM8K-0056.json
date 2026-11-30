@@ -1,0 +1,29 @@
+{
+  "correct": false,
+  "draft": "onpolicy_seed6304",
+  "extracted": "10",
+  "format_compliant": null,
+  "gold": "17",
+  "kind": "math",
+  "prompt_id": "GSM8K-0056",
+  "seconds": 0.48784894900018116,
+  "text": "Johnny bought 5 * 2 = 10 face masks.",
+  "tokens": [
+    87860,
+    10788,
+    220,
+    20,
+    353,
+    220,
+    17,
+    284,
+    220,
+    16,
+    15,
+    3579,
+    26135,
+    13,
+    151645
+  ],
+  "truncated": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mujtabayaseen/atml-pa4-two-gpu-continuation",
+  "title": "ATML PA4 two GPU continuation",
+  "code_file": "PA4_Run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "mujtabayaseen/atml-pa4-agent-inputs"
+  ],
+  "kernel_sources": [
+    "mujtabayaseen/atml-pa4-agent-20261121-190300-a0"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

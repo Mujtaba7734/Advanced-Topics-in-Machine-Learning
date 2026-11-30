@@ -1,0 +1,22 @@
+[
+  {
+    "bank": "exact_spec_original_gamma4",
+    "kind": "shifted",
+    "position": 1,
+    "producer": "original_gamma4",
+    "prompt": "Which month is encoded in the date-field: 2025-10-27? Answer with the full month name.",
+    "prompt_id": "SHORT-shifted-0000",
+    "response_prefix_token_ids": []
+  },
+  {
+    "bank": "exact_spec_original_gamma4",
+    "kind": "shifted",
+    "position": 2,
+    "producer": "original_gamma4",
+    "prompt": "Which month is encoded in the date-field: 2025-10-27? Answer with the full month name.",
+    "prompt_id": "SHORT-shifted-0000",
+    "response_prefix_token_ids": [
+      30194
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "CA",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0008",
+  "seconds": 0.5698515030017006,
+  "text": "The two-letter code for Country Code International (acting as an abbreviation) is CA.",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    2038,
+    369,
+    14106,
+    6119,
+    7179,
+    320,
+    34922,
+    438,
+    458,
+    71478,
+    8,
+    374,
+    9183,
+    13,
+    151645
+  ],
+  "truncated": false
+}

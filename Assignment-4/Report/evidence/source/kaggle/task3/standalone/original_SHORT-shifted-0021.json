@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "April",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0021",
+  "seconds": 0.07139995399847976,
+  "text": "April",
+  "tokens": [
+    28046,
+    151645
+  ],
+  "truncated": false
+}

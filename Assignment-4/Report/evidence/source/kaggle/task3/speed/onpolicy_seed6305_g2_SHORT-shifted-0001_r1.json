@@ -1,0 +1,77 @@
+{
+  "acceptance": 1.0,
+  "accepted": 4,
+  "break_even_acceptance": 0.8545772490181518,
+  "cost_ratio_c": 0.8135204932815593,
+  "draft": "onpolicy_seed6305",
+  "draft_forward_calls": 5,
+  "gamma": 2,
+  "host_overhead_seconds": 0.0003977569976996165,
+  "kind": "shifted",
+  "measured_speedup": 0.5613864899244564,
+  "projected_speedup": 1.1605956767652696,
+  "prompt_id": "SHORT-shifted-0001",
+  "proposed": 4,
+  "repetition": 1,
+  "seed": 916942,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.07614315599857946,
+    "rounds": [
+      {
+        "accepted": 2,
+        "bonus": true,
+        "cache_seconds": 0.06796220000251196,
+        "draft_cache_length": 59,
+        "draft_seconds": 0.0605853790002584,
+        "emitted": 3,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0012720749982690904,
+        "target_cache_length": 59,
+        "verify_seconds": 0.03609445999973104
+      },
+      {
+        "accepted": 2,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 61,
+        "draft_seconds": 0.059210638002696214,
+        "emitted": 2,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0009810629999265075,
+        "target_cache_length": 61,
+        "verify_seconds": 0.03442941899993457
+      }
+    ],
+    "tokens": [
+      24,
+      21,
+      16,
+      15,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4135034368,
+  "speculative_seconds": 0.33707614699960686,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.14725629900203785,
+    "eos": true,
+    "prefill_seconds": 0.04197369599933154,
+    "tokens": [
+      24,
+      21,
+      16,
+      15,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.1892299950013694,
+  "target_passes_per_output_token": 0.6,
+  "target_peak_allocated_bytes": 4117230592,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9578385369944636
+}

@@ -1,0 +1,107 @@
+Implement my ATML PA4 as working Python code that I can run on Kaggle. Build the algorithms, training loops, evaluations, checkpointing, and notebook that calls them. Continue through implementation and cheap local verification. A design document, experiment manifest, or notebook with placeholder functions is incomplete. I will launch the expensive GPU jobs myself. Leave the report prose and interpretation to me.
+
+Workspace: F:\Advanced Topics in Machine Learning
+Implementation directory: F:\Advanced Topics in Machine Learning\Assignment-4
+Assignment handout: F:\Chrome downloads\ATML_PA4.pdf
+Main notebook: Assignment-4/kaggle/PA4_Run.ipynb
+
+1. READ THE ASSIGNMENT BEFORE WRITING CODE
+
+Read the entire handout, including appendices, tables, footnotes, and required-evidence lists. Inspect the official course data repository, supplied scripts, manifests, and environment lock. Inspect Assignment-3 for proven Kaggle input discovery, output persistence, and restoration code worth reusing. Follow the repository’s AGENTS.md instructions.
+
+Use the handout as the source of truth for datasets, splits, seeds, model revisions, conditions, budgets, metrics, timing protocols, and required artifacts. Flag discrepancies between the handout and supplied code. If an asset is inaccessible, identify its exact name or URL, continue independent implementation, and make the affected job produce an actionable error. Use clearly labeled synthetic fixtures for local tests only.
+
+2. BUILD ONE MULTI-CELL KAGGLE NOTEBOOK
+
+Deliver one main notebook, kaggle/PA4_Run.ipynb, backed by importable Python modules. Include the actual runnable Kaggle cells. The first editable code cell must contain the user-facing configuration, with these smoke defaults:
+
+STAGE = "smoke"
+RUN_IDS = None
+PREVIOUS_OUTPUT = None
+
+Infer GPU count, code location, asset locations, and writable paths automatically. The README must tell me exactly how to package and attach the code and course assets as Kaggle inputs, which notebook to open, which accelerator and internet settings are needed, and how to launch it.
+
+Support these named stages:
+prepare, smoke, task2b_train, task1_compress, task2a_attention, task2c_cache, task3_distill, task3_evaluate, collect.
+
+Also provide STAGE = "all" as an orchestration option. Preserve both workflows:
+
+- On a fresh notebook, clicking Run All with the defaults executes a small smoke test.
+- For a real session, I change only the first cell once and click Run All. The selected stage, run subset, or full pipeline then executes automatically. RUN_IDS = None selects every applicable run for that stage. Validate explicit run IDs before starting expensive work.
+- Give setup, preflight, preparation, smoke tests, and each experiment stage separate, clearly labeled cells. Each stage cell should call its Python entry point and automatically run or skip according to the first cell. Do not hide the experiment behind one giant notebook cell.
+- I should never need to uncomment commands, edit later cells, toggle flags between stages, restart the kernel, manually transfer checkpoints, or click each stage separately.
+- Pass verified outputs directly to downstream stages during the same session. Do not require Save Version, reattaching the current notebook as an input, or downloading checkpoints between stages.
+- Respect the handout’s human decision point for the Task 2B intervention. Expose it as a later selectable job. Let me record my development-based choice and prediction before its final evaluation. If that record is missing during “all”, continue independent jobs, identify exactly what is pending, and give me the invocation for finishing it. Never fabricate my choice or inspect final results to make it.
+
+3. IMPLEMENT ALL COURSEWORK
+
+Task 1 — Compression
+- Implement the shared FP16 Qwen2.5-1.5B base baseline, all required pruning and quantization conditions, the 2:4 diagnostic, sensitivity-based allocations, matched-budget checks, quality evaluations, and resource measurements.
+- Start each condition from pristine weights. Reuse identical calibration examples and saved baseline scores. Save the compact evidence needed to reconstruct each condition.
+- Where evaluation batch size is flexible, implement a short throughput probe that includes batch 32 when memory permits. Verify that batching preserves per-example scores within a documented numerical tolerance and preserves exact scored-token counts.
+
+Task 2A — Attention
+- Implement dense causal attention, tiled online-softmax attention, and the SDPA comparison. Validate outputs and gradients against the reference.
+- Use the prescribed shapes, warmups, repetitions, memory measurements, and timing protocol. Record the actual backend used. Record unsupported and OOM cases according to the handout without losing results from completed cases.
+
+Task 2B — MQAR
+- Implement all 14 configurations × 3 seeds, batch 32, 4,500 updates per run, and all six required evaluation checkpoints. Use the exact grid and checkpoint definitions from the handout.
+- With two GPUs, run one independent configuration/seed per GPU. With one GPU, process the same queue sequentially. Give each run its own outputs and resumable state. Ensure workers cannot claim the same run or overwrite one another.
+- Verify query-only supervision and the supplied data-generator invariants. Implement the later intervention workflow described above.
+
+Task 2C — KV cache
+- Implement the FP16 cache reference, both eviction rules, both INT4 layouts, the hybrid, and actual packed-cache benchmarks using the prescribed library versions.
+- Test split-prefill equivalence, full retention, rotary positions after eviction, and the 63/64/65-token boundaries.
+- Match actual per-case byte budgets. Count indices, metadata, padding, and FP16 tails. Benchmark the real packed implementation at batches 1 and 8 for the specified timing experiments.
+
+Task 3 — Speculative sampling and distillation
+- Implement exact speculative sampling, the required 100,000-sequence toy correctness test and negative control, the original-draft baseline, off-policy and on-policy distillation, adapter merging, common-prefix comparisons, and complete held-out timing and answer-quality evaluations.
+- Keep microbatch 1 and implement the handout’s exact 256-scored-token update rule. Preserve math/short-form quotas and the current-student rollout requirement. Compute full-vocabulary KL without archiving full-vocabulary logits for every token.
+- Keep all four required merged drafts. Validate rejection rollback, bonus tokens, EOS handling, and merged logits before dependent evaluations. Save individual results per prompt and repetition so interrupted evaluations can resume.
+
+4. MAKE PROGRESS VISIBLE WHILE CELLS ARE RUNNING
+
+At startup, print the selected stage and jobs, detected GPUs, resolved input and output paths, previous-output location, and missing prerequisites. Validate prerequisites for the selected work before launching it.
+
+At the start of each stage, print its name, planned work, and start time. During training, evaluation, downloads, merges, and uploads, stream live updates into the active Kaggle cell. Show completed and total steps, runs, prompts, repetitions, or bytes as appropriate. Show elapsed time, throughput, and an ETA once measurable. For training, include run ID, GPU, update number, loss, and latest saved checkpoint. With two workers, label their output so I can see what each GPU is doing. Use unbuffered subprocess output and propagate failures to the notebook.
+
+At completion, print what finished, what was restored or skipped, what remains, stage durations, total runtime, available disk space, the exact output to preserve, and the first-cell values for the next applicable stage.
+
+5. MAKE INTERRUPTIONS RECOVERABLE
+
+Write new results under /kaggle/working. Treat attached previous Kaggle outputs as read-only. Discover valid evidence in both locations. Resume into the new working directory without modifying the old output.
+
+Use stable run IDs tied to the experiment configuration, selected data, and relevant code version. Skip a completed run only after validating its required artifacts and evidence. Track partial training progress and completed prompt/repetition pairs. Prevent duplicate rows and double-counted updates on retry.
+
+Save the model or adapter state, optimizer, scheduler, scaler, RNG states, data position, and token counters as applicable. Write checkpoints atomically and mark a stage complete only after its outputs validate. Preserve the last valid checkpoint if a new save fails.
+
+Demonstrate locally that an interrupted tiny run resumes to the same result as an uninterrupted reference. Also demonstrate restoration from a read-only previous output into an initially empty working directory. Verify that inherited and newly generated evidence are both discoverable by collect. Make clear whether a new saved output is self-contained or requires an earlier attachment, and list any required attachment explicitly.
+
+Explain precisely in the README when I must persist a Kaggle output version for it to survive a later session. I do not want repeated notebook saves or manual checkpoint downloads during a normal session.
+
+6. CONTROL COMPUTE AND STORAGE
+
+Reuse pinned models, fixed inputs, and shared baselines. Keep official timing measurements isolated from competing training or evaluation jobs. Release resources between stages.
+
+Before expensive work, calculate and print a stage-specific peak disk estimate against actual free space. Include model and dataset caches, extracted inputs, optimizer states, old and new checkpoints coexisting during atomic writes, temporary merge files, required merged drafts, and retained outputs. Recheck space before large writes, checkpoint rotation, and merges. Read attached inputs in place where feasible. Remove temporary files only after validating their replacement and confirming later stages can access what they need.
+
+Support optional Hugging Face Hub checkpoint storage when local capacity is insufficient. The ordinary persisted-Kaggle-output workflow must work without Hugging Face credentials. If Hub storage is enabled, document the one-time repository and Kaggle Secret setup, validate access before training, keep tokens out of logs, use bounded retries, verify uploads against a manifest, and record the exact revision before reclaiming local space. Restore the verified revision automatically when needed. Avoid any design that must first create a local file larger than the available disk in order to offload it.
+
+If a selected workload cannot fit the available hardware, working disk, or plausible session duration, identify the limiting resource before expensive work wherever measurable. Give me the exact supported run subset or resume workflow. Never silently shrink the assignment, change its protocol, or report an untested guarantee.
+
+7. VERIFY AND HAND OFF
+
+Run cheap local tests now. Exercise the actual notebook’s default path from a clean kernel as far as this environment supports. Verify notebook cell order, imports, input discovery, stage selection, evidence validation, checkpoint recovery, and final collection. Run independent mathematical correctness tests locally wherever feasible. Leave expensive GPU runs for me.
+
+Before finishing, audit every handout step and required-evidence item against the actual implementation. For each item, identify the implementing file/function, expected output, and verification status. Distinguish local tests that passed, GPU-dependent checks awaiting Kaggle, final experiment results actually produced, and genuinely missing implementation.
+
+Finish with a practical handoff containing:
+
+1. The exact notebook path and inputs to attach, including their expected directory layout.
+2. The exact first-cell values for my first smoke run.
+3. The exact first-cell values for my first real two-GPU Task 2B training session, with the run IDs expanded or explained.
+4. A worked example of resuming that session from a saved, read-only Kaggle output into a fresh working directory.
+5. The exact first-cell values for running the whole pipeline and how the intervention decision is handled.
+6. A concise list of passed tests, checks awaiting Kaggle, missing assets, and genuinely unimplemented requirements.
+
+Report a full Kaggle Run All as successful only if it was actually executed successfully. Start by reading the handout and inspecting the course assets, then write and verify the code.

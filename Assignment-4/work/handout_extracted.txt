@@ -1,0 +1,782 @@
+===== PAGE 1 =====\nEE-5102/CS-6304 - Advanced Topics in Machine Learning – Fall 2026
+Programming Assignment 4 –Release Date: 20 November 2026
+Instructions
+•This is the fourth graded programming assignment of the course.
+• Individual submission is mandatory.Your code, experiments, results, analysis, and report must be your own.
+You may not collaborate with other students or share assignment work.
+•The assignment is due on30 November 2026 via LMS.
+•All submitted code must be available in a public GitHub repository.
+• Submit an8-page NeurIPS-style PDF reportpresenting your experiments, results, and analysis. References
+do not count toward the page limit. Include the link to your GitHub repository at the end of the abstract. Further
+requirements are given in the Report and Submission Guidelines section.
+• AI Usage Policy:You may not use generative AI to write any part of your PDF report. The report’s language,
+interpretation, and analysis must be entirely your own.
+•Coding Assistance:You may use public libraries, built-in functions, open-source implementations, and coding
+assistance from an LLM. However, you are responsible for every submitted line of code and must understand how
+it works. Clearly attribute materially reused external code in your README.
+• You are encouraged to read every task before starting. Fix random seeds where practical, record all reported
+hyperparameters, and preserve configurations and intermediate outputs needed to reproduce your results. Extensive
+tuning is not expected unless a task specifically requires it.
+Overview & Motivation
+Large language models can have substantial costs even after training. Their parameters occupy memory and must
+be read during inference; attention repeatedly processes growing context, and autoregressive decoding often waits
+for one target-model forward pass per generated token. Different efficiency methods address different parts of this
+cost. Pruning removes parameters, quantization changes numerical precision, sparse and linear attention restrict
+how information is accessed, KV-cache compression changes how past context is retained, and speculative decoding
+attempts to replace sequential target-model steps with batched verification. These techniques can also change model
+quality, numerical behavior, and the amount of work needed to achieve a useful output.
+This assignment investigates the relationship betweenmodel quality, information retention, resource use, and actual
+execution costthrough three tasks.
+Task 1: Model Compression.You will prune and quantize a pretrained language model, comparing magnitude-based
+methods with activation-aware alternatives. You will then design layer-dependent sparsity and precision allocations
+using a sensitivity measure and allocation rule of your choice, evaluating them against uniform baselines at matched
+resource budgets. The experiments distinguish where compression is applied from how it is applied.
+Task 2: Attention and Context Memory.You will implement and benchmark exact attention computations,
+train small Transformers to study locality and associative recall under sparse and linear attention, and compress the
+KV cache of a pretrained language model. You will compare retaining fewer full-precision positions, preserving the
+full context at lower precision, and combining selective high-precision retention with low-bit storage under a matched
+cache-storage budget.
+Task 3: Draft-Model Distillation for Speculative Decoding.You will implement exact speculative sampling
+and train a small draft model against a larger target using teacher-generated and student-generated prefixes. You
+will examine how training-prefix distributions and workload characteristics affect probability agreement, accepted
+proposals, target-model work, and end-to-end generation cost.
+Use paired evaluations and mechanism-specific diagnostics rather than only aggregate scores. A method can improve
+one objective while degrading another. Your conclusions should distinguish properties of the mathematical method, the
+particular trained model, and the available hardware, and should be supported by saved, reproducible measurements.
+1\n\n===== PAGE 2 =====\nShared Experimental Conventions
+Use transformers==4.57.1 and huggingface_hub==0.36.2 for the cache-editing experiments; use the course envi-
+ronment lock for all other dependencies. The common reference seed is6304; use additional fixed seeds only where
+specified. Record the exact pretrained checkpoint revision, tokenizer, PyTorch/Transformers versions, CUDA device,
+precision, dataset-selection identifiers, and attention backend. Do not change models, data splits, optimization budgets,
+or scoring rules between matched comparisons.
+For all latency measurements, warm up the relevant path, synchronize CUDA around timed operations, keep
+input shapes fixed for matched methods, and report the measurement unit and number of repetitions. Separate
+preprocessing/calibration, training, prefill, decode, and postprocessing where they affect the interpretation. Distinguish
+logical or packed storagefrom GPU allocation andtheoretical arithmetic reductionfrom an actual measured speedup.
+Dataset repository.The course data repository is atml-pa4-datasets. Run python scripts/setup_data.py
+–public to prepare the fixed public-dataset selections andpython scripts/setup_data.py –prefix-banks on a
+CUDA GPU for the pretrained prefix banks.
+Whenever a comparison uses a development or calibration subset, save the selected IDs, token windows, random seeds,
+and prompt templates. Do not use held-out test outcomes to choose sensitivity measures, allocation hyperparameters,
+attention variants, or distillation checkpoints. Report all specified conditions, including runs that fail to reach useful
+accuracy or exceed memory limits.
+1 Model Compression: Pruning and Quantization
+Introduction and Terminology
+A pretrained language model may contain parameters that can be removed or represented with fewer bits while
+preserving useful predictions. These approaches compress different aspects of the model.Unstructured pruning
+sets selected weights to zero but does not change tensor dimensions. It reduces the number of nonzero parameters; a
+dense matrix multiplication will not automatically become faster without a sparse representation and an appropriate
+kernel.Weight-only quantizationstores weights using low-bit integers and associated metadata such as scales and
+zero-points, while activations may remain in FP16. Apost-trainingmethod compresses pretrained weights without
+updating them using a training objective. Unlike quantization-aware training, post-training quantization does not
+simulate low precision throughout a separate training run.
+For a projectionW∈R dout×din and a matrixX of calibration inputs to that projection,magnitude pruningranks
+weights using|W ij|.Wanda(weights and activations) incorporates the norm of the associated input feature:
+Smagij =|W ij|, S Wandaij =|W ij| ∥Xj,:∥2.
+For each output row, a prescribed fraction of weights with the smallest scores is set to zero. Both approaches can
+impose thesame sparsityon every projection, but this does not establish that every projection tolerates removal
+equally well.
+For a weight group with minimumwmin and maximum wmax, an asymmetricb-bituniform quantizercan be written
+as
+ˆw=s
+[︁
+clip
+(︁
+round(w/s) +z,0,2 b −1 )︁ −z ]︁ , s≈ wmax −w min
+2b −1 ,
+wherezis an integer zero-point chosen from the group’s range and the brackets denote dequantization.Activation-
+aware Weight Quantization (AWQ)searches for channel scales derived from calibration activations, rescales the
+weights before low-bit quantization, and compensates for the rescaling in the surrounding computation. Its objective
+is to reduce output distortion without changing the uncompressed function. Quantizationgroup size, the integer
+convention, and metadata storage must remain matched when comparing methods.
+Asensitivity measureestimates how strongly a block or projection responds to pruning or quantization. An
+allocation ruleuses these estimates to assign different sparsities sℓ or bit widths bℓ under a common resource
+constraint. The objective is not merely to identify an important layer, but to turn the measurements into a
+reproducible, constrained allocation. The quality of the final decision depends on both parts.
+Readings
+Required:
+2\n\n===== PAGE 3 =====\n• Sun et al. (2024) –A Simple and Effective Pruning Approach for Large Language Models.Wanda scoring,
+activation calibration, and per-output pruning.
+• Lin et al. (2024) –AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and
+Acceleration.Salient channels and activation-aware scaling.
+Sensitivity and allocation references (consult those relevant to your design):
+• Yin et al. (2024) –Outlier Weighed Layerwise Sparsity (OWL).Outlier statistics and nonuniform pruning rates.
+• Men et al. (2025) –ShortGPT: Layers in Large Language Models are More Redundant Than You Expect.Block
+input–output influence.
+• Molchanov et al. (2019) –Importance Estimation for Neural Network Pruning.Taylor-based gradient
+sensitivity.
+• Ma et al. (2023) –LLM-Pruner: On the Structural Pruning of Large Language Models.Gradient-informed
+LLM pruning.
+• Dong et al. (2020) –HAWQ-V2: Hessian Aware trace-Weighted Quantization of Neural Networks.Sensitivity-
+guided mixed precision and constrained bit assignment.
+• Frantar et al. (2023) –SparseGPT: Massive Language Models Can be Accurately Pruned in One-Shot.
+Alternative reconstruction-based pruning.
+• Dettmers et al. (2024) –SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression.
+Outlier precision and compressed representations.
+• Frantar et al. (2023) –GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers.
+Layer-output reconstruction and second-order quantization error.
+• Li et al. (2021) –BRECQ: Pushing the Limit of Post-Training Quantization by Block Reconstruction.Blockwise
+error measurement and sensitivity-based mixed precision.
+Dataset, Models, and Experimental Setup
+Model.Use the pretrained Qwen/Qwen2.5-1.5Bbasecheckpoint, not the instruction-tuned model. Begin each
+compression condition from an independent copy of the unchanged FP16 weights. Do not train or fine-tune the model
+in this task. The eligible projections in every Transformer block areq_proj, k_proj, v_proj, o_proj, gate_proj,
+up_proj, and down_proj. Leave embeddings, normalization parameters, biases, and the language-model head
+uncompressed. Count shared/tied parameters once when calculating model storage.
+Calibration.Use the supplied manifest of 128 sequences of 512 consecutive tokens from the C4 training split (seed
+6304). Use the same sequence IDs and tokenization for Wanda, AWQ, and every sensitivity probe. Use the separate
+supplied 32-sequence C4 training development manifest for choosing any allocation hyperparameters; do not select
+them using the final evaluation splits. Fix the candidate sparsity/bit allocations and their selection criterion before
+accessing test results.
+Quality evaluation.Evaluate all required conditions on the supplied50,000-scored-tokenWikiText-2 test window
+manifest and a disjoint supplied50,000-scored-tokenC4 validation window manifest. Tokenize each document
+separately, use nonoverlapping 512-token prediction windows (carry no states across unrelated documents), and score
+each target token only once. Exclude the first token of each independently evaluated sequence from the scored-token
+denominator. Perplexity is
+PPL = exp
+(︄
+− 1N
+N∑︂
+t=1
+logp θ(xt |x <t)
+)︄
+,
+where N is the number of scored target tokens. ReportN and the resulting mean NLL as well as perplexity. Ensure
+every model sees exactly the same contexts and scored tokens.
+For downstream evaluation, use the supplied2,000 fixed HellaSwag validation IDs(seed 6304). Score all four
+candidate endings zero-shot using their conditional log likelihood given the same context. Report raw accuracy
+andcharacter-length-normalized accuracy(the acc_norm convention used bylm-evaluation-harness); do not
+normalize by tokenizer token count. Record the exact task version and prompt formatting. Run this downstream
+evaluation for the shared FP16 baseline, the three 50%-sparsity pruning methods, and all three INT4 and INT3
+quantization variants; other conditions require the two perplexity suites and thefirst 512 IDs in the supplied 2,000-ID
+manifestas a paired HellaSwag diagnostic subset. No test examples may be used for calibration or model selection.
+3\n\n===== PAGE 4 =====\nShared resources.Measure effective nonzeros, nominal bits per eligible weight, serialized/packed storage including
+all scales and zero-points, prefill latency for 512/2,048-token prompts, 64-token decode latency, and peak allocated
+GPU memory. Run at least five warmed-up timing repetitions. For an unstructured 16-bit sparse format, use a
+specifiedmodel with one mask bit per eligible weight plus 16 bits per nonzero (and byte-alignment padding); show
+the dense FP16 baseline alongside this estimate. Do not assume CSR or dense-with-zeros has the same storage. If
+low-bit or sparse kernels are not available, provide a mathematically justified packed-storage estimate and measure the
+dense FP16 execution separately. Label these quantities explicitly rather than describing a fake-quantized tensor as a
+hardware-accelerated model.
+Steps
+1. Establish the unchanged baseline and measurement protocol.Load the FP16 model once, verify both
+perplexity suites and HellaSwag scoring, measure storage/memory/latency, and save per-example candidate scores.
+Test that eligible matrices and tied weights are enumerated correctly. All later comparisons must use this baseline
+and evaluation code.
+2. P1: Magnitude pruning.Apply unstructured per-output-row magnitude pruning to each eligible matrix at
+target sparsities s∈ {0.25, 0.50, 0.75}. Restore the original checkpoint between sparsities. Report achieved nonzero
+fraction, quality, layer-output error on calibration activations, and resource measurements. Never count pruning of
+excluded parameters toward the global sparsity target.
+3. P2: Activation-aware pruning (Wanda).Repeat the same three sparsities using the Wanda score and identical
+per-row masking conventions. Compare P1 and P2 at matched sparsity, using the same calibration examples and
+quality evaluations. Preserve the per-projection score distributions needed for the next step.
+4. P3: Nonuniform pruning.The objective is to address deficiencies of P1/P2 by decidingwhereWanda-based
+pruning should be more or less aggressive, while keeping its underlying weight-ranking rule fixed. You arerequired
+to choose and implement (i) a sensitivity measure and (ii) an allocation rule; justify both using
+calibration evidence and relevant literature. Apply the rule at global sparsities50% and 75%, matching P1 and
+P2 by the total number of zeroed eligible weights. Use0.10 ≤s ℓ ≤ 0.85for every allocation unit, define whether a
+unit is a full block or an individual projection, and rescale/round allocations to meet the target sparsity exactly
+up to integer-weight rounding.
+5. Q1: Uniform post-training weight quantization.Use group-wise asymmetric weight-only PTQ atb∈ {8, 4, 3}
+bits and group size 128 along input columns. Specify rounding, group-scale and zero-point conventions, padding,
+and the packing method. Keep these conventions fixed across Q1/Q2/Q3. Reconstruct FP16 weights for numerical
+evaluation if actual low-bit execution is unavailable; separately calculatepackedbytes including metadata.
+6. Q2: Activation-aware weight quantization.At the same three bit widths and group size, implement
+AWQ-style activation-dependent per-channel weight scaling and its inverse compensation, then apply the same Q1
+quantizer. Search scales using calibration activations only, with a small, recorded candidate grid. Fold inverse
+scales into the adjacent compatible linear projection when algebraically valid; otherwise serialize the compensating
+FP16 channel scales and include their bytes in the matched budget. Verify that the full-precision rescaling preserves
+outputs before rounding. Measure calibration output error, final quality, and storage relative to Q1. Explain what
+parts of the published AWQ procedure your implementation reproduces; do not describe a simplified scale search
+as the full optimized AWQ inference engine.
+7. Q3: Mixed precision.The objective is to address deficiencies of uniform Q1/Q2 bit allocation by choosing
+different precisions for different blocks or projections.Choose and implement a sensitivity measure and an
+allocation ruleand use thesame AWQ-style quantizer as Q2; only the assigned bit widths may change. Allowed
+bits are {2, 3, 4, 8}. Constructtwoallocations whose total packed weight storage does not exceed, respectively, the
+Q2 uniform-INT4 and uniform-INT3 budgets, including scale/zero-point/group metadata and uncompressed model
+parameters. Use identical eligible weight sets and record the exact bit assignment and resulting packed bytes.
+8. Structured sparsity diagnostic.For the 50% Wanda condition, compare a 2:4 mask that retains the two
+highest-ranked weights in each group of four contiguous input-channel weights to the unstructured 50% mask at
+identical eligible-weight sparsity. This is a quality and representation study; do not claim T4 sparse-tensor-core
+acceleration.
+9. Compare resource–quality trade-offs.Plot quality against global sparsity or actual packed weight bytes,
+separating pruning from quantization. Assess relationships between your sensitivity values, selected allocations,
+measured calibration errors, held-out perplexity, and HellaSwag performance. Report the diagnostic or selection
+effort, and test whether improvements on a calibration criterion carry over to the held-out evaluations.
+4\n\n===== PAGE 5 =====\nWhat to Watch For
+• Theeligible-weightsparsity of P3 must equal the corresponding P1/P2 budget. A method that avoids difficult
+projections by pruning excluded weights is not a matched comparison.
+• A pruning sensitivity estimated from isolated removal does not measure all interactions after multiple layers
+are pruned; likewise, quantization errors can interact across blocks. State such limitations when interpreting an
+allocation.
+• A fixed bit width does not uniquely specify a quantizer. Symmetric/asymmetric conventions, clipping, group size,
+zero-points, and rounding must agree across Q1/Q2/Q3.
+• Match Q3 againstpacked bytes, not merely average bits per weight. Include FP16 uncompressed weights, grouping
+metadata, and any alignment/padding overhead. Count tied parameters once.
+• Zero-valued weights and fake-quantized FP16 weights still use dense operations unless an explicitly measured
+sparse/low-bit kernel is used. Do not infer FLOP, VRAM, or latency reductions from the number of zeros or
+nominal bits alone.
+• Do not use final WikiText-2, C4 validation, or HellaSwag results to choose a P3/Q3 allocation. Retain unsuccessful
+sensitivity designs and justify any permitted selection from the calibration/development subset.
+Required Evidence
+• Model quality:two perplexity suites and zero-shot HellaSwag scores with the stated scoring conventions. A
+compact summary of all P1/P2/P3 and Q1/Q2/Q3 conditions, showing paired changes from the unchanged model.
+• Sensitivity and allocation:one layer/projection sensitivity visualization for each adaptive method, final
+sparsity/bit maps, matched-budget checks, and a short diagnostic of calibration error versus held-out quality, and
+paired 95% bootstrap intervals for P3–P2 and Q3–Q2 differences (resample HellaSwag examples; for perplexity,
+resample whole fixed evaluation windows and recompute pooled token NLL before exponentiating).
+• Resource accounting:achieved sparsity, total packed bytes (with metadata), FP16/sparse storage representation,
+compression/calibration time, peak GPU memory, prefill/decode latency, and a concise comparison of theoretical
+versus measured savings.
+• Qualitative analysis:a fixed selection of HellaSwag or model-continuation cases showing the same input and
+candidate scores across relevant configurations, including any observed failure or unexpected change, if present.
+Research Questions
+1. How does the relationship between a weight’s magnitude, its input activation, and the impact of removing it
+change across sparsity levels and model components?
+2. Which model components appear most sensitive to pruning or quantization under your chosen probes? How does
+the allocation rule transform those measurements into a distribution of limited resources?
+3. At a matched sparsity or packed-byte budget, how do uniform and layer-dependent allocations compare in
+language-model likelihood and downstream answer selection? What explains agreements or discrepancies between
+those metrics?
+4. How do calibration cost, representation overhead, and the available inference kernels affect the relationship between
+theoretical model compression and practical resource savings?
+2 Efficient Attention and Context Memory
+Introduction and Terminology
+A Transformer must bothcompute attentionandretain past information. These are related but distinct problems.
+Task 2 examines three levels: the numerical implementation of exact attention; architectural restrictions on what a
+token can retrieve; and the memory used to preserve a pretrained model’s context during autoregressive decoding.
+Each part has different correctness requirements and resource measures.
+5\n\n===== PAGE 6 =====\nExact attention and tiling.For queriesQ, keys K, values V with head dimensiond, the causal attention output at
+positioniis
+Ai =
+∑︁
+j≤i exp(sij)Vj∑︁
+j≤i exp(sij) , s ij = QiK ⊤j√d .
+A straightforward implementation materializes anL×L score matrix per head.Tiled attentionprocesses blocks
+of K, Vwhile maintaining an online softmax, reducing intermediate storage. For a previous running maximumm,
+normalizerℓ, and unnormalized value accumulatoro, update with a tile of scoressand valuesVtile as
+m′ = max(m,maxs),
+ℓ′ =e m−m′ℓ+ ∑︂
+j
+esj −m′,
+o′ =e m−m′o+ ∑︂
+j
+esj −m′Vj, A i =o ′/ℓ′.
+PyTorch scaled dot-product attention (SDPA)selects an available backend for the given GPU, dtype, and mask.
+FlashAttentionis a fused, IO-aware tiled implementation; a correct Python tiled reference is not itself a fused kernel
+and need not have the same speed.
+Sparse and linear attention. Sliding-window attentionrestricts a query at positioni to a local preceding
+window j∈ [i−W + 1, i], reducing the number of attended pairs.Dilated attentionattends at spaced offsets to
+extend the range accessible with a fixed number of positions. Its coverage also depends on alignment between source
+and query positions.Content-selected top-k attentionretains positions with the largest query–key scores rather
+than positions chosen by distance; computing all scores before top-k selection may still require quadratic work.Linear
+attentionreplaces exponential-softmax scores with kernel feature mapsϕ, and for causal decoding maintains recurrent
+summaries:
+St =S t−1 +ϕ(k t)v⊤t , z t =z t−1 +ϕ(k t),ˆa t = ϕ(qt)⊤Stϕ(qt)⊤zt +ϵ .
+Here ϕ(x) = ELU(x) + 1is a simple positive feature map. The persistent state scales with the feature dimension
+rather than the number of preceding tokens, but the approximation changes the retrieval mechanism.Multi-query
+associative recall (MQAR)tests whether a model can associate keys with values and answer repeated queries at
+different distances and associative loads.
+KV caching.During autoregressive generation, each self-attention layer stores keys and values from previously
+processed tokens, avoiding repeated prefill computation. WithB sequences, L cached tokens, Hkv stored KV heads,
+head dimensiond h,n ℓ layers, andbbits per element, the raw cache payload in bytes is
+MKV = 2BLHkvdhnℓb8 ,
+before scales, offsets, padding, allocator overhead, or an FP16 residual.Grouped-query attention (GQA)uses
+fewer stored KV heads than query heads, so it changes cache storage without requiring fewer query heads.
+Token evictiondrops selected cache positions.Recent/sink retentionkeeps a short prefix and the most recent
+positions, whilequestion-aware retention, motivated by SnapKV, uses attention from a question or observation
+suffix to select past keys. Other approaches, such as the heavy-hitter rule in H2O, rank tokens using accumulated
+attention importance.KV quantizationinstead keeps positions but stores keys/values using low-bit groups. A
+channel-wise-K/token-wise-V layout, motivated by KIVI, groups key values along the token axis separately for each
+feature channel, while grouping values along the feature dimension separately for each token. Thislayout asymmetry
+is distinct from using asymmetric integer quantization with a nonzero zero-point. Ahybrid retention/precision
+strategy keeps selected positions in FP16 and stores the rest at lower precision. All five compressed-cache methods are
+compared under one identical serialized KV-byte budget.
+Readings
+Required:
+• Dao et al. (2022) –FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.Tiling and
+online-softmax computation.
+• Beltagy et al. (2020) –Longformer: The Long-Document Transformer.Sliding-window, dilated, and global
+attention.
+6\n\n===== PAGE 7 =====\n• Katharopoulos et al. (2020) –Transformers are RNNs: Fast Autoregressive Transformers with Linear
+Attention.Causal kernel-state recurrence.
+• Arora et al. (2024) –Zoology: Measuring and Improving Recall in Efficient Language Models.MQAR and
+associative-memory limitations.
+• Li et al. (2024) –SnapKV: LLM Knows What You Are Looking for Before Generation.Observation-window
+KV selection.
+• Liu et al. (2024) –KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache.Different grouping
+strategies for keys and values.
+Additional:
+•Zhang et al. (2023) –H 2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models.
+Importance-based KV eviction.
+• Zaheer et al. (2020) –Big Bird: Transformers for Longer Sequences.Local, random, and global sparse patterns.
+• Cai et al. (2025) –PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling.
+Layer-dependent cache allocation.
+• PyTorch documentation –scaled_dot_product_attention.API, boolean-mask semantics, and backend selection.
+Dataset, Models, and Experimental Setup
+Part A: attention operators.Implement dense causal attention, tiled online-softmax causal attention, and
+PyTorch SDPA over identical syntheticQ, K, Vtensors. Use B = 2, H = 4, dh = 64, sequence lengths L∈
+{256, 512, 1024, 2048, 4096, 8192}, and FP16 and FP32 as supported. Compare outputs and gradients against the dense
+FP32 reference at feasible lengths; benchmark larger shapes without forcing an infeasible dense baseline. Run ten
+warmed-up repetitions per supported condition. Record the actual SDPA backend instead of assuming a particular
+fused kernel is used.
+Part B: associative recall.Train small decoder-only Transformers from scratch. Use two pre-normalized Transformer
+blocks, hidden dimension 128, four heads of dimension 32, a4×-width feed-forward MLP, learned token embeddings,
+sinusoidal positional embeddings, and a 256-token vocabulary. Use identical projections, normalization, optimizer, and
+training budgets across attention methods; only the attention operator changes. Use the fixed training protocol below;
+run seeds6304, 6305, 6306for every required trained architecture and intervention. Preserve learning curves and
+the final checkpoint.
+Setting Fixed value
+Optimizer AdamW, peak LR8×10 −4, weight decay0.01
+Batch / updates 32 sequences / 4,500 optimizer updates per run
+Schedule 200 warmup updates, linear decay to15%of peak
+Gradient clipping Global norm1.0
+Checkpoint evaluation Updates 500, 1,000, 1,500, 2,000, 3,000, 4,500
+Seeds 6304, 6305, 6306
+Use the supplied MQAR generator for sequences of lengthT = 256; verify its invariant checks before training. For each
+example, sample K∈ {4, 8, 16} distinct keys from token IDs 64–127 andK distinct values from 128–191. Place theK
+key–value pairs consecutively at the beginning ask1, v1, . . . , kK, vK. Fill all other unused positions with independently
+sampled filler IDs 2–63. InsertK queries, in a permuted order, into disjoint later slots, and supervise the value token
+belonging to each query key. Save the source position, query position, answer ID, and distance for every query. No
+answer values appear in filler positions. Keep the supplieddisjoint training, development, and final-test streams.
+Evaluate on 1,024 supplied-seed final-test sequences per(K,distance regime), aggregating accuracy across supervised
+query positions. The model outputsK classification logits at the markedquery positions; apply cross-entropy against
+the associated value IDat the same position, masking every other position. This is query-position classification with
+causal context,notnext-token language-model loss. The label-space chance baseline is1 /64; also report the1/K
+random-choice baseline over values present in the example.
+Define anearregime in which the queried key–value pair is directly accessible withinW = 64preceding positions, a
+farregime with source–query distance at least 128, and amixedregime spanning all feasible distances. Construct
+each with valid, distinct positions and equal numbers of queries per regime. Construct near examples by pairing
+7\n\n===== PAGE 8 =====\nqueries to keys in positions that make all supervised source–query distances less than 64; construct far examples
+with source–query distances distributed across[128, 250](including offsets not divisible by four); never use a fixed
+offset of exactly 128 for all far queries. Check and save these constraints in the generator; sample nonoverlapping
+query slots and record the actual distance per query. In a two-layerW = 64model, no information path can span
+more than2( W− 1) = 126positions, so far-regime queries are outside its receptive field by construction. Report this
+architectural access limit without interpreting it as a training failure. Do not infer the actual distance merely from the
+query’s position in the sequence; preserve and use the known source position. Report accuracy for finer distance bins
+[0,32),[32,64),[64,128),[128,256)as well as for the three regimes.
+For Part B, reporttheoreticalattention pair counts and state bytes atT = 256. Include a separate forward-only
+inference sweep atT∈ {256, 1024, 4096, 8192} with fixed random embeddings and matchedB, H, d, isolating kernel
+execution from learnability; implementations that materialize dense masks or linear prefix tensors must report that
+choice explicitly.
+Part C: pretrained KV memory.Use Qwen/Qwen2.5-1.5B-Instruct in FP16, greedy generation for quality
+evaluation, and the same prompt format across cache policies. Use thestaff-supplied retrieval JSONL and gold
+evidence-span annotations; do not generate or relabel the final prompts. The frozen retrieval set has the following
+factorial structure:
+Factor Values Levels
+Approximate context tokens 2,048 and 4,096 2
+Gold evidence location Start, middle, end 3
+Incorrect distractor records 0, 2, 8 3
+Independent cases per cell 10 10
+Total prompts2×3×3×10180
+Token lengths are measured after applying the supplied tokenizer and chat template; retain actual encoded lengths.
+Each prompt contains one identifiable five-digit target code, diverse filler, and an explicit final question; use a fixed,
+deterministic answer extractor. Do not give importance-based policies the correct code or gold evidence coordinates.
+Keep final-test prompts distinct from any development prompts used to choose fixed retention parameters.
+Useone case-specific matched budget: the actual serialized-byte size of the uniformINT4 channel-wise-
+K/token-wise-Vreference cache. Compare both FP16-eviction policies, both INT4 quantization layouts, and one
+hybrid retention/precision method at this same budget, rather than sweeping several rounded percentage targets.
+Each quantization group has 64 elements, with an FP16 scaleandFP16 offset (four metadata bytes), plus packed
+integer payload; zero-point handling is fixed and reported separately. In the channel-wise-key layout, onlycomplete
+64-token groups are compressed: the trailingr = Lmod 64cached tokens remain FP16 forbothK and V, including
+newly generated tokens until they form a complete group. With this convention, for each of the2nℓHkvdh stored KV
+channels, the byte count is
+Mb(L) = 2nℓHkvdh
+[︃⌊︃ L
+64
+⌋︃ (︃64b
+8 + 4
+)︃
++ 2(Lmod 64)
+]︃
+, M 16(L) = 4nℓHkvdhL.
+Measure the INT4 budget at the point where thepre-question context cacheis compressed. The identical question
+suffix and subsequently generated FP16 tokens add a shared decode-time memory component, which must be reported
+separately and included when reporting total live cache memory. Include physical packing/padding, any separately
+stored indices, and the FP16 residual in each method’s total. For either eviction policy, retain the largest legal number
+of FP16 positions whose actual bytes do not exceed the reference INT4 budget. Apply the same actual-byte accounting
+to the hybrid, including its low-bit groups, quantization metadata, position indices, and FP16 positions. Report the
+realized fraction of full FP16 bytes for every prompt. Independently benchmark packed-cache encoding and decoding
+as specified in C5; packed-byte accounting alone does not replace this measurement.
+Steps
+1. A1: Dense causal attention and numerical reference.Implement explicitQK ⊤ scores, causal masking,
+stable softmax and multiplication byV. Verify causality by perturbing future keys and values. Record output
+error and backward-gradient error against an FP32 reference, including selected all-masked or extreme-score edge
+cases where applicable.
+2. A2: Online-softmax tiled attention.Implement an exact, blockwise forward pass without materializing the
+full score matrix. Verify outputs across tile sizes and dtypes, examine numerical stability and intermediate storage,
+8\n\n===== PAGE 9 =====\nand compare its forward/backward timing with dense attention. If a Python tiled backward uses autograd and
+stores intermediates, report that limitation; do not label it as an optimized FlashAttention kernel.
+3. A3: Optimized SDPA and full operator cost.Benchmark PyTorch SDPA on the identical tensors, recording
+the dispatched/forced backend. Compare forward latency, complete forward-plus-backward time, peak allocated
+and reserved GPU memory, and output/gradient agreement. Note unsupported backends or out-of-memory
+conditions explicitly.
+4. B1: Train dense and local baselines.Train dense causal attention atK = 4, 8, 16in the mixed regime, plus a
+dense K = 16near-only control. Train a causal sliding windowW = 64at K = 4, 8, 16on near-only examples and
+at K = 16on mixed-regime examples. Evaluate every model on the same near, far, and mixed test sets. As an
+isolation control, take the learned dense model, impose theW = 64mask attest time only, and compare with the
+separately trained window model. Preserve all training curves and report any failure to learn.
+5. B2: Linear and dilated sparse alternatives.Train causal ELU+1 linear attention atK = 4, 8, 16under the
+mixed regime. Additionally train amixed local/dilated sparsemodel atK = 4and16: two heads in every
+block use the preceding 64 positions; two heads use 64 positions at offsets{0, 4, 8, . . . ,252}, respecting causality.
+Do not change head count, hidden dimension, or model depth. Compare near/far accuracy, loss, runtime, and
+the number of candidate key/value positions accessible per query. An explicit dense boolean attention mask is
+acceptable as acorrectness implementation, but its measured storage must not be described as an efficient sparse
+kernel.
+6. B3: Controlled intervention study.Chooseoneintervention motivated by the observed results—for example,
+a gated local/global memory path, a different linear-feature/state dimension, selective updates to a compressed
+recurrent state, or a justified curriculum that changes the ratio of reachable and unreachable queries. Train it
+at K = 16for all three required seeds, using the same 4,500 updates and within 5% of the baseline trainable
+parameter count. Keep final-test sets unchanged. State a prediction before evaluation, and report the intervention’s
+extra persistent state, the number of attended positions or state dimensions, and its development-selection rule.
+If the intervention uses a persistent compressed state, match its total state bytes per layer (including any local
+buffer) to the chosen linear/compressed-memory comparator; document any allowed feature-dimension or precision
+adjustment needed for this equality. Improvement is not guaranteed; assess its behavior relative to the chosen
+baseline.
+7. C1: Validate a full-precision cache reference.Compare direct full-forward logits with split-prefill/decode
+logits. Test that retaining 100% of cache entries reproduces ordinary generation within numerical tolerance and
+that all logits are finite. Cache editing must preserve the original absolute rotary position IDs of retained tokens
+and use a consistent physical cache length when appending new tokens. Report full-cache retrieval accuracy on
+every prompt cell before interpreting compressed variants.
+8. C2: Compare two cache-token eviction rules.At the matched INT4 storage budget, implement (i)sink-
+plus-recentFP16 retention as a locality baseline and (ii)question-awareFP16 retention using attention from the
+final question/observation suffix to rank earlier positions. Fix8 sink tokens and 64 most-recent tokensas
+safeguards in both rules. For the question-aware rule, fill the remaining budget with the highest-ranked positions;
+for the sink-plus-recent rule, fill it with the most recent remaining positions. Keep the working SDPA model
+for generation; extract query projections and compute masked FP32 attention against existing rotary-positioned
+cached keys for importance scores. Do not switch to an unvalidated eager inference path solely to collect attention.
+Specify whether retention is shared across heads/layers or selected independently, and count stored elements
+accordingly.
+9. C3: Compare two KV quantization layouts.At the same group size 64 andINT4precision, compare (i)
+token-wise quantization of both keys and values with (ii) channel-wise-key/token-wise-value quantization. Keep
+the integer rounding rule and scale/offset metadata convention fixed; apply the same FP16 trailing-token rule
+to both layouts, and use actual packed bytes to verify the matched budget. Measure reconstruction errors for K
+and V separately, teacher-forced logit divergence, and free-running answer accuracy. Quantization must include
+prompt-cache entries and be applied consistently to subsequently generated entries.
+10. C4: Hybrid precision and token selection.Constructonehybrid at the same INT4 reference-byte budget:
+keep the 8 sink tokens and 64 most-recent tokens in FP16, select additional high-importance positions using the
+question-aware scores, and store the remaining positions using channel-wise-key/token-wise-value INT2 quantization.
+The low-precision positions must form complete 64-element groups, with any incomplete residual stored in FP16.
+Include all quantization metadata, position indices, padding and FP16 payload when choosing the number of
+high-precision positions; do not exceed the case-specific reference budget. Compare the hybrid with question-aware
+9\n\n===== PAGE 10 =====\nFP16 eviction and uniform channel-wise-key/token-wise-value INT4 quantization at matched stored bytes. Report
+the chosen precision allocation and additional selection/reordering costs.
+11. C5: Evaluate information retention and systems cost.Evaluate thefive required compressed-cache
+configurations(the two C2 eviction rules, two C3 INT4 quantization layouts, and C4 hybrid) against the
+unchanged FP16 reference on identical prompts. Record exact-match retrieval, reference-answer NLL, post-prefill
+logit KL from FP16, fraction of marked evidence tokens retained (for eviction and the hybrid’s FP16 selection),
+realized packed bytes, scoring/preprocessing time, prefill time, decode time, and peak allocated GPU memory.
+Use paired bootstrap resampling ofprompts, with at least 2,000 resamples, for principal accuracy differences.
+Independently benchmark actual packed-cache encode and decode overheadat batch sizes 1 and 8 and
+both context lengths. Use at least ten warmed-up, CUDA-synchronized repetitions per condition; measure packing
+time, unpacking/dequantization time, serialized bytes and decode-step latency with unpacking versus an FP16
+reference at matched shapes. Aggregate primary accuracy differences across the full paired prompt set; treat the
+ten prompts in each grid cell as descriptive diagnostics rather than separately powered comparisons. Distinguish
+packed storage from allocated GPU memory when quantized values are dequantized before ordinary SDPA.
+What to Watch For
+• Exact dense, exact tiled and optimized SDPA attention should approximate the same causal computation, but
+their temporary storage and kernel costs are different. A slow Python implementation of tiling does not establish
+that the tiled algorithm is inherently slow.
+• A local mask appliedduring trainingand one applied only to a pretrained dense model answer different questions.
+The same distinction applies to post-hoc top-kselection.
+• Do not assume that fewer attended pairs imply fewer measured GPU bytes. Dense score computation, Python
+masking, selection, or training autograd may erase a theoretical advantage.
+• A low MQAR score can reflect architecture, distance access, associative interference, or optimization. Verify the
+dense gate and show training curves before interpreting the other methods.
+• Eviction after a full prefill does not reduce the peak memory consumedduringthat prefill. Also distinguish a
+token globally preserved from positions selected independently by head or layer.
+• The required SnapKV-inspired question scoring is a simplified fixed policy, not a full reproduction of the published
+head-specific algorithm. Attribute them accordingly.
+• For a quantized KV cache, theoretical bits do not include group metadata, padding, residual FP16 storage or
+temporary dequantization. Verify actual serialized bytes; report peak allocated GPU memory separately.
+• Use the unchanged FP16 model as the retrieval reference for every compressed-cache variant. If the reference is
+wrong on an example, keep that example in unconditional accuracy and also report compressed accuracy conditional
+on reference correctness; do not silently remove it.
+Required Evidence
+• Exact attention:output and gradient error by dtype/sequence length; latency versus length; allocated-memory
+curves; a compact backend/unsupported-operation table, with the full forward–backward timing distinguished
+from forward-only timing.
+• Associative recall:learning curves for every trained mechanism; near/far/mixed accuracy by number of pairs; a
+distance-by-load heatmap (identifying which models were trained at eachK), train-versus-test mask controls, and
+separate theoretical versus measured resource costs.
+• KV fidelity:asingle matched-INT4-budgettable comparing the two FP16 eviction policies, two INT4 quantization
+layouts, the hybrid, and full FP16 reference, showing accuracy, reference-answer likelihood, logit divergence, retained
+evidence (for eviction and selective FP16 retention), and packed bytes. Break down results by context length,
+evidence position and distractor count; show paired confidence intervals for principal method differences.
+• KV systems:prefill, cache-scoring and decode times; calculated/serialized packed size versus allocated GPU
+memory; required packed encode/decode and decode-step timing results at batches 1 and 8 for both context lengths;
+and a small fixed set of aligned generations with their evidence spans, FP16 selections and token-selection masks.
+10\n\n===== PAGE 11 =====\nResearch Questions
+1. How do dense attention, numerical tiling, and optimized attention kernels compare in output fidelity, backward
+cost, and measured GPU memory as sequence length increases?
+2. How do local receptive field, dilated coverage, content-selected positions, and fixed-size linear states affect associative
+recall across source distance and number of associations? Which differences persist after controlling for training
+and selection overhead?
+3. At the matched INT4 KV-byte budget, how do FP16 eviction, full-context quantization, and selective FP16/low-bit
+hybrid retention compare? What changes when key/value grouping differs, and what additional evidence do answer
+likelihood and evidence preservation provide beyond exact-match accuracy?
+4. To what extent do prefill cost, importance estimation, quantization grouping, packed-cache encoding/decoding and
+decode-step overhead change conclusions based only on nominal compression ratios or attention complexity?
+3 Policy Distillation and Speculative Decoding
+Introduction and Terminology
+A large autoregressive language model generates text by repeatedly predicting a distribution over the next token.
+For a fixed output length, ordinary decoding makes approximately one serial target-model step per generated token.
+Speculative decodinguses a smallerdraftmodel to propose several tokens, then evaluates a largertargetmodel
+on the proposed continuation in a single verification pass. The draft is useful only insofar as its predictions are
+sufficiently aligned with the target and its additional computation is inexpensive. Exact speculative sampling changes
+the procedure for producing tokens without changing the target’s sampling distribution.
+Let pt(· |h)and qt(· |h)be the temperature-adjusted next-token distributions of the target and draft at a prefixh.
+Given a draft proposalx∼q t, exact speculative sampling accepts it with probability
+a(x|h) = min
+(︃
+1, pt(x|h)qt(x|h) )︃ .
+If the proposal is rejected, the next token is sampled from the normalized positive residual
+r(y|h) = [pt(y|h)−q t(y|h)] +∑︁
+z[pt(z|h)−q t(z|h)] +
+.
+If allγproposed tokens are accepted, the target can supply an additionalbonus tokenfrom its distribution after the
+accepted prefix. The draft and target caches must be rolled back or advanced to represent precisely the returned
+continuation. An incorrect rollback changes subsequent distributions even if the initial acceptance test is correct.
+Thetotal variation distancebetween distributionspandqis
+TV(p, q) =12 ∑︂
+x
+|p(x)−q(x)|,E x∼q[a(x)] =
+∑︂
+x
+min(p(x), q(x)) = 1−TV(p, q).
+This identity concerns the expected acceptance of one proposalat a fixed prefix. Overall accepted-prefix length depends
+on the successive prefixes actually visited during speculation. Two other measures of distribution alignment are forward
+and reverse KL divergence,
+DKL(p∥q) =
+∑︂
+x
+p(x) logp(x)q(x) , D KL(q∥p) =∑︂x q(x) logq(x)p(x) .
+These quantities are not interchangeable with task correctness or model latency.
+Policy distillationtrains the draft to approximate a teacher or target policy. Inoff-policy distillation, response
+prefixes are sampled from a fixed teacher-generated rollout collection. Inon-policy distillation, response prefixes are
+generated by the current student and scored by the teacher; the student therefore encounters its own states during
+training. Thetrainingprefix distribution matters: teacher-generated prefixes and a student’s own rollouts can differ,
+as can mathematical, extraction, and shifted-template workloads. Undercorrect exact speculative sampling, however,
+emitted prefixes have the target’s distribution, regardless of whether a token came from acceptance, residual sampling,
+or a bonus step. A speculative-prefix bank is therefore adistributional consistency controlagainst teacher-generated
+prefixes at matched prompt, sampling and position conditions, not a third distinct target distribution.
+11\n\n===== PAGE 12 =====\nA simplecost modelpredicts speedup under an approximately position-independent acceptance rateα. If c denotes a
+draft single-step cost divided by the target single-step cost andvγ is the cost of aγ-token target verification divided
+by a target single step, then
+ˆSγ = 1 +∑︁γj=1 αjγc+v γ .
+Thebreak-evenacceptance is the smallest α∈ [0, 1]for which1 +∑︁γj=1 αj > γc+ vγ (if one exists). This approximation
+excludes EOS, variable-prefix acceptance, prefill and host overhead, and must be evaluated alongside measured cost
+components.
+Speculative efficiencymust be measured at the system level. Important quantities include the fraction of examined
+proposals accepted, number of target verification passes per output token, draft and target forward-pass times,
+EOS/length truncation, prefill cost, and throughput. Distillation also incurs an upfront training expense. Positive
+speedup is an empirical possibility, not part of the correctness definition of speculative sampling.
+Readings
+Required:
+• Leviathan et al. (2023) –Fast Inference from Transformers via Speculative Decoding.Exact stochastic
+acceptance, residual sampling and verification.
+• Zhou et al. (2024) –DistillSpec: Improving Speculative Decoding via Knowledge Distillation.On-policy
+distillation, divergence choices, and acceptance-related objectives.
+• Agarwal et al. (2024) –On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes.
+Prefix-distribution mismatch and generalized knowledge distillation.
+Additional:
+• Liu et al. (2024) –Online Speculative Decoding.Query-distribution adaptation and draft alignment under
+workload shifts.
+• Hu et al. (2022) –LoRA: Low-Rank Adaptation of Large Language Models.Frozen backbones, adapter training
+and merging.
+Dataset, Models, and Experimental Setup
+Models.Use Qwen/Qwen2.5-1.5B-Instruct as the fixed teacher and speculative target, and Qwen/Qwen2.5-0.5B-
+Instruct as the initial draft/student. Keep both original backbones frozen for distillation; train LoRA adapters on
+the student. Check that token IDs and chat-template outputs agree between models on a fixed prompt set. Use a
+common non-thinking assistant prompt format and fixed EOS treatment; do not mix plain completions with different
+chat formats across conditions.
+Training data.Use the supplied IDs for 500 GSM8Ktrainingquestions and the supplied 300 short-form instruc-
+tion/extraction JSONL examples (dates, fields, quantities, or constrained answer formats). Do not resample examples.
+Use the same800-promptpool for both methods, selecting source prompts through a fixed, seeded round-robin
+permutation within the two quota categories; reuse prompts after exhausting a category. For off-policy training, first
+prepare a frozen teacher-response collection from these prompts using the stated temperature and response caps,
+then cycle deterministically through this collection to the token quota. For on-policy training, generate fresh student
+responses at the currently updated checkpoint with the same prompt schedule. Store source ID, rollout seed, response
+token IDs, termination reason and number of teacher-scored tokens for every presentation. The GSM8K test questions
+and all final short-form prompts are excluded from training. For short-form data, retain some prompt templates for
+training and reserve distinct template families for held-out format transfer. Responses may be sampled repeatedly
+from the training prompts; retain the resulting prefix IDs and token counts.
+Distillation budget.Train independently from the original student checkpoint for each method/seed under the fixed
+settings below. Equalizeteacher-scored response tokens, not just optimizer steps, and include all offline teacher-response
+preparation in the total cost.
+12\n\n===== PAGE 13 =====\nSetting Fixed value
+Training seeds / methods 6304, 6305 / off-policy and on-policy, each independently initialized
+Scored-token quota 40,000 per method per seed: 30,000 mathematics + 10,000 short form
+Response caps / temperature 192 math; 32 short; temperature1, top-p= 1
+Batch and accumulation Microbatch 1; one update per 256 teacher-scored response tokens (short final update
+permitted)
+Optimizer / precision AdamW LR3 × 10−4, weight decay0 .01; FP16 frozen backbone, FP32 adapters and
+optimizer states, FP16 autocast with dynamic gradient scaling; unscale before clipping
+Gradient clipping Global norm1.0; normalize KL by supervised tokens in each optimizer update
+LoRAr= 8,α= 16, dropout 0;q_proj,k_proj,v_proj,o_proj
+Record skipped or overflowed optimizer updates. If a run reaches the token quota mid-response, score only the
+permitted response prefix and record truncation.
+For either training-prefix source, optimize thesamesoft distillation objective,
+LKD(ϕ;H) = 1|H| ∑︂h∈H DKL(︁pT (· |h)∥qϕ(· |h))︁,
+where H is the set of supervised response prefixes and the KL is computed over the common full vocabulary. For off-
+policy training, sampleH from fixed target-generated responses; for on-policy training, refresh it from current-student
+rollouts. Do not treat the sampled token itself as a ground-truth target in place of the teacher’s soft distribution. Count
+teacher generation, teacher scoring, student rollout generation, backward updates and adapter merging separately in
+the end-to-end cost.
+Held-out evaluation.Use the 120 supplied test IDs/prompts: 60 GSM8K test questions and 60 independent
+short-form questions, the latter evenly split between familiar and previously unused extraction template families.
+Preserve identical prompts, model formatting and stopping rules for all drafts. Evaluate temperature-1, top-p = 1
+sampling, proposal lengths γ∈ {2, 4} (a short and a moderate proposal length), and two paired repetitions per
+condition. The primary EOS-aware speed benchmark uses a 64-new-token cap; a separateanswer-qualityevaluation
+uses an appropriate larger cap (512 tokens for mathematics, 32 for extraction). Select 24 mathematics prompts for
+an additional fixed-64-token throughput diagnostic that ignores EOS for timing only, while retaining correct EOS
+handling in the primary experiment.
+Fixed prefix banks.Use the supplied banks of response prefixes produced by (i) the target, (ii) the original undistilled
+student, and (iii) correct exact speculative sampling using the original student atγ = 4. Banks (i) and (iii) are
+distributional consistency controls: at matched prompts and sampling settings they sample the same target-prefix law.
+Select up to 32 saved positions per prompt from generated response positions 1–64, and additionally stratify diagnostic
+positions into bins[1, 16],[17 , 32],[33 , 64]; for long-response analyses use a separate bank at positions 65–192. The
+same saved prefix IDs are evaluated for every draft.Also required:generate and evaluate prefixes sampled from
+each trained student’s own policy, recording the producing checkpoint and evaluating both trained students on each
+other’s frozen rollouts. These latter banks test student-distribution exposure; do not compare unpaired averages of
+independently drawn prefixes as though they were matched examples.
+Steps
+1. Implement and validate exact speculative sampling.Write the draft proposal, single target verification,
+accept/reject, positive-residual sampling, full-acceptance bonus-token path, and correct cache rollback or advance-
+ment. Verify variable proposal lengths, final-token truncation, padding, EOS, and one-token and fully accepted
+rounds. Test a small multi-step categorical/Markov target and draft for which the exact joint output distribution
+can be computed; compare empirical sequence frequencies against the target distribution using100,000fixed-seed
+sampled sequences of length three. On a three-symbol Markov toy with all expected category counts at least 10,
+require the Pearsonχ2 goodness-of-fit test not to reject the correct sampler atp <0.01; verify that a deliberately
+incorrect sampler that replaces the positive residual withp is rejectedat p <0.01. Show joint-sequence probabilities,
+not only one-step marginals. Check real-model split-prefill equivalence and cache-position consistency before
+timing the sampler.
+2. Establish the pretrained draft baseline.Benchmark target-only generation against exact speculative
+sampling with the unchanged 0.5B draft. For eachγ∈ {2, 4}, record per-prompt accepted/examined proposals,
+accepted/proposed proposals, mean accepted prefix per verification, target passes/output token, actual draft
+13\n\n===== PAGE 14 =====\nforward passes, GPU memory, EOS/truncation flags, and paired time/tokens per second. Record separate
+warm-setup, prefill and steady decode measurements, and isolated draft/target decode cost on several prompt
+lengths.
+3. Off-policy distillation.Prepare a fixed teacher-rollout pool from the training prompts. Train the student with
+the forward token-KL objective on these teacher-generated response prefixes and the two prescribed seeds. Account
+for teacher-response generation and log scored-token quotas, optimizer steps, loss, learning rate, generation lengths,
+training time and peak GPU memory. The pool may be reused across updates, but no evaluation prefixes may
+enter it.
+4. On-policydistillation.StartindependentstudentsfromtheoriginalcheckpointusingthesameLoRAinitialization
+rules, student update settings and 40,000-token quota. Generate response prefixes from thecurrentstudent, evaluate
+the teacher distribution at these prefixes, and optimize the same forward-KL objective. Record student rollout
+lengths and sampling cost separately; generation is not differentiated through. Match the mathematical/short-form
+teacher-scored token quotas and report any differences in actual optimizer updates or total execution time.
+5. Compare distributions on common prefixes.Using the fixed teacher/original-draft/original-speculative
+banksand the required frozen own-student rollout banks, compute forward KL, reverse KL, TV, greedy next-token
+agreement, and expected one-token acceptance1 −TV . Report each metric for original/off-policy/on-policy
+drafts, with the same prefix IDs, positions, and token-weighted denominators. Separate mathematics, familiar
+extraction templates, and held-out extraction templates, and distinguish short versus long response positions.
+Include training-seed dispersion and a small collection of aligned prefix-level disagreements.
+6. Measure actual speculative execution after distillation.Merge each LoRA adapter into afresh FP16 0.5B
+backbone, keeping one merged checkpoint per seed and method. Verify merged/unmerged logits against the same
+prompt batch and report numerical error. Use the same student-written exact sampler and the same EOS-aware
+120-prompt evaluation for the original and all four merged drafts, atγ = 2, 4. Counterbalance benchmark order
+and time an adjacent target-only implementation for every condition. Compare empirical acceptance, output
+tokens, target verification work, draft work, per-prompt throughput ratios, and peak allocated GPU memory.
+Time each speculative round with synchronized timers separated intodraft proposal passes,target verification,
+acceptance/residual samplingandcache rollback/advancement; report prefill and host overhead separately. Compute
+c, vγ, model-projected ˆSγ, measured Sγ, and the break-evenα (or its nonexistence) for eachγ. Time one unmerged
+adapter separately to quantify its wrapper overhead; it is not the primary speed comparison.
+7. Examine workload and cost dependence.Report speculative outcomes separately for mathematics, familiar
+short-form extraction, and shifted-template extraction, and by actual output-length bins. Compare expected
+acceptance on the common prefix banks with measured acceptance on each draft’s speculative trajectories. Evaluate
+standalone student accuracywith the separate answer-appropriate token cap, recording mathematical answer
+extraction and extraction-format compliance; this measures the draft as a model. Speculative generation follows
+thetargetdistribution and must not be used to rank standalone student accuracy. Include the upfront distillation
+and adapter-merging cost in a deployment break-even calculation usingmeasuredsavings or slowdown per request;
+do not claim that a faster draft or improved KL automatically guarantees a positive speedup.
+What to Watch For
+• Exact speculative sampling must preserve thetargetsampling distribution. Do not replace stochastic acceptance
+with equality of greedy argmax tokens or omit the rejection residual or bonus token.
+• Expected one-token acceptance on a fixed prefix bank is not the same as the empirical fraction accepted along
+independently sampled speculative trajectories. Both quantities are needed for the distributional analysis.
+• Equal teacher-scored tokens do not imply equal wall-clock work. Off-policy teacher-rollout preparation and
+on-policy student generation belong in total training costs; report the realized number of optimizer updates as well.
+• Compare the same model checkpoints on identical held-out prefix collections. Student-generated prefixes are
+a required training-distribution diagnostic; analyze each with a fixed, named producing checkpoint, and report
+shared-prefix comparisons for causal interpretation. Correct speculative prefixes should match the target-generated
+prefix law up to sampling uncertainty; a systematic gap suggests an implementation or evaluation problem.
+• Merging LoRA adapters is necessary for the primary runtime comparison. A different PEFT wrapper or unmerged
+execution path can change draft latency even if the base architecture is identical.
+14\n\n===== PAGE 15 =====\n• A 64-token generation cap can truncate mathematical reasoning. Evaluate task answer correctness separately,
+flag unextractable and truncated responses, and never treat short speed-test outputs as completed mathematical
+solutions.
+• Report end-to-end time and number of target calls. Acceptance rate alone omits draft cost, target verification cost,
+cache maintenance, and short-output/EOS effects. A statistically indistinguishable off-policy/on-policy difference
+is a valid outcome; do not tune on the held-out bank to manufacture a separation.
+Required Evidence
+• Sampler correctness:the 100,000-trial multi-step Markovχ2 check and rejected negative control, cache rollback
+and bonus-token tests, EOS handling, and same-condition target-only reference.
+• Distillation:paired loss/teacher-scored-token curves; model and adapter parameter counts; teacher rollout,
+student rollout, scoring/training and merging costs; and measured training-seed variation.
+• Distribution alignment:a common-prefix comparison of original/off-policy/on-policy forward KL, reverse KL,
+TV and expected acceptance on the three shared prefix banks andeach trained student’s frozen rollout bank;
+breakdowns by workload and response position, and a target-versus-speculative distributional-consistency check.
+• Speculative decoding:accepted/examined and accepted/proposed fractions, accepted-prefix lengths, target
+passes/output token, draft work, per-prompt tokens/second and latency, and peak GPU memory forγ = 2, 4,
+including the four-part per-round time decomposition and measured-versus-predicted speedup with break-even
+acceptance. Provide paired bootstrap 95% intervals overpromptsfor the main throughput and acceptance
+comparisons, reporting training seeds separately where appropriate.
+• Task and systems analysis:EOS/truncation frequency, standalone-student answer correctness, merged versus
+unmerged timing/error, and an amortized training-cost comparison. Include representative matched-prompt
+continuations that illustrate any observed failure or trade-off, if present.
+Research Questions
+1. How does the distribution used to generate distillation prefixes affect agreement with the target on common teacher-
+and student-produced prefixes and on each updated student’s own rollouts? Does exact speculative sampling
+reproduce target-prefix statistics?
+2. How do prompt domain, response length, and prefix position influence probability overlap, accepted proposal
+lengths, and target verification work? Do improvements on a specific workload transfer to a different prompt or
+output distribution?
+3. How closely do KL, TV and expected one-token acceptance predict empirical acceptance and target verification
+work as proposal length changes? How do measured draft/target costs and per-round overhead explain the gap
+between analytical and actual speedup?
+4. When does the computational cost of the draft, target verification, adapter execution, or EOS termination
+dominate the benefit of fewer target passes? How does accounting for distillation cost change the practical efficiency
+comparison?
+4 Synthesis of Results & Report Writing Guidelines
+Present the three tasks in one PDF report, with a separate results and analysis subsection for each task. A cross-task
+discussion is not required. Within each task, use the research questions to develop a connected account of your evidence
+rather than answering the questions separately.
+Suggested Report Organization:Abstract; brief Introduction; Experimental Setup/Methods; Results and Analysis
+for Tasks 1–3; brief Conclusion; References. Keep method summaries concise and devote most of the report to
+experimental comparisons, uncertainty, and interpretation. An additional appendix may include implementation details
+and supplementary plots; the main required evidence must remain in the report.
+Writing and Presentation:
+15\n\n===== PAGE 16 =====\n• Support conclusions with controlled evidence. Report inconclusive and unexpected outcomes. Neither an adaptive
+compressor nor an on-policy draft must outperform its comparison method for the implementation and analysis to
+be valid.
+• State the baseline, exact checkpoint, dataset or prompt split, budget and metric for each numerical result.
+Differentiate changes in percentagepointsfrom relative percentages; distinguish estimated packed storage from
+allocated memory and analytical speedups from measured throughput.
+• Use compact tables and legible figures with axis units, sample sizes and uncertainty. Reference each figure or
+table in the report. Avoid screenshots of logs or raw notebook cells. For many method variants, place complete
+numerical grids in a supplementary machine-readable file and summarize the essential comparisons in the main
+text.
+• Report implementation constraints and deviations, including unsupported kernels, memory exhaustion, unsuccessful
+training, numerical failures and evaluation truncation. Do not remove conditions or examples after inspecting their
+outcomes.
+• Describe how examples were selected for qualitative analysis. Use matched prompt IDs and clearly label the
+compared models, allocation policies, cache budgets or draft settings.
+Deliverables:
+• GitHub Repository:code, configurations, dependency/environment specification, dataset selection and gen-
+eration scripts, example IDs, machine-readable per-condition/per-example results, a top-level README with
+reproduction instructions, and attribution for materially reused external code. Do not commit raw datasets or
+large model checkpoints unnecessarily.
+• PDF Report:eight pages of main content in the course NeurIPS format. References and any supplementary
+appendix do not count toward the limit; supplementary material must not replace required evidence in the main
+report. Include your public repository URL at the end of the abstract and cite the methods, datasets and tools
+used.
+• LMS Submission:upload the PDF and submit an accessible public GitHub link using the procedure announced
+on LMS.
+Before You Submit:Check that calibration or training data did not overlap with held-out evaluations; that adaptive
+allocation and hyperparameters were selected without test results; that compressed models were compared at the
+stated actual sparsity/byte budgets; that the speculative sampler passed its distributional and cache tests; and that
+reported timings correspond to the implementation described. Every displayed number should trace to a saved result
+file or reproducible command. Follow the AI usage policy stated at the start of this assignment.
+16

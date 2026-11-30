@@ -1,0 +1,18 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "GB",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0008",
+  "seconds": 0.13025964500047849,
+  "text": "Destination Code GB",
+  "tokens": [
+    33605,
+    6119,
+    18865,
+    151645
+  ],
+  "truncated": false
+}

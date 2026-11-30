@@ -1,0 +1,22 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "FR",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0029",
+  "seconds": 0.257628322000528,
+  "text": "The destination code provided is:\n\nFR",
+  "tokens": [
+    785,
+    9106,
+    2038,
+    3897,
+    374,
+    1447,
+    10504,
+    151645
+  ],
+  "truncated": false
+}

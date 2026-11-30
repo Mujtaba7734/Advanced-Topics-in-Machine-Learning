@@ -1,0 +1,5 @@
+Metric,Advantage,95% low,95% high
+Score (pp),68.750,57.031,79.688
+Pair score (pp),62.500,50.000,75.000
+Reference NLL,2.872,2.309,3.451
+Generation time (ms),-2.121,-2.797,-1.479

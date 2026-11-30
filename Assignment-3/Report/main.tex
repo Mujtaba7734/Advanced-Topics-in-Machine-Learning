@@ -1,0 +1,197 @@
+\documentclass{article}
+\usepackage[final,main]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{hyperref}
+\graphicspath{{figures/}}
+
+\title{Fine-Tuning, Visual Grounding, and Test-Time Compute}
+\author{Muhammad Mujtaba \\ 28100480}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report studies how math fine-tuning changes other capabilities, how a vision-language model uses images, and whether more attempts improve an answer. Full fine-tuning increased GSM8K accuracy from 43.14\% to 65.20\%. L2-SP achieved nearly the same math score and scored 7.46 percentage points higher on BoolQ. The vision-language model followed the partner answer on 78.12\% of COCO swaps and 55.21\% of VQAv2 swaps, although natural questions remained harder. In Task 3, sampling 32 responses produced at least one correct answer on about 90\% of questions, but the answer selected by voting was correct less often. Early stopping reduced token use on MATH, while some early wrong answers could have been corrected by continuing.
+
+\url{https://github.com/Mujtaba7734/Advanced-Topics-in-Machine-Learning}
+\end{abstract}
+
+\section{Introduction and research questions}
+Task 1 tests math adaptation and retention by comparing the original model, Full FT at update 625, and five final methods on GSM8K and three non-math benchmarks. Task 2 tests visual grounding by holding each question fixed while changing the image to its correct, complementary, mismatched, or no-image condition. Task 3 tests whether additional responses improve answer coverage and selection by comparing fixed budgets, voting rules, and early stopping on held-out questions.
+
+\noindent\textbf{Common setup.}
+The experiments used seed 6304 for data selection and evaluation sampling. Evaluation questions and scoring rules were kept fixed within each comparison. Full FT training logs were missing for updates 313--937, although the benchmark evaluation at update 625 was available.
+
+\section{Task 1: Large Language Model Fine-Tuning}
+\noindent\textbf{Setup.}
+The \texttt{Qwen/Qwen3-0.6B} model, with approximately 600 million parameters, was fine-tuned on math questions from the MetaMathQA dataset. The dataset was filtered to exclude examples that were empty, exceeded 2,048 tokens, or matched questions in the GSM8K test set. The first 40,000 eligible examples were selected in source order. Each example included a question as context, and the loss was computed on the response and the end-of-turn token. Each variant started independently from the original model and was trained for one epoch using 1,250 optimizer updates.
+
+The five variants were full fine-tuning, full fine-tuning with L2-SP, LoRA-4, LoRA-16, and OPLoRA-16. Full fine-tuning updates all model parameters, while full fine-tuning with L2-SP adds a penalty based on the squared $L_2$ distance from the pretrained weights. LoRA-4 and LoRA-16 freeze the original model weights and add a scaled update, \(W_{\mathrm{eff}} = W_0 + \frac{\alpha}{r}BA\), with ranks of 4 and 16, respectively. The number of trainable parameters per adapted matrix is \(r(d_{\mathrm{in}} + d_{\mathrm{out}})\). OPLoRA uses SVD to identify the leading input and output directions of the original weight matrix. Orthogonal protection prevents the LoRA update from acting along those directions.
+
+Seven conditions were evaluated zero-shot on four benchmarks. These included the baseline, the midpoint checkpoint for full fine-tuning, and the final checkpoints of all five variants. On GSM8K, the model generates a math solution, and the extracted final answer is scored by exact match with the reference answer. HellaSwag scores possible endings to everyday scenarios, while BoolQ tests reading comprehension by scoring yes and no answers to questions about a passage. ARC-Easy tests science knowledge by scoring possible answers to science questions. HellaSwag and ARC-Easy use length-normalized accuracy. GSM8K measures how well each variant adapts to answering math questions, while the other three benchmarks measure how much of the original model's performance each variant retains.
+
+Before the experiment, full fine-tuning, LoRA-4, and LoRA-16 were expected to improve on GSM8K and lose some performance on the other benchmarks. OPLoRA-16 was expected to retain more of the original model's performance than full fine-tuning with L2-SP. It was also expected to improve more on GSM8K and retain more non-math performance than LoRA-16, though the differences between the two were expected to be small.
+
+% Task 1 recovery saves: updates 312, 625, 937, and 1250.
+% Only Full FT at update 625 is evaluated as a midpoint. The table also
+% includes the base and the five final checkpoints at update 1250.
+\begin{table}[!htbp]
+  \centering
+  \caption{Zero-shot results for the original model, Full FT at update 625, and the five final methods at update 1,250. Scores are percentages. Values in parentheses show changes from the original model in percentage points.}
+  \label{tab:task1-benchmarks}
+  \small
+  \input{evidence/tables/task1_benchmarks}
+\end{table}
+
+\noindent\textbf{RQ 1:} Full fine-tuning improved GSM8K accuracy as expected, from 43.14\% at baseline to 57.47\% at update 625 and 65.20\% at the final checkpoint. Updating all parameters may have contributed to this gain by giving the model more flexibility to adapt to math. BoolQ and HellaSwag scores fell below baseline, which is consistent with some forgetting on those tasks. ARC-Easy was an exception to the initial prediction, improving by 7.37 percentage points. The reason for that improvement remains unclear.
+
+All four benchmark scores changed more from baseline to midpoint than from midpoint to the final checkpoint. Most of the BoolQ decline had already occurred by midpoint. In the second half of training, GSM8K gained another 7.73 percentage points, while BoolQ fell by a further 0.46 points. The trade-off also varied by method. Full fine-tuning with L2-SP reached nearly the same GSM8K accuracy as full fine-tuning and scored 7.46 percentage points higher on BoolQ. LoRA-16 scored 2.50 points lower on GSM8K and 11.56 points higher on BoolQ than full fine-tuning.
+
+The baseline, midpoint, and final full fine-tuning evaluations each had zero failed GSM8K answer extractions. Flagged truncations fell from 14 to 12 to 9 out of 1,319 responses, while exact matches rose from 569 to 758 to 860. The drop in flagged truncations was small relative to the gain in exact matches. These truncation counts are lower-bound estimates obtained by retokenizing the generated responses.
+
+\noindent\textbf{RQ 2:} GSM8K accuracy was nearly identical for full fine-tuning and L2-SP (65.20\% and 65.13\%, respectively). Compared with full fine-tuning, L2-SP scored 7.46 percentage points higher on BoolQ and 0.50 points higher on HellaSwag, while ARC-Easy fell by 0.34 points. L2-SP penalized deviations from the pretrained weights and reduced the final weight displacement from 10.67 to 6.28. Staying closer to the pretrained weights may have helped preserve the capabilities the model used on BoolQ.
+
+Figure 1 shows the weighted L2-SP penalty reaching 0.01971 at the final update. The final logged supervised losses were similar, at 0.16628 for full fine-tuning and 0.16475 for L2-SP. The regularized run reduced final weight displacement by about 41\% while reaching a similar supervised loss. Both runs had zero failed GSM8K extractions. Full fine-tuning had nine flagged truncations and L2-SP had six, with just one exact match separating their scores.
+
+LoRA-16 trained more adapter parameters than LoRA-4, giving it more flexibility in the weight updates it could represent. This may explain why LoRA-16 scored 2.81 percentage points higher on GSM8K. The effect on retention was mixed. BoolQ improved by 1.25 points, while HellaSwag and ARC-Easy declined by 0.13 and 0.46 points, respectively. LoRA-4 had one failed extraction and 12 flagged truncations, compared with zero and four for LoRA-16. Fewer truncations may have contributed to the 37 additional exact matches. The failed extraction could account for at most one of them.
+
+LoRA-16 and OPLoRA-16 used the same adapter rank, with OPLoRA restricting updates along selected weight directions. Some of those directions may have been useful for learning math, which could explain why OPLoRA-16 scored 1.14 percentage points lower on GSM8K. It also scored slightly lower on all three non-math benchmarks. The layer diagnostics showed that the projection suppressed updates in the protected directions at the measured layers. One possible explanation for the lack of a retention benefit is that updates along unprotected directions still affected capabilities used by those benchmarks. Both runs had zero failed GSM8K extractions. OPLoRA-16 had nine flagged truncations versus four for LoRA-16, so truncation may also have contributed to the gap of 15 exact matches.
+
+\noindent\textbf{RQ 3:} At layer 13, LoRA-16 and OPLoRA-16 made updates of similar relative size (0.0191 vs. 0.0193). The fraction of squared update magnitude in the protected output subspace fell from 0.152 to $4.4 \times 10^{-9}$ with OPLoRA. So the projection changed where the update acted, even though the overall update size was similar at that layer. This is the clearest matched comparison because both methods used rank 16 and had nearly identical relative update sizes at this layer.
+
+At the same layer, OPLoRA's mean relative change in layer output, R, was 0.0932 on GSM8K and 0.0285 on HellaSwag. LoRA-16 showed the same pattern, with 0.0839 on GSM8K and 0.0273 on HellaSwag. Both methods produced larger corrections on GSM8K inputs at layers 0 and 13, while HellaSwag corrections were slightly larger at layer 27. The same weight update can have a larger effect on math prompts because the two sets of prompts produce different input activations, which the update acts on differently. This is a local result measured on fixed inputs from the starting model. The probe leaves open how the changes propagate through the fine-tuned network and whether they explain individual predictions. At the whole-model level, OPLoRA still scored slightly below LoRA-16 on all four benchmarks.
+
+Table~\ref{tab:task1-diagnostics} in Appendix~\ref{app:task1} gives the subspace interference, relative update magnitude, and activation corrections on both benchmarks at layers 0, 13, and 27 for the Full FT midpoint and all five final checkpoints.
+
+\noindent\textbf{RQ 4:} LoRA-16 traded some math accuracy for better BoolQ performance and a much smaller checkpoint. Compared with Full FT, it scored 2.50 percentage points lower on GSM8K and 11.56 points higher on BoolQ. Both runs had zero failed GSM8K extractions, and LoRA-16 had fewer flagged truncations (4 versus 9). The observed flags therefore give little support to attributing its lower GSM8K score to more truncation. It trained 10.09M versus 596.05M parameters and produced a 38.6 MiB versus 2,867.3 MiB checkpoint. Training still took 141.7 versus 145.5 minutes. LoRA saves work by freezing the base weights, but it still runs the base model and propagates gradients through it to train the adapters. That helps explain why the savings in trainable parameters and storage were much larger than the savings in wall time.
+
+The resource breakdown is in Appendix~\ref{app:task1}.
+
+L2-SP bought better BoolQ performance at a modest time cost. It matched Full FT closely on GSM8K, scored 7.46 points higher on BoolQ, and took 152.6 versus 145.5 minutes. The two runs had the same trainable parameter count and checkpoint size. The proximity penalty uses the starting weights as a reference, and the run logged about 118 seconds of reference-weight transfer, accounting for part of the extra time. OPLoRA-16 took 170.0 minutes versus 141.7 for LoRA-16 and scored slightly lower on all four benchmarks. Both trained the same number of parameters, and OPLoRA logged about 31 seconds to construct the projection bases. Its recorded checkpoint was 346.7 MiB, while its separately exported inference adapter was 38.6 MiB.
+
+\noindent\textbf{RQ 5:} The JSON version of \texttt{enough\_of\_my\_husband} holds the question and format fixed across training stages. The baseline used a fenced JSON block, while the Full FT midpoint and final checkpoints answered in prose with embedded JSON snippets. The midpoint included \texttt{"action": "talk"}, and the final checkpoint included \texttt{"action": "take a break"}. All three responses failed the standalone JSON requirement, even though all three gave relevant advice.
+
+The plain \texttt{what\_is\_your\_wish} prompt provides a possible example of math answer formatting carrying over to an unrelated question. The baseline repeated the offer and asked the user to specify a wish. The final Full FT response also repeated the offer and appended \texttt{The answer is: 1}. The L2-SP response contains a \texttt{\#\#\#\#} marker, which is consistent with the math answer format carrying over. That response was flagged as truncated, so the marker supports a claim about the text that appeared, while the response's intended ending is unknown.
+
+The 42-response subset covers two underlying questions, three prompt formats, and seven model conditions. Two responses were flagged as truncated, both in the plain format. One was the Full FT midpoint response to the relationship question, and the other was the L2-SP response to the wish question. In the JSON format, 0 of 7 relationship responses and 6 of 7 wish responses were standalone JSON objects. A single manual pass labelled 18 responses as repetitive and 13 as showing unnecessary math framing. The labels cover only two questions. See Appendix B for the full counts and the case-study appendix for the aligned response excerpts.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{evidence/figures/task1_training.pdf}
+  \caption{Training loss (left) and weighted L2-SP penalty (right). Loss curves use a trailing 50-update average within available log segments. The shaded region marks missing Full FT logs at updates 313--937; the dotted line marks the evaluated update-625 checkpoint.}
+  \label{fig:task1-training}
+\end{figure}
+
+\section{Task 2: Vision-Language Models and Visual Grounding}
+\noindent\textbf{Setup.}
+The main objective of Task 2 was to determine how a language model uses visual evidence to answer questions. The experiment used the same original Qwen3-0.6B checkpoint as Task 1, a SigLIP vision encoder, and a connector. SigLIP processed each image as a $14 \times 14$ grid of patches, producing 196 vectors with 768 dimensions each. The connector converted each vector from 768 to 1,024 dimensions to match the size of Qwen's text embeddings, producing 196 visual tokens. Qwen used these visual tokens alongside the text input to generate a caption or an answer.
+
+Training was carried out in three stages. In the first stage, only the connector was trained using COCO images and their existing captions. In the second stage, the connector and Qwen's LoRA adapters were trained on presence and counting questions derived from COCO annotations, with some caption examples mixed in. In the third stage, the same connector and LoRA adapters continued training on VQAv2 questions and answers, with examples from the earlier stages mixed in as replay. SigLIP and Qwen's original weights remained frozen throughout. The training loss was computed on the target caption or answer and its end-of-turn token. The loss was averaged within each example first, then across examples.
+
+A complementary pair used the same question for two different images with different reference answers. A pair counted as correct only when both predictions matched their respective reference answers. The model was evaluated under four conditions, using the correct image, the complementary image, a mismatched image, or no image. The question and original reference answer stayed fixed across all four conditions. In the complementary swap, the model received the partner image, and its prediction was also compared with the partner's reference answer to check whether it followed the new image. The mismatched condition used an unrelated image from another pair. In the no-image condition, the model answered the question without visual tokens.
+
+Each COCO-derived question had one reference answer. The prediction and reference answer were both normalized before being compared using exact match. Each VQAv2 image and question pair had ten human answers. The model received a soft consensus score based on how many normalized human answers matched its normalized prediction. The training, development, and final-test sets were image-disjoint, meaning that no image appeared in more than one split.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{evidence/figures/task2_learning_curves.png}
+  \caption{Training loss (trailing 50-update average within stages), development caption loss, correct-image reference answer loss, and swap penalty. The shared COCO/VQAv2 legend applies to the bottom panels. Dotted lines mark stage endpoints at updates 2,250, 3,750, and 4,500. A positive swap penalty means the original reference was more likely with the correct image.}
+  \label{fig:task2-learning}
+\end{figure}
+
+\noindent\textbf{RQ 1:} Caption loss fell from about 5.6 to 2.3, but answer loss stayed high.
+
+The biggest improvement in answering questions came in Stage 2. Once training included presence and counting questions, answer loss fell on both the COCO and VQAv2 questions. Training on presence and counting questions gave the model practice using the image to answer specific questions. The LoRA adapters also let Qwen adapt to this task. Both changes may have helped reduce answer loss, and their separate effects are unclear. Swapping the image also made the original COCO answer much less likely. VQAv2 improved before Stage 3 natural-question training, so some of what the model learnt from simpler questions carried over.
+
+Stage 3 improved VQAv2 further. Caption loss barely changed, and COCO answer loss stayed below 1. The COCO swap penalty dipped and then partly recovered; at the end of Stage 3, the correct image made less difference to the COCO reference answer than at the end of Stage 2.
+
+\noindent\textbf{RQ 2:} The correct image gave the highest score on both sets. Swapping it for the partner image lowered the score against the original answer by 68.75 percentage points on COCO and 30.42 points on VQAv2. Both 95\% intervals were above zero. This drop is expected because the partner image has a different answer. The model followed the partner answer on 78.12\% of COCO swaps and 55.21\% of VQAv2 swaps.
+
+Unrelated images also lowered the scores. Without an image, the model gave the same answer to both sides of every pair, and scores were close to zero. With the correct images, it got both answers right on 41 of 64 COCO pairs and 23 of 96 VQAv2 pairs. It did best on presence and yes/no questions and struggled more with counts. The lower VQAv2 pair accuracy shows that getting one answer right was often easier than giving two correct answers to the same question about different images. Tables~\ref{tab:task2-coco-conditions} and~\ref{tab:task2-vqa-conditions} in Appendix~\ref{app:task2} give the four-condition scores; Appendix C also gives the intervals.
+
+\noindent\textbf{RQ 3:} On both test sets, the correct image made the reference answer more likely and improved the answers the model actually gave. The horse, dog, and bench pairs in Appendix E.2 hold the question fixed and show three different outcomes.
+
+For the horses, the model answered 1 and 4 correctly and reversed the counts after the swap. For the dogs, it changed its answer with the image but gave 1 for the image labelled 2. For the bench, the correct image made each reference answer more likely, but the model still said yes for both images. The correct image made ``no'' more likely, but ``yes'' still won during generation. This explains how the reference loss could improve while the model gave the same answer to both images.
+
+\noindent\textbf{RQ 4:} Stage 1 trained 1.84 million parameters in the connector. Adding LoRA brought that to 6.42 million in Stages 2 and 3. Training took 101.5 minutes and peaked at 1.52 GiB of allocated GPU memory. Saving the image features in advance took another 23.7 minutes and let us reuse them during training. With the correct image, generation averaged 34.6 ms per COCO answer and 42.6 ms per VQAv2 answer. The no-image answers took longer. Some were full sentences about being unable to see the image, which may explain part of the extra time.
+
+\section{Task 3: Test-Time Compute}
+\noindent\textbf{Setup.}
+Task 3 used the supplied responses from Qwen2.5-3B-Instruct on MATH and Qwen2.5-VL-3B-Instruct on MathVista. Each dataset contained 1,000 questions with 32 responses per question. The questions were split into 200 development and 800 evaluation questions. All responses to the same question stayed in the same split.
+
+MATH answers were compared using mathematical equivalence. MathVista answers followed its answer-type, choice, and precision rules. Missing extracted answers were grouped together and counted as incorrect. They remained part of voting and cost calculations.
+
+Each question used ten saved random orders of its 32 responses. Every method used the same orders and budgets of 1, 2, 4, 8, 16, and 32 responses. Ordinary voting gave each response one vote. Rank-weighted voting gave more weight to higher-scoring responses. Ties were resolved using the earliest supporting response in the current order, with average ranks for tied scores. Results were averaged over orders and then over questions. Confidence intervals used 1,000 paired resamples of questions.
+
+Offline cost counted the generated tokens in all responses consumed by a method. This measure leaves out the time needed to collect and calculate scores. The separate live experiment used the first 50 MATH evaluation questions and measured actual input tokens, output tokens, and runtime.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.93\linewidth]{evidence/figures/task3_accuracy_cost.pdf}
+  \caption{Accuracy and oracle coverage on MATH and MathVista by attempts (top) and mean generated tokens (bottom). Curves show Oracle, FirstAns, ordinary voting, and certainty-weighted voting on MATH or VisConf-weighted voting on MathVista. Other saved selectors appear in Tables~\ref{tab:task3-math-n32} and~\ref{tab:task3-mathvista-n32}.}
+  \label{fig:task3-accuracy-cost}
+\end{figure}
+
+\noindent\textbf{RQ 1:} Sampling more responses improved the chance of finding a correct answer. On MATH, this increased from 64.73\% with one response to 91.13\% with 32. Ordinary voting reached 73.65\%. On MathVista, the chance increased from 53.30\% to 89.50\%, while voting reached 61.66\%. At 32 responses, there were about six different answers per MATH question and four per MathVista question.
+
+Figure~\ref{fig:task3-failure} shows how the errors changed with the budget. At 32 responses, no correct answer was available in 8.88\% of MATH cases and 10.50\% of MathVista cases. A correct answer was available but missed by voting in 17.47\% and 27.84\%, respectively. A correct response can be outvoted when several attempts repeat the same mistake. In MathVista question 821, the first four answers were A, B, B, and B. The correct answer, A, was already available, but B led the vote. The full example is in Appendix~\ref{app:case3}.
+
+At the same 32-response budget, selecting the most certain response scored 70.38\% on MATH. Using certainty to weight votes increased this to 75.31\%, compared with 73.65\% for ordinary voting. Holding weighted voting fixed, certainty scored 75.31\% and average token log-probability scored 74.75\%. On MathVista, VisConf scored 57.75\% when selecting one response and 63.12\% when weighting the votes. The same responses and token budgets were used in each comparison.
+
+The MATH improvement from certainty-weighted voting over ordinary voting was 1.66 percentage points, with a 95\% interval of 0.57--2.79. The MathVista improvement from VisConf-weighted voting was 1.46 points, with an interval of 0.04--2.93. These improvements were smaller than the gap between voting accuracy and the chance of having a correct answer available.
+
+\noindent\textbf{RQ 2:} On MATH, responses in the highest certainty quarter were about 12 percentage points more accurate than those in the lowest quarter. Longer responses were less accurate on average, with the longest quarter scoring 4.50 points below the shortest quarter. However, always selecting the shortest response reached only 62.16\% at 32 attempts.
+
+On MathVista, the difference between the highest and lowest quarters was 7.39 points for VisConf and 3.48 points for certainty. Confidence and attention to the image often peaked at different tokens. Their average within-response correlation was about -0.21. This helps explain why combining the two measures at each token can give a different score from combining their averages.
+
+\noindent\textbf{RQ 3:} Combining the measures token by token scored 56.25\% with highest-score selection and 62.62\% with weighted voting. Combining their response averages scored 57.75\% and 63.12\%, respectively. Token-by-token combination gave no improvement in this run. Figure~\ref{fig:task3-trajectories} also shows that confidence can rise while attention to the image stays low.
+
+\noindent\textbf{RQ 4:} On the same 50 questions, one longer answer got 28 right, three independent attempts got 31 right, and revision got 30 right. All three strategies had a total allowance of 3,072 output tokens, but the actual amounts used differed.
+
+\par\smallskip
+{\small\noindent\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Strategy & Accuracy & Mean input tokens & Mean output tokens & Mean seconds & Answer extraction & Calls reaching the token cap \\
+\midrule
+Single longer answer & 56\% & 108 & 641 & 25.8 & 100\% & 0\% \\
+Three independent attempts & 62\% & 325 & 1,900 & 76.3 & 84\% & 17.33\% \\
+Initial answer and revision & 60\% & 900 & 1,259 & 51.6 & 100\% & 12\% \\
+\bottomrule
+\end{tabular}%
+}\par}
+\smallskip
+
+The shared first response was counted in both the independent-attempt and revision costs. Revision fixed two of the 22 initially wrong answers and kept all 28 initially correct answers correct. Independent attempts got one additional question right, but the paired 95\% interval for revision minus independent sampling was -10 to +4 percentage points and includes zero. Independent attempts took 76.3 seconds on average versus 51.6 for revision. The other paired interval is in Appendix~\ref{app:task3}.
+
+\noindent\textbf{RQ 5:} Stopping was checked after 4, 8, and 16 responses, with 32 as the limit. The agreement rule required enough responses to support one answer. The quality rule also required ordinary and weighted voting to agree and the weighted vote to meet a margin threshold. Thresholds were selected on development questions before evaluation. On MATH, the quality rule used 0.50 agreement and a zero margin threshold, while agreement-only used 0.625. Both returned the ordinary voting answer.
+
+\par\smallskip
+{\small\noindent\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset and rule & Accuracy & Mean tokens & Mean attempts & Closest fixed budget & Fixed accuracy & Fixed tokens \\
+\midrule
+MATH agreement & 73.54\% & 10,049 & 11.69 & 16 & 73.05\% & 10,663 \\
+MATH quality & 73.08\% & 7,439 & 8.73 & 8 & 71.80\% & 5,331 \\
+MathVista agreement & 61.80\% & 4,685 & 13.92 & 16 & 61.41\% & 4,438 \\
+MathVista quality & 61.83\% & 4,735 & 14.16 & 16 & 61.41\% & 4,438 \\
+\bottomrule
+\end{tabular}%
+}\par}
+\smallskip
+
+MATH agreement-based stopping used fewer tokens than fixed-16 voting while reaching a similar score. The quality rule saved more tokens compared with the agreement rule, but used more than its closest fixed comparison. On MathVista, both stopping rules used slightly more tokens than fixed-16 voting for small accuracy gains.
+
+Both rules often stopped after four responses. On MATH, the quality rule stopped at four in 77.6\% of runs, compared with 67.6\% for agreement-only. On MATH, the quality rule stopped early with a wrong answer in 15.31\% of question--order runs, compared with 8.81\% for the agreement rule. The lower agreement threshold may explain why the quality rule stopped early with a wrong answer more often. After four attempts, it could stop on a 2--1--1 split if both voting methods chose the answer with two votes. The agreement rule needed three votes. Since the threshold and the voting check changed together, their separate effects are unclear. Continuing to fixed-32 voting would have recovered 1.69\% and 0.54\% of all runs, respectively.
+
+\section{Conclusion}
+Full FT raised GSM8K accuracy from 43.14\% to 65.20\%; L2-SP reached 65.13\% and scored 7.46 points higher on BoolQ than Full FT. On complementary-image swaps, the vision-language model followed the partner answer on 78.12\% of COCO swaps and 55.21\% of VQAv2 swaps, while only 23 of 96 VQAv2 pairs were both correct with the proper images. At 32 attempts, ordinary voting reached 73.65\% on MATH and 61.66\% on MathVista, below oracle coverage of 91.13\% and 89.50\%. On MATH, agreement-based stopping used 10,049 tokens versus 10,663 for fixed-16 voting at similar accuracy. The live comparison covered only 50 questions, so its small accuracy differences remain uncertain.
+
+\clearpage
+\appendix
+\input{appendix}
+
+\end{document}
+

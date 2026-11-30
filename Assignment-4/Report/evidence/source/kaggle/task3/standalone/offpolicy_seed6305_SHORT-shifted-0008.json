@@ -1,0 +1,29 @@
+{
+  "correct": false,
+  "draft": "offpolicy_seed6305",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "CA",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0008",
+  "seconds": 0.47182652699848404,
+  "text": "The two-letter code for Country Code ABH is \"ABH\".",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    2038,
+    369,
+    14106,
+    6119,
+    14137,
+    39,
+    374,
+    330,
+    1867,
+    39,
+    3263,
+    151645
+  ],
+  "truncated": false
+}

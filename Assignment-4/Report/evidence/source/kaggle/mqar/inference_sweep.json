@@ -1,0 +1,267 @@
+[
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 33554432,
+    "forward_ms": [
+      2.919296999607468,
+      2.912957000262395,
+      2.9044289994999417,
+      2.926460999333358,
+      2.7812460002678563
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 256,
+    "method": "dense",
+    "peak_allocated_bytes": 127864832,
+    "persistent_linear_state_bytes_per_layer": null,
+    "theoretical_pairs_per_sequence": 131584
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 536870912,
+    "forward_ms": [
+      32.73135300059948,
+      31.16199099986261,
+      29.366204000325524,
+      28.59790799993789,
+      28.633456000534352
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 1024,
+    "method": "dense",
+    "peak_allocated_bytes": 1696999424,
+    "persistent_linear_state_bytes_per_layer": null,
+    "theoretical_pairs_per_sequence": 2099200
+  },
+  {
+    "batch": 32,
+    "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.91 GiB is free. Including non-PyTorch memory, this process has 8.65 GiB memory in use. Of the allocated memory 8.40 GiB is allocated by PyTorch, and 124.59 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs",
+    "estimated_largest_intermediate_bytes": 8589934592,
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 4096,
+    "method": "dense",
+    "persistent_linear_state_bytes_per_layer": null,
+    "status": "OOM",
+    "theoretical_pairs_per_sequence": 33562624
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 34359738368,
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 8192,
+    "method": "dense",
+    "persistent_linear_state_bytes_per_layer": null,
+    "status": "predicted_oom",
+    "theoretical_pairs_per_sequence": 134234112
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 33554432,
+    "forward_ms": [
+      2.5473499999861815,
+      2.5616079992687446,
+      2.609846999803267,
+      2.618149999761954,
+      2.56811400049628
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 256,
+    "method": "window",
+    "peak_allocated_bytes": 127930368,
+    "persistent_linear_state_bytes_per_layer": null,
+    "theoretical_pairs_per_sequence": 57472
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 536870912,
+    "forward_ms": [
+      32.27167899967753,
+      32.321130000127596,
+      32.37408499990124,
+      32.42817500085948,
+      32.13634300027479
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 1024,
+    "method": "window",
+    "peak_allocated_bytes": 1698048000,
+    "persistent_linear_state_bytes_per_layer": null,
+    "theoretical_pairs_per_sequence": 254080
+  },
+  {
+    "batch": 32,
+    "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.91 GiB is free. Including non-PyTorch memory, this process has 8.65 GiB memory in use. Of the allocated memory 8.42 GiB is allocated by PyTorch, and 108.59 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs",
+    "estimated_largest_intermediate_bytes": 8589934592,
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 4096,
+    "method": "window",
+    "persistent_linear_state_bytes_per_layer": null,
+    "status": "OOM",
+    "theoretical_pairs_per_sequence": 1040512
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 34359738368,
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 8192,
+    "method": "window",
+    "persistent_linear_state_bytes_per_layer": null,
+    "status": "predicted_oom",
+    "theoretical_pairs_per_sequence": 2089088
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 134217728,
+    "forward_ms": [
+      5.281585999910021,
+      5.306250999637996,
+      5.243343000074674,
+      5.258045000118727,
+      5.262009999569273
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "materialized prefix state tensor",
+    "length": 256,
+    "method": "linear",
+    "peak_allocated_bytes": 437651456,
+    "persistent_linear_state_bytes_per_layer": 8448,
+    "theoretical_pairs_per_sequence": null
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 536870912,
+    "forward_ms": [
+      21.233055999800854,
+      21.02773799924762,
+      21.135376000529504,
+      21.06049800022447,
+      21.04586899986316
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "materialized prefix state tensor",
+    "length": 1024,
+    "method": "linear",
+    "peak_allocated_bytes": 1721108480,
+    "persistent_linear_state_bytes_per_layer": 8448,
+    "theoretical_pairs_per_sequence": null
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 2147483648,
+    "forward_ms": [
+      74.32811299986497,
+      74.42330100002437,
+      73.94027999998798,
+      74.61224899998342,
+      74.63630200072657
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "materialized prefix state tensor",
+    "length": 4096,
+    "method": "linear",
+    "peak_allocated_bytes": 6854936576,
+    "persistent_linear_state_bytes_per_layer": 8448,
+    "theoretical_pairs_per_sequence": null
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 4294967296,
+    "forward_ms": [
+      149.7711080000954,
+      148.43053999993572,
+      149.69683700019232,
+      148.9545750000616,
+      148.7607819999539
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "materialized prefix state tensor",
+    "length": 8192,
+    "method": "linear",
+    "peak_allocated_bytes": 13700040704,
+    "persistent_linear_state_bytes_per_layer": 8448,
+    "theoretical_pairs_per_sequence": null
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 33554432,
+    "forward_ms": [
+      2.5732430003699847,
+      2.4950610004452756,
+      2.521039000384917,
+      2.505885000573471,
+      2.530718000343768
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 256,
+    "method": "dilated",
+    "peak_allocated_bytes": 128258048,
+    "persistent_linear_state_bytes_per_layer": null,
+    "theoretical_pairs_per_sequence": 45376
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 536870912,
+    "forward_ms": [
+      32.33628799989674,
+      32.43083500001376,
+      32.511567000256036,
+      32.330168999578746,
+      32.45104799952969
+    ],
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 1024,
+    "method": "dilated",
+    "peak_allocated_bytes": 1703290880,
+    "persistent_linear_state_bytes_per_layer": null,
+    "theoretical_pairs_per_sequence": 241984
+  },
+  {
+    "batch": 32,
+    "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.79 GiB is free. Including non-PyTorch memory, this process has 8.77 GiB memory in use. Of the allocated memory 8.49 GiB is allocated by PyTorch, and 156.59 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs",
+    "estimated_largest_intermediate_bytes": 8589934592,
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 4096,
+    "method": "dilated",
+    "persistent_linear_state_bytes_per_layer": null,
+    "status": "OOM",
+    "theoretical_pairs_per_sequence": 1028416
+  },
+  {
+    "batch": 32,
+    "estimated_largest_intermediate_bytes": 34359738368,
+    "head_dim": 32,
+    "heads": 4,
+    "implementation": "dense score/mask",
+    "length": 8192,
+    "method": "dilated",
+    "persistent_linear_state_bytes_per_layer": null,
+    "status": "predicted_oom",
+    "theoretical_pairs_per_sequence": 2076992
+  }
+]

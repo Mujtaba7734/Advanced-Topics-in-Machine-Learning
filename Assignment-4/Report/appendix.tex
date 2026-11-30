@@ -1,0 +1,62 @@
+\section{Experimental setups and evidence}
+\label{app:evidence}
+The checkpoint revisions are listed below. The report inputs include the saved aggregate, the run collection manifest, and raw result files checked against its SHA-256 hashes. The collection records the locked dataset windows, prompt IDs, fixed prefix banks, and output paths. The cache runner specifies Transformers 4.57.1 and Hugging Face Hub 0.36.2 in the course environment dependency file. The continuation notebook requests a Tesla T4 accelerator. Exact runtime version metadata and device logs for all GPU stages are unavailable in the recovered result files.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Checkpoint & Revision \\
+\midrule
+Qwen2.5-1.5B base & \texttt{8faed761d45a263340a0528343f099c05c9a4323} \\
+Qwen2.5-1.5B-Instruct & \texttt{989aa7980e4cf806f80c7fef2b1adb7bc71aa306} \\
+Qwen2.5-0.5B-Instruct & \texttt{7ae557604adf67be50417f59c2c2f167def9a775} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Task 1 supplementary results}
+\label{app:compression}
+\resulttable{task1_resources}{GPU allocation and median inference time.}{tab:compression-resources}
+\resultfigure{task1_size}{Packed model size and WikiText-2 perplexity.}{fig:size}
+The resource measurements use dense FP16 execution and five warmed repetitions. The estimated sparse format counts one mask bit per eligible weight plus FP16 nonzero values. The low-bit estimate includes groups, scale and zero-point metadata, and any FP16 compensation. The execution measurements reflect the dense tensors used for evaluation (Table~\ref{tab:compression-resources}). The paired perplexity bootstrap resamples 437 WikiText-2 and 177 C4 windows and recomputes pooled token NLL before exponentiating.
+
+\subsection{Compression methods}
+Magnitude pruning ranks each row by $|W_{ij}|$. Wanda uses $|W_{ij}|\lVert X_j\rVert_2$. Its 2:4 variant keeps two weights in each contiguous group of four. Adaptive Wanda probes 50\% local pruning and uses projection output MSE on calibration activations as sensitivity. It assigns lower sparsity to projections with higher log sensitivity, clips rates to $[0.10,0.85]$, and bisects a shared offset to meet the global target before integer rounding. Weight quantization uses asymmetric groups of 128 input columns. The AWQ-style search rescales input channels before quantization and compensates for the scaling. Mixed precision probes INT4 reconstruction error, starts at INT2, and greedily upgrades projections through 3, 4, and 8 bits using estimated error reduction per additional packed byte.
+
+\resulttable{task1_intervals}{Paired changes in HellaSwag accuracy (percentage points).}{tab:compression-paired}
+Table~\ref{tab:compression-paired} uses the same items for both methods and 2,000 bootstrap resamples.
+\resultfigure{task1_paired}{Paired HellaSwag changes with 95\% intervals.}{fig:pruning-intervals}
+
+\resultfigure{task1_prune_allocation}{Projection sensitivity and assigned sparsity for adaptive pruning.}{fig:prune-map}
+\resultfigure{task1_bits_allocation}{Projection sensitivity and assigned bits for mixed precision.}{fig:bits-map}
+Sensitivity and allocation vary across all 28 layers (Figures~\ref{fig:prune-map} and~\ref{fig:bits-map}). The achieved global adaptive sparsities were 49.9981\% and 75.0015\%, reflecting integer row counts. The matched quantization budgets were exactly 1,000,322,048 bytes and 1,164,096,512 bytes. Projection-level sensitivities and calibration errors are saved with the individual conditions.
+
+\section{Task 2 supplementary results}
+\resulttable{task2a_errors}{Maximum absolute error against dense FP32.}{tab:grid-errors}
+\resulttable{task2a_checks}{Largest output and gradient differences from dense attention.}{tab:attention-checks}
+\resultfigure{task2b_distance}{Recall by evidence distance for near-trained models on the mixed test set.}{fig:distance}
+\resultfigure{task2b_learning}{Development recall with 16 pairs.}{fig:learning}
+Figure~\ref{fig:distance} shows that the masked dense and window-trained results overlap. Restricting access at test time reproduces the distance pattern of the trained local model. Only updates present for all three seeds are included. Figure~\ref{fig:learning} averages over seeds and can conceal runs that stay near chance. The intervention was selected before final testing, based on the low development scores of the restricted attention variants at high load.
+\resulttable{task2b_load}{Mixed-set recall accuracy by number of pairs.}{tab:mqar-load}
+\resultfigure{task2c_accuracy}{Retrieval accuracy by KV-cache policy.}{fig:retrieval}
+\resulttable{task2c_packing}{Median cache packing and decode times.}{tab:cache-packing}
+Decode timing includes unpacking, with FP16 decode as the reference. The packing microbenchmark covers batches of 1 and 8 and lengths of 2,048 and 4,096. It measures synthetic cache work separately from the full-model retrieval in Figure~\ref{fig:retrieval}. For batch 1 and 2,048 tokens, channel-wise INT4 took 16.9 ms to pack and 16.8 ms to decode with unpacking, compared with 5.7 ms for reference FP16 decode. The per-case exports preserve the effective context lengths, retained positions, answer likelihoods, cache reconstruction errors, and prefill and decode times.
+
+\section{Task 3 supplementary results}
+\resulttable{task3_smoke}{Local Markov sampler checks.}{tab:smoke}
+\resultfigure{task3_alignment}{Expected acceptance on teacher-generated math prefixes by token position.}{fig:alignment}
+On positions 1--16, the original draft's expected acceptance was 88.42\% on teacher prefixes, 87.16\% on its own original-draft prefixes, and 90.20\% on original-speculative prefixes. Each reported bin here contains 480 positions. The bank differences are descriptive because they use different sampled prefixes. For the on-policy draft trained with seed 6304, expected acceptance on early math tokens was 88.80\% on teacher prefixes, 87.44\% on original-draft prefixes, and 87.16\% on its own. Training on responses from the updated draft therefore did not give this run its highest agreement on its own responses.
+
+\resultfigure{task3_training}{Distillation loss per scored token.}{fig:distill-loss}
+\resulttable{task3_merge}{Logit differences and top-1 agreement after merging.}{tab:merge}
+Each loss point pools ten updates or the remaining updates at the end of training. Each trained draft has 1,081,344 trainable adapter parameters. Training loss depends on the prefixes visited by each method, so the curves in Figure~\ref{fig:distill-loss} are interpreted alongside common-prefix evaluation. The FP32 merge check used a tolerance of 0.01 and all four errors were below $4\times10^{-5}$. The larger FP16 errors in Table~\ref{tab:merge} reflect the comparison after casting to deployment precision.
+
+\resultfigure{task3_round_time}{Mean component times per round with four proposals.}{fig:round-time}
+\resulttable{task3_training}{Training tokens, updates, and elapsed time.}{tab:distillation}
+\resulttable{task3_fixed64}{Fixed-length math diagnostic with 64 generated tokens and EOS disabled.}{tab:fixed64}
+For the four-proposal benchmark, the largest timing components were draft passes and cache updates (Figure~\ref{fig:round-time}). The fixed-length comparison in Table~\ref{tab:fixed64} retains the slowdown when every run emits 64 tokens.
+
+As an example of standalone scoring, the first fixed math ID (\texttt{GSM8K-0000}) had a reference answer of 18. The original draft output ended with a boxed 90 and was scored incorrect. For the same prompt, the off-policy 6304 draft had an extracted value of 3 and was also scored incorrect. These are standalone completions. The paired speed files separately hold the speculative and target-only output token IDs and per-round timing.
+

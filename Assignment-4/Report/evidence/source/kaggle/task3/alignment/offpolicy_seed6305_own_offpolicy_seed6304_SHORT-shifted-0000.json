@@ -1,0 +1,26 @@
+[
+  {
+    "bank": "own_offpolicy_seed6304",
+    "expected_acceptance": 0.9728411603718996,
+    "forward_kl": 0.025003867223858833,
+    "greedy_agreement": 1,
+    "kind": "shifted",
+    "position": 1,
+    "position_bin": "1-16",
+    "prompt_id": "SHORT-shifted-0000",
+    "reverse_kl": 0.08992567658424377,
+    "tv": 0.027158839628100395
+  },
+  {
+    "bank": "own_offpolicy_seed6304",
+    "expected_acceptance": 0.9394517987966537,
+    "forward_kl": 0.08255940675735474,
+    "greedy_agreement": 1,
+    "kind": "shifted",
+    "position": 2,
+    "position_bin": "1-16",
+    "prompt_id": "SHORT-shifted-0000",
+    "reverse_kl": 0.08648528158664703,
+    "tv": 0.06054820120334625
+  }
+]

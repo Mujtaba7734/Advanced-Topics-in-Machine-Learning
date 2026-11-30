@@ -1,0 +1,22 @@
+{
+  "correct": false,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "PK",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0011",
+  "seconds": 0.2625619980026386,
+  "text": "The entry country code is PK.",
+  "tokens": [
+    785,
+    4343,
+    3146,
+    2038,
+    374,
+    24826,
+    13,
+    151645
+  ],
+  "truncated": false
+}

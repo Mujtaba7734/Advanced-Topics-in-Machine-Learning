@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "November",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0018",
+  "seconds": 0.06777340900225681,
+  "text": "November",
+  "tokens": [
+    33727,
+    151645
+  ],
+  "truncated": false
+}

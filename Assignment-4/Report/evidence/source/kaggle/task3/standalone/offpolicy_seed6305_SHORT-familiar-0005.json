@@ -1,0 +1,25 @@
+{
+  "correct": false,
+  "draft": "offpolicy_seed6305",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "PK",
+  "kind": "familiar",
+  "prompt_id": "SHORT-familiar-0005",
+  "seconds": 0.3450726390001364,
+  "text": "The destination code for your shipping label is PK.",
+  "tokens": [
+    785,
+    9106,
+    2038,
+    369,
+    697,
+    11601,
+    2383,
+    374,
+    24826,
+    13,
+    151645
+  ],
+  "truncated": false
+}

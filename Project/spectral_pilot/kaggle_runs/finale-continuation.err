@@ -1,0 +1,13 @@
+HTTPSConnectionPool(host='www.kaggleusercontent.com', port=443): Max retries exceeded with url: /kf/374566694/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..4VB5sSYeG1gi_eiFN0SiyQ.gp0WAcSHB2XI1MC18oYgYv-avJJgkxGnf3IaVMplFKWXhhlngSCSmf-b9urn9xhDt82CgUPvtUTsOwTezDBK-9SEWnUeWvYU7LOH4li7FD-R0dbML7a0POL6NhHjCuGY5NQYR9BsqVxttvrrop2VjjvaaW4C9bWxsu1ajJsjrwHLDCS2AaysY0ajNCissrncl_0wRvozFignzANY4Qjwtx0LHyTkfPPzgh30ak4k8-bsgQDDYCvtV8ALEe43STtopx6A0O23VhgBKbEgVP00w0SjbNcLpA0aPmuQMMpvJBWO7vQDmGbnHOq-7RiY7meHiQo90jBQR_65_T9IteEKaqmf12SdHlXY5SICkO-EwD0XaRJKC42v2dzciJuqNE82i232VNn3iZe6Cdxqcr-Yfa8wnkNinv5CxOifLhF4UhVnoD2fCjj4hT3vQBgN7U7t-tZsBUYZ3XlHjSSRkpHKAq0lmPpuWVSel-56YSf7oq32jBNLVLsyw2cUByc7516jw-C8Dd4WOue987InRQx0Jz7igUOI296Guk3d-G5Ly-huBdkn5_ufh-K2dnK4zjk-dlUso8wJ1-7BdMgNMvc-qCUMUYLe6Ub1KOInhOMtIKeMYQvZg2k-PE3VimF4kpSVejDyreotmiGYIdM9Jo42fw.0091oGBD5Gj_0FScvtAREA/spectral-research/samsum/68366ccf08b9c6d2/calibration/511072094ead4e34/paired_contrasts.csv (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000025FB0CED5E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+Traceback (most recent call last):
+  File "F:\Advanced Topics in Machine Learning\Project\spectral_pilot\continue_stages.py", line 95, in <module>
+    cli("output",owner+slug,"-p",result_dir,"--page-size","200","--file-pattern",r"(complete\.json|scored_summary\.csv|paired_contrasts\.csv|frozen-.*\.json)$")
+  File "F:\Advanced Topics in Machine Learning\Project\spectral_pilot\continue_stages.py", line 77, in cli
+    return subprocess.check_output(["kaggle","kernels",*map(str,args)],text=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['kaggle', 'kernels', 'output', 'meowmeowmeowwww/spectral-research-repairs', '-p', 'F:\\Advanced Topics in Machine Learning\\Project\\spectral_pilot\\kaggle_runs\\repairs\\results', '--page-size', '200', '--file-pattern', '(complete\\.json|scored_summary\\.csv|paired_contrasts\\.csv|frozen-.*\\.json)$']' returned non-zero exit status 1.

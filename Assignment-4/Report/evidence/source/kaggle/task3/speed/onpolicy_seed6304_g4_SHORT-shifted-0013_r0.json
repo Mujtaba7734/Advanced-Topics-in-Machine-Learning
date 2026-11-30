@@ -1,0 +1,77 @@
+{
+  "acceptance": 0.5,
+  "accepted": 4,
+  "break_even_acceptance": 0.8934106704204794,
+  "cost_ratio_c": 0.7840080945573696,
+  "draft": "onpolicy_seed6304",
+  "draft_forward_calls": 9,
+  "gamma": 4,
+  "host_overhead_seconds": 0.00043187499250052497,
+  "kind": "shifted",
+  "measured_speedup": 0.4275599669053059,
+  "projected_speedup": 0.4793663792207517,
+  "prompt_id": "SHORT-shifted-0013",
+  "proposed": 8,
+  "repetition": 0,
+  "seed": 1037025,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.07942920699861133,
+    "rounds": [
+      {
+        "accepted": 0,
+        "bonus": false,
+        "cache_seconds": 0.0716363139981695,
+        "draft_cache_length": 57,
+        "draft_seconds": 0.1235677399999986,
+        "emitted": 1,
+        "proposed": 4,
+        "rejected": true,
+        "sampling_seconds": 0.0018275260044902097,
+        "target_cache_length": 57,
+        "verify_seconds": 0.03641202699873247
+      },
+      {
+        "accepted": 4,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 61,
+        "draft_seconds": 0.12477645000399207,
+        "emitted": 4,
+        "proposed": 4,
+        "rejected": false,
+        "sampling_seconds": 0.001988568004890112,
+        "target_cache_length": 61,
+        "verify_seconds": 0.03531572599968058
+      }
+    ],
+    "tokens": [
+      17,
+      18,
+      20,
+      19,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4135034368,
+  "speculative_seconds": 0.4753854330010654,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.15838113900099415,
+    "eos": true,
+    "prefill_seconds": 0.044874641000205884,
+    "tokens": [
+      17,
+      18,
+      20,
+      19,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.20325578000120004,
+  "target_passes_per_output_token": 0.6,
+  "target_peak_allocated_bytes": 4117230592,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9057612977257705
+}

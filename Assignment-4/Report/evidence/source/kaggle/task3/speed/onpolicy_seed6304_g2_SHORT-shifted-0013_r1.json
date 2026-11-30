@@ -1,0 +1,77 @@
+{
+  "acceptance": 1.0,
+  "accepted": 4,
+  "break_even_acceptance": 0.9223947521163938,
+  "cost_ratio_c": 0.8839159997874193,
+  "draft": "onpolicy_seed6304",
+  "draft_forward_calls": 5,
+  "gamma": 2,
+  "host_overhead_seconds": 0.00037042999247205444,
+  "kind": "shifted",
+  "measured_speedup": 0.5231537560745051,
+  "projected_speedup": 1.0817801134156204,
+  "prompt_id": "SHORT-shifted-0013",
+  "proposed": 4,
+  "repetition": 1,
+  "seed": 1037026,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.08666179599822499,
+    "rounds": [
+      {
+        "accepted": 2,
+        "bonus": true,
+        "cache_seconds": 0.07590030400024261,
+        "draft_cache_length": 59,
+        "draft_seconds": 0.06483955300063826,
+        "emitted": 3,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0013959280076960567,
+        "target_cache_length": 59,
+        "verify_seconds": 0.03719835799711291
+      },
+      {
+        "accepted": 2,
+        "bonus": false,
+        "cache_seconds": 0.0,
+        "draft_cache_length": 61,
+        "draft_seconds": 0.06836213499991572,
+        "emitted": 2,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.001133707002736628,
+        "target_cache_length": 61,
+        "verify_seconds": 0.03855410300093354
+      }
+    ],
+    "tokens": [
+      17,
+      18,
+      20,
+      19,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4135034368,
+  "speculative_seconds": 0.37441631399997277,
+  "target_forward_calls": 3,
+  "target_only": {
+    "decode_seconds": 0.15069496200158028,
+    "eos": true,
+    "prefill_seconds": 0.04518233900307678,
+    "tokens": [
+      17,
+      18,
+      20,
+      19,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.19587730100465706,
+  "target_passes_per_output_token": 0.6,
+  "target_peak_allocated_bytes": 4117230592,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 1.0053748312734179
+}

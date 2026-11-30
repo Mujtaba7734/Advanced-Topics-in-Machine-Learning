@@ -1,0 +1,78 @@
+{
+  "acceptance": 0.75,
+  "accepted": 3,
+  "break_even_acceptance": 0.8841697515054419,
+  "cost_ratio_c": 0.8457072619266448,
+  "draft": "original",
+  "draft_forward_calls": 6,
+  "gamma": 2,
+  "host_overhead_seconds": 0.0004144289960095193,
+  "kind": "familiar",
+  "measured_speedup": 0.5450263779616716,
+  "projected_speedup": 0.8674284604638238,
+  "prompt_id": "SHORT-familiar-0019",
+  "proposed": 4,
+  "repetition": 0,
+  "seed": 796857,
+  "speculative": {
+    "eos": true,
+    "prefill_seconds": 0.08005310500084306,
+    "rounds": [
+      {
+        "accepted": 2,
+        "bonus": true,
+        "cache_seconds": 0.07291935800094507,
+        "draft_cache_length": 56,
+        "draft_seconds": 0.06344924599761725,
+        "emitted": 3,
+        "proposed": 2,
+        "rejected": false,
+        "sampling_seconds": 0.0015278979990398511,
+        "target_cache_length": 56,
+        "verify_seconds": 0.03706560700084083
+      },
+      {
+        "accepted": 1,
+        "bonus": false,
+        "cache_seconds": 0.06930115900104283,
+        "draft_cache_length": 58,
+        "draft_seconds": 0.06449792000057641,
+        "emitted": 2,
+        "proposed": 2,
+        "rejected": true,
+        "sampling_seconds": 0.0015335660027631093,
+        "target_cache_length": 58,
+        "verify_seconds": 0.0366513720000512
+      }
+    ],
+    "tokens": [
+      17,
+      23,
+      20,
+      20,
+      151645
+    ],
+    "truncated": false
+  },
+  "speculative_peak_allocated_bytes": 4133040640,
+  "speculative_seconds": 0.42741365999972913,
+  "target_forward_calls": 4,
+  "target_only": {
+    "decode_seconds": 0.18911266900249757,
+    "eos": true,
+    "prefill_seconds": 0.04383904999849619,
+    "tokens": [
+      17,
+      23,
+      20,
+      20,
+      13,
+      151645
+    ]
+  },
+  "target_only_seconds": 0.23295171900099376,
+  "target_passes_per_output_token": 0.8,
+  "target_peak_allocated_bytes": 4116225536,
+  "target_verifications": 2,
+  "verification_ratio_vgamma": 0.9745113771293459
+}

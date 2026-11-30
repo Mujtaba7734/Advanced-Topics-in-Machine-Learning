@@ -1,0 +1,27 @@
+{
+  "correct": false,
+  "draft": "onpolicy_seed6305",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "FR",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0026",
+  "seconds": 0.4272293800022453,
+  "text": "The two-letter code for Entry Country Code is \"FR\".",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    2038,
+    369,
+    15788,
+    14106,
+    6119,
+    374,
+    330,
+    10504,
+    3263,
+    151645
+  ],
+  "truncated": false
+}

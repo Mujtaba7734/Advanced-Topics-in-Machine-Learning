@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "original",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "October",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0000",
+  "seconds": 0.0726672660020995,
+  "text": "October",
+  "tokens": [
+    30194,
+    151645
+  ],
+  "truncated": false
+}

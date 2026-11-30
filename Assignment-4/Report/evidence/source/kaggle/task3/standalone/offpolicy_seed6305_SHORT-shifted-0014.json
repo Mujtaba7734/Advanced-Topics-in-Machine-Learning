@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "offpolicy_seed6305",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "AU",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0014",
+  "seconds": 0.07197464999990189,
+  "text": "AU",
+  "tokens": [
+    35028,
+    151645
+  ],
+  "truncated": false
+}

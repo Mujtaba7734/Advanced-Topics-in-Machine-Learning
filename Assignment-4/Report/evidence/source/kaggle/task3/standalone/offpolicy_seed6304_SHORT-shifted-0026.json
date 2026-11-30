@@ -1,0 +1,25 @@
+{
+  "correct": false,
+  "draft": "offpolicy_seed6304",
+  "extracted": null,
+  "format_compliant": false,
+  "gold": "FR",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0026",
+  "seconds": 0.35803996799950255,
+  "text": "The two-letter code for France is \"FR\".",
+  "tokens": [
+    785,
+    1378,
+    79368,
+    2038,
+    369,
+    9625,
+    374,
+    330,
+    10504,
+    3263,
+    151645
+  ],
+  "truncated": false
+}

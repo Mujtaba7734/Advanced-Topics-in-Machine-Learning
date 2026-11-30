@@ -1,0 +1,22 @@
+{
+  "partial": [],
+  "partial_checkpoints": 0,
+  "runs": [
+    {
+      "files": {
+        "runs/smoke.json": {
+          "sha256": "e64f63943ea0c35283f11f9f1784c8bf0bef9b10ccf922847a30b499e263efe5",
+          "size": 162
+        }
+      },
+      "metadata": {
+        "synthetic_fixture": true
+      },
+      "run_id": "synthetic_smoke",
+      "run_key": "2fc214b477c48958",
+      "source_signature": "df7b547288178b54bba3",
+      "stage": "smoke"
+    }
+  ],
+  "validated_runs": 1
+}

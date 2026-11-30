@@ -1,0 +1,16 @@
+{
+  "correct": true,
+  "draft": "offpolicy_seed6304",
+  "extracted": null,
+  "format_compliant": true,
+  "gold": "October",
+  "kind": "shifted",
+  "prompt_id": "SHORT-shifted-0000",
+  "seconds": 0.07147095400068793,
+  "text": "October",
+  "tokens": [
+    30194,
+    151645
+  ],
+  "truncated": false
+}

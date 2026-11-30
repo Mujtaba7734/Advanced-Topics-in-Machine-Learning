@@ -1,0 +1,24 @@
+{
+  "protocol": 2,
+  "task": "samsum",
+  "seed": 43,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base": "Qwen/Qwen2.5-1.5B",
+  "revisions": {
+    "Qwen/Qwen2.5-1.5B-Instruct": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "Qwen/Qwen2.5-1.5B": "8faed761d45a263340a0528343f099c05c9a4323"
+  },
+  "targets": [
+    "q_proj",
+    "v_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "rank": 8,
+  "lr": 0.0002,
+  "context": 1024,
+  "train": "25403ccb567493c9b4ea4c34e471ffd8cb64082397a9fef01f9b2adeb6cd47b3",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.1",
+  "device": "cuda"
+}

@@ -1,0 +1,264 @@
+\section{Experimental setups and hyperparameter configurations}
+\label{app:setup}
+\begin{center}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Setting & Task 1 & Task 2 & Task 3 \\
+\midrule
+Main models & Qwen3-0.6B & SigLIP and Qwen3-0.6B & Qwen2.5-3B-Instruct and Qwen2.5-VL-3B-Instruct \\
+Seed & 6304 & 6304 & 6304 \\
+Training or evaluation budget & 40,000 examples and 1,250 updates per method & 4,500 updates across three stages & 32 available responses per question \\
+Effective training batch & 32 & 16 & Offline selection and separate live generation \\
+Main evaluation schedule & Original model, Full FT at 625, all final methods & Development across stages and final Stage 3 model & 200 development and 800 evaluation questions per dataset \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+Task 1 settings are recorded in \texttt{Assignment-3/configs/task1.yaml}. The available training log has a gap for Full FT updates 313--937.
+
+Task 2 used Qwen revision \texttt{c1899de289a04d12100db370d81485cdf75e47ca} and SigLIP revision \texttt{7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed}. Stage 2 sampled presence, counting, and captions with probabilities of 50\%, 25\%, and 25\%. Stage 3 sampled natural VQA with 70\% probability and each earlier type with 10\%. These percentages describe the planned sampling probabilities.
+
+The live Task 3 model used revision \texttt{aa8e72537993ba99e69dfaafa59ed015b17504d1}. The saved environment lists Math-Verify 0.8.0. Task 3 policy files contain the development question IDs and threshold results. Saved case files contain the question IDs, response orders, and selected answers.
+
+\section{Task 1 supplementary results}
+\label{app:task1}
+Generation checks. Exact matches, failed extractions, and flagged truncations out of 1,319 GSM8K questions for each checkpoint. Truncation flags are lower-bound estimates from retokenizing generated text.
+
+Regularization. Final supervised loss, weighted L2-SP penalty, and total weight displacement for Full FT and L2-SP at update 1,250.
+
+Resources. Trainable parameters, training time, peak allocated GPU memory, and checkpoint size for each method. GPU values are reported separately. OPLoRA's projected inference adapter is 38.6 MiB.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Task 1 training resources by method. GPU columns report peak allocated memory. A dash indicates that GPU 1 values were unavailable for the adapter runs.}
+  \label{tab:task1-resources}
+  \small
+  \resizebox{\linewidth}{!}{\input{evidence/tables/task1_resources}}
+\end{table}
+
+Moving from LoRA-4 to LoRA-16 gained 2.81 points on GSM8K with two more minutes of training and 0.11 GiB more peak allocation on GPU 0.
+
+Weight and activation checks. Update size, the share of squared update magnitude in protected output directions, and relative changes in layer output at layers 0, 13, and 27. Activation averages use 32 GSM8K and 32 HellaSwag prompts.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Task 1 weight and activation diagnostics from the saved layer probes. Interference is the share of squared update magnitude in the protected output subspace; relative update and the two $R$ columns are dimensionless.}
+  \label{tab:task1-diagnostics}
+  \small
+  \resizebox{\linewidth}{!}{\input{evidence/tables/task1_diagnostics}}
+\end{table}
+
+The fixed 42-response subset was labelled in one manual pass. Of 42 responses, 28 were coherent and relevant to the request, 18 repeated the prompt or substantial response text, 13 used unnecessary math-style answer markers, and none contained inappropriate content. Format compliance was assessed on the 28 JSON and template responses: 16 followed the requested structure. A relevant wish response had to state a specific wish; a relevant relationship response had to offer usable advice. Repetition included substantial prompt echo. Math framing included unrelated ``The answer is:'' and \texttt{\#\#\#\#} markers. Truncated responses were labelled from visible text only. The row-level labels and excerpts are in \texttt{evidence/tables/task1\_manual\_labels.csv}. One rater and two questions limit how widely these counts can be applied.
+
+\section{Task 2 supplementary results}
+\label{app:task2}
+Final results. The COCO test contains 128 questions across 64 pairs, split equally between presence and counting. VQAv2 contains 192 questions across 96 pairs, with 72 yes/no, 48 number, and 72 other questions. Scores are measured against the original references in all four image conditions. Pair accuracy requires both answers to match their canonical references. Identical-answer rates use pairs as the denominator.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{COCO results in all four image conditions. Score, question-type, pair, identical-answer, and empty-answer columns are percentages. Reference NLL and generation time retain their saved evaluation units.}
+  \label{tab:task2-coco-conditions}
+  \small
+  \resizebox{\linewidth}{!}{\input{evidence/tables/task2_ground_test}}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{VQAv2 soft-consensus results in all four image conditions. Score, question-type, pair, identical-answer, and empty-answer columns are percentages. Reference NLL and generation time retain their saved evaluation units.}
+  \label{tab:task2-vqa-conditions}
+  \small
+  \resizebox{\linewidth}{!}{\input{evidence/tables/task2_natural_test}}
+\end{table}
+
+Swap checks. Correct-image advantages over complementary swaps, with 95\% intervals from 4,000 resamples of complete pairs. Positive score differences favor the correct image. Positive NLL reductions mean the correct image made the original reference more likely.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{COCO paired correct-image advantages over complementary swaps, with 95\% pair-bootstrap intervals. Reference NLL advantage is swapped-image NLL minus correct-image NLL.}
+  \label{tab:task2-coco-paired}
+  \small
+  \input{evidence/tables/task2_ground_test_paired}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{VQAv2 paired correct-image advantages over complementary swaps, with 95\% pair-bootstrap intervals. Reference NLL advantage is swapped-image NLL minus correct-image NLL.}
+  \label{tab:task2-vqa-paired}
+  \small
+  \input{evidence/tables/task2_natural_test_paired}
+\end{table}
+
+The reference-NLL reductions were 2.872 on COCO (95\% interval 2.309--3.451) and 1.647 on VQAv2 (1.213--2.113). The paired tables also report intervals for pair accuracy and generation time.
+
+Partner answers. Percentage of individual responses matching the partner reference under each image condition.
+
+The correct-image score advantage had a 95\% interval of 57.03--79.69 percentage points on COCO and 22.08--38.85 points on VQAv2. The intervals were calculated by resampling complete image pairs. Mismatched images reduced the scores to 39.06\% and 36.35\%, respectively. All four image conditions produced nonempty answers. With the correct images, presence scored 93.75\% and counting scored 62.50\%. On VQAv2, yes/no scored 72.36\%, number scored 47.71\%, and other questions scored 53.06\%.
+
+Resources. Feature caching took 1,421.8 seconds and peaked at 0.22 GiB allocated memory. Main training took 6,087.4 seconds and peaked at 1.52 GiB. Final evaluation took 117.0 seconds and peaked at 1.48 GiB. The stage-specific timings come from short GPU checks.
+
+\section{Task 3 supplementary results}
+\label{app:task3}
+
+On MATH, the agreement threshold was 0.625. The quality rule used agreement of 0.50 and a margin threshold of zero. On MathVista, both used agreement of 0.625, with a zero margin threshold for the quality rule. Even with a zero margin threshold, the quality rule still required the two voting methods to agree.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{MATH selectors at 32 attempts. All methods use the saved response orders; accuracy differences are relative to ordinary voting.}
+  \label{tab:task3-math-n32}
+  \small
+  \resizebox{\linewidth}{!}{\input{evidence/tables/task3_math_n32}}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{MathVista selectors at 32 attempts under the same saved response orders.}
+  \label{tab:task3-mathvista-n32}
+  \small
+  \resizebox{\linewidth}{!}{\input{evidence/tables/task3_mathvista_n32}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{evidence/figures/task3_failure_comparison.png}
+  \caption{Ordinary-voting failures on MATH (left) and MathVista (right). ``No correct answer available'' is a sampling miss; ``Correct answer available but missed'' is a selection miss. Values are fractions of question--order runs.}
+  \label{fig:task3-failure}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{evidence/figures/task3_signal_comparison.png}
+  \caption{Within-question accuracy difference between the top and bottom quarters ranked by each score: MATH (left), MathVista (right). The vertical axis reports fractions, so 0.10 equals 10 percentage points. The black line marks zero.}
+  \label{fig:task3-signal}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth]{evidence/figures/task3_mathvista_fusion_ablation.png}
+  \caption{MathVista accuracy when confidence and image attention are combined from response averages (blue) or tokenwise products (orange). Solid lines select the highest-scoring response; dashed lines use weighted voting. All four combinations use the same response budgets.}
+  \label{fig:task3-fusion}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{evidence/figures/task3_mathvista_token_trace_425_0.png}
+  \caption{MathVista question 425, saved response 0: tokenwise confidence rises repeatedly while image attention stays near zero. The complete three-example trace remains in \texttt{evidence/figures/task3\_mathvista\_token\_trajectories.png}.}
+  \label{fig:task3-trajectories}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Stop counts by dataset and rule. Each row has 8,000 question--order runs from 800 evaluation questions and ten response orders.}
+  \label{tab:task3-stopping-counts}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Dataset and rule & Stop at 4 & Stop at 8 & Stop at 16 & Stop at 32 \\
+    \midrule
+    MATH agreement & 5,406 & 398 & 98 & 2,098 \\
+    MATH quality & 6,211 & 438 & 109 & 1,242 \\
+    MathVista agreement & 4,534 & 652 & 129 & 2,685 \\
+    MathVista quality & 4,422 & 682 & 160 & 2,736 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Budget comparisons use the same response orders for every method. The paired confidence intervals resample questions after averaging over orders. The threshold sweep used agreement values of 0.50, 0.625, 0.75, 0.875, and 1.0, plus a fixed-32 fallback. Quality thresholds also tested margins of 0, 0.10, 0.25, and 0.50. The selected setting was the cheapest one within one percentage point of fixed-32 development accuracy.
+
+The live experiment used 250 unique generation calls. Cost comparisons account for 300 calls across the strategies because the shared initial response is charged to both independent sampling and revision.
+
+The 95\% interval for the single-answer accuracy difference against independent attempts was -18 to +6 percentage points. For revision against independent attempts, it was -10 to +4 points. Both intervals include zero, so the small observed accuracy differences remain uncertain.
+
+\section{Qualitative response analysis and illustrative case studies}
+Task 1 compares the same question and format across checkpoints. The Task 2 examples were selected to show a correct swap, a counting error, and an unchanged answer. Task 3 uses the first qualifying questions in the fixed evaluation order for each failure category. Correctness was used afterwards to identify these cases.
+
+\subsection{Task 1: Large Language Model Fine-Tuning}
+\label{app:case1}
+The fixed subset contains 42 responses across two questions, three formats, and seven conditions. Two responses were flagged as truncated. For the relationship question in JSON format, the original model used a Markdown fence. Full FT at the midpoint and final checkpoint added prose around JSON snippets. All three failed the standalone JSON requirement.
+
+For the plain wish question, the original model repeated the offer. Full FT repeated it and added ``The answer is: 1.'' L2-SP used ``\#\#\#\# 1'' and continued into a response flagged as truncated. These examples show changes in answer style alongside the benchmark improvements. Appendix B reports the completed single-pass labels for the fixed subset.
+
+\subsection{Task 2: Vision-Language Models and Visual Grounding}
+\label{app:case2}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{evidence/figures/task2_ground-val2014-counting-18-480408-63040_1.jpg}
+    \par\small Reference: 2\par Correct image: 1\par After swap: 3
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{evidence/figures/task2_ground-val2014-counting-18-480408-63040_2.jpg}
+    \par\small Reference: 3\par Correct image: 3\par After swap: 1
+  \end{minipage}
+  \caption{``How many dogs can you see?'' Images 480408 and 63040 are shown left to right, with saved reference counts 2 and 3. Only one swapped answer followed the partner reference.}
+  \label{fig:task2-example-1}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{evidence/figures/task2_ground-val2014-counting-19-388161-397135_1.jpg}
+    \par\small Reference: 1\par Correct image: 1\par After swap: 4
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{evidence/figures/task2_ground-val2014-counting-19-388161-397135_2.jpg}
+    \par\small Reference: 4\par Correct image: 4\par After swap: 1
+  \end{minipage}
+  \caption{``How many horses can you see?'' Images 388161 and 397135 are shown left to right. Both correct-image and swapped answers followed the corresponding image.}
+  \label{fig:task2-example-2}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{evidence/figures/task2_ground-val2014-presence-15-442165-327165_1.jpg}
+    \par\small Reference: yes\par Correct image: yes\par After swap: yes
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.47\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{evidence/figures/task2_ground-val2014-presence-15-442165-327165_2.jpg}
+    \par\small Reference: no\par Correct image: yes\par After swap: yes
+  \end{minipage}
+  \caption{``Does this image contain bench?'' Images 442165 and 327165 are shown left to right. The prediction remained yes for both images before and after the swap.}
+  \label{fig:task2-example-3}
+\end{figure}
+
+Predictions are listed in the same left-to-right order as the figures.
+
+\begin{center}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Example & References & Correct images & Swapped images & Mismatched images & No-image response \\
+\midrule
+Dogs & 2, 3 & 1, 3 & 3, 1 & 0, 1 & Both began ``I cannot see any dogs.'' \\
+Horses & 1, 4 & 1, 4 & 4, 1 & 2, 1 & Both began ``I cannot see horses.'' \\
+Bench & yes, no & yes, yes & yes, yes & yes, no & Both answered ``No, the image does not contain a bench.'' \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+The no-image dog and horse entries are shortened excerpts.
+
+\subsection{Task 3: Test-Time Compute}
+\label{app:case3}
+On MathVista question 379, order 0 at 32 responses, highest VisConf selection chose response 29 and answered B. Weighted voting with VisConf chose response 23 and answered A, which was correct. Both methods had the same responses available.
+
+On MathVista question 821, order 0 started with response IDs 23, 0, 7, and 20. Their answers were A, B, B, and B. Both stopping rules returned B after four responses. Fixed voting at 32 returned the correct answer A.
+
+On MATH question \texttt{test:2460}, the quality rule stopped after 16 responses in order 0 and selected 58. Continuing to 32 responses gave the correct answer 154. The early stop used 15,439 tokens, compared with 33,197 for the complete set.
+
+On live question \texttt{test:2688}, the shared first response reached its 1,024-token cap without an extracted answer. Revision produced -1, which matched the reference. This was one of the two wrong-to-correct revisions.
+

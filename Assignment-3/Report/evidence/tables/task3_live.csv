@@ -1,0 +1,4 @@
+Strategy,Accuracy,Input tok.,Output tok.,Seconds,Extract (%),Trunc. (%)
+Single,56.00,108,641,25.8,100.00,0.00
+Parallel,62.00,325,1900,76.3,84.00,17.33
+Refinement,60.00,900,1259,51.6,100.00,12.00
